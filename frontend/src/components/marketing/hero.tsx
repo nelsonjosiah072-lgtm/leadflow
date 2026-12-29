@@ -1,8 +1,8 @@
-import { Link } from "react-router-dom";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { BookDemoButton } from "./book-demo-button";
 import { ProductMock } from "./product-mock";
 import { Container, Eyebrow } from "./section";
+import { ExperienceAccess } from "./experience-access";
 
 export function Hero() {
   return (
@@ -24,31 +24,16 @@ export function Hero() {
             >
               Stop Losing Leads. <span className="text-ink-muted">Start Closing More Deals.</span>
             </h1>
-            <p className="mt-6 max-w-[34rem] text-[17.5px] leading-relaxed text-ink">
-              LeadFlow helps real estate teams capture, organize, and manage every opportunity in one place — so no lead gets
-              forgotten and every follow-up counts.
+            <p className="mt-6 max-w-[34rem] text-[17.5px] leading-relaxed text-ink" data-testid="hero-description">
+              Organize real enquiries, see which prospects need attention, and keep permission-based follow-ups on track in your private workspace.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <BookDemoButton testId="hero-book-demo-button" size="lg" arrow />
-              <Link
-                to="/dashboard"
-                data-testid="hero-explore-dashboard-link"
-                className="group inline-flex items-center gap-1 text-[15px] font-medium text-navy underline-offset-4 hover:underline"
-              >
-                Explore the interactive prototype
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
             </div>
-            <p className="mt-6 max-w-md text-[14px] leading-relaxed text-ink-muted" data-testid="hero-microcopy">
-              Built for real estate professionals who want to spend less time managing leads and more time closing deals.
+            <p className="mt-3 max-w-md text-[12px] leading-relaxed text-ink-muted" data-testid="hero-microcopy">
+              Book a Demo is a local-only form preview, not a meeting request.
             </p>
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] text-ink">
-              {["Agents", "Teams", "Brokerages"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="size-4 text-success" /> Built for {t.toLowerCase()}
-                </li>
-              ))}
-            </ul>
+            <ExperienceAccess idPrefix="hero" className="mt-6" />
           </div>
           <div className="animate-rise [animation-delay:120ms] lg:col-span-7">
             <div className="relative lg:-mr-24 xl:-mr-40">
@@ -58,12 +43,12 @@ export function Hero() {
                   <CheckCircle2 className="size-4 text-success" />
                 </span>
                 <div>
-                  <p className="text-[13px] font-semibold text-navy">Follow-up completed</p>
-                  <p className="text-[11.5px] text-ink-muted">Priya Shah · by James Carter</p>
+                  <p className="text-[13px] font-semibold text-navy" data-testid="hero-sample-follow-up-title">Sample follow-up completed</p>
+                  <p className="text-[11.5px] text-ink-muted" data-testid="hero-sample-follow-up-contact">Priya Shah · by James Carter</p>
                 </div>
               </div>
             </div>
-            <p className="mt-9 text-right text-[11.5px] text-ink-muted lg:-mr-24 xl:-mr-40">Product preview · fictional demo data</p>
+            <p className="mt-9 text-right text-[11.5px] text-ink-muted lg:-mr-24 xl:-mr-40" data-testid="hero-preview-disclosure">Public sample dashboard · fictional demo data</p>
           </div>
         </div>
       </Container>

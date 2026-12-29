@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { LockKeyhole, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { BookDemoButton } from "./book-demo-button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -75,6 +75,9 @@ export function Navbar() {
           </Link>
         </nav>
         <div className="flex items-center gap-2">
+          <Link to="/workspace" data-testid="nav-workspace-link" aria-label="Open private workspace" className="hidden items-center gap-1.5 rounded-lg px-2 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-slate-100 hover:text-navy lg:inline-flex">
+            <LockKeyhole className="size-3.5" aria-hidden="true" /> Workspace
+          </Link>
           <BookDemoButton testId="nav-book-demo-button" size="sm" className="hidden sm:inline-flex" />
           <button
             type="button"
@@ -135,6 +138,16 @@ export function Navbar() {
             >
               Guide
             </Link>
+            <div className="mt-2 border-t border-line pt-2">
+              <Link to="/dashboard" onClick={() => setOpen(false)} data-testid="nav-mobile-link-dashboard" className="block rounded-xl px-4 py-3 text-[16px] font-medium text-navy transition-colors hover:bg-slate-50">
+                Sample dashboard
+                <span className="mt-1 block text-xs font-normal text-ink-muted" data-testid="nav-mobile-sample-description">Fictional data · no sign-in</span>
+              </Link>
+              <Link to="/workspace" onClick={() => setOpen(false)} data-testid="nav-mobile-link-workspace" className="block rounded-xl px-4 py-3 text-[16px] font-medium text-navy transition-colors hover:bg-slate-50">
+                Private workspace
+                <span className="mt-1 block text-xs font-normal text-ink-muted" data-testid="nav-mobile-workspace-description">Your real leads · sign-in required</span>
+              </Link>
+            </div>
           </nav>
           <div className="mt-auto border-t border-line p-5">
             <BookDemoButton testId="nav-mobile-book-demo-button" className="w-full" onClick={() => setOpen(false)} />

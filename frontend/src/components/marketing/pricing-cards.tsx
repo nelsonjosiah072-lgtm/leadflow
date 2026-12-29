@@ -28,7 +28,8 @@ export function PricingCards({ billing = "monthly", idPrefix }: { billing?: "mon
             <h3 className="text-sm font-semibold tracking-[0.14em] uppercase" data-testid={`${idPrefix}-plan-name-${p.id}`}>
               {p.name}
             </h3>
-            <p className="mt-2 text-[15px] text-ink-muted">{p.tagline}</p>
+            <p className="mt-2 text-[15px] text-ink-muted" data-testid={`${idPrefix}-plan-tagline-${p.id}`}>{p.tagline}</p>
+            <p className="mt-3 text-[11px] font-medium tracking-wide text-ink-muted uppercase" data-testid={`${idPrefix}-plan-proposed-label-${p.id}`}>Proposed plan · not an active subscription</p>
             <div className="mt-6 flex items-baseline gap-1.5">
               <span className="tabular text-[44px] leading-none font-semibold tracking-tight text-navy" data-testid={`${idPrefix}-plan-price-${p.id}`}>
                 ${price.toLocaleString("en-US")}
@@ -47,9 +48,10 @@ export function PricingCards({ billing = "monthly", idPrefix }: { billing?: "mon
               tone={p.popular ? "navy" : "outline"}
               className="mt-6 w-full"
             />
-            <ul className="mt-7 space-y-3 border-t border-line pt-7 text-[14.5px] text-ink">
-              {p.features.map((f) => (
-                <li key={f} className="flex items-start gap-2.5">
+            <p className="mt-7 border-t border-line pt-5 text-xs font-medium text-ink-muted" data-testid={`${idPrefix}-plan-features-label-${p.id}`}>Proposed features and limits</p>
+            <ul className="mt-4 space-y-3 text-[14.5px] text-ink">
+              {p.features.map((f, index) => (
+                <li key={f} className="flex items-start gap-2.5" data-testid={`${idPrefix}-plan-feature-${p.id}-${index + 1}`}>
                   <Check className="mt-0.5 size-4 shrink-0 text-brand-strong" />
                   {f}
                 </li>
@@ -65,8 +67,9 @@ export function PricingCards({ billing = "monthly", idPrefix }: { billing?: "mon
 export function ProposedPricingNote({ testId }: { testId: string }) {
   return (
     <p data-testid={testId} className="mx-auto mt-10 max-w-2xl text-center text-[13px] leading-relaxed text-ink-muted">
-      Proposed prototype pricing. These figures are not finalized commercial terms and no payments are processed here — plan
-      details can be confirmed during a demo.
+      Proposed prices, features and limits — not finalized commercial terms. No payments or plan changes are processed here.
+      The private workspace currently supports individual accounts; shared team access and portfolio reports remain illustrative.
+      Book a Demo opens a local-only form, not a sales request.
     </p>
   );
 }

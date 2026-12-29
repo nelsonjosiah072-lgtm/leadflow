@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BarChart3, Bell, CalendarClock, Check, Contact, KanbanSquare, Search, Users, Workflow, Zap } from "lucide-react";
+import { BarChart3, CalendarClock, Check, Contact, KanbanSquare, Search, Users, Workflow } from "lucide-react";
 import { AGENTS } from "@/data/agents";
 import { LEADS_BY_SOURCE, PIPELINE_TOTALS, STAGE_COLORS } from "@/data/dashboard-stats";
 import { STATUSES } from "@/data/types";
@@ -120,11 +120,12 @@ function MiniAutomation() {
   );
 }
 
-const FEATURES: { icon: typeof Contact; title: string; copy: string; bullets: string[]; preview: ReactNode; wide?: boolean; concept?: boolean }[] = [
+const FEATURES: { icon: typeof Contact; title: string; copy: string; availability: string; bullets: string[]; preview: ReactNode; wide?: boolean; concept?: boolean }[] = [
   {
     icon: Contact,
     title: "Centralized Lead Management",
     copy: "Keep every prospect organized in one place.",
+    availability: "Real contacts, notes, stages and contact history are available privately. Source and tag examples shown here belong to the sample dashboard.",
     bullets: ["Contact profiles", "Lead source tracking", "Contact information", "Lead status", "Tags", "Notes", "Search and filtering", "Contact history"],
     preview: <MiniLeads />,
     wide: true,
@@ -133,6 +134,7 @@ const FEATURES: { icon: typeof Contact; title: string; copy: string; bullets: st
     icon: KanbanSquare,
     title: "Sales Pipeline",
     copy: "See where every prospect stands in your sales process.",
+    availability: "Update real lead stages in your private workspace. The board and counts shown here are fictional examples.",
     bullets: ["New", "Contacted", "Qualified", "Appointment", "Converted"],
     preview: <MiniPipeline />,
   },
@@ -140,6 +142,7 @@ const FEATURES: { icon: typeof Contact; title: string; copy: string; bullets: st
     icon: CalendarClock,
     title: "Follow-Up Management",
     copy: "Stay organized and make sure important prospects receive attention.",
+    availability: "Sample tasks stay local. The private workspace supports permission-based stage-change emails and scheduled enquiry updates after a logged contact.",
     bullets: ["Follow-up reminders", "Upcoming tasks", "Overdue follow-ups", "Contact notes", "Activity timeline", "Next action tracking"],
     preview: <MiniFollowUps />,
   },
@@ -147,6 +150,7 @@ const FEATURES: { icon: typeof Contact; title: string; copy: string; bullets: st
     icon: Users,
     title: "Team Management",
     copy: "Understand who is handling each opportunity.",
+    availability: "Assignments, agents and team metrics are sample demonstrations. Private workspaces are individual accounts, without shared team access.",
     bullets: ["Agent assignments", "Agent profiles", "Lead distribution", "Workload visibility", "Agent activity", "Team performance overview"],
     preview: <MiniTeam />,
   },
@@ -154,6 +158,7 @@ const FEATURES: { icon: typeof Contact; title: string; copy: string; bullets: st
     icon: BarChart3,
     title: "Reporting and Analytics",
     copy: "Understand how your leads move through the sales process.",
+    availability: "Charts and portfolio metrics are illustrative, not connected to your real records. The private workspace prioritizes your own leads instead.",
     bullets: ["Lead source breakdown", "Pipeline distribution", "Conversion overview", "Agent activity", "Lead trends", "Follow-up performance"],
     preview: <MiniReports />,
   },
@@ -161,6 +166,7 @@ const FEATURES: { icon: typeof Contact; title: string; copy: string; bullets: st
     icon: Workflow,
     title: "Workflow Automation",
     copy: "Reduce repetitive administrative work.",
+    availability: "These assignment rules and workflow controls are proposed. Permission-based immediate and scheduled emails are available separately in the private workspace; SMS and external CRM integrations are not.",
     bullets: ["Automatic lead assignment", "Task creation", "Follow-up notifications", "Reminder workflows", "Assignment rules"],
     preview: <MiniAutomation />,
     wide: true,
@@ -174,8 +180,8 @@ export function Features() {
       <Container>
         <SectionHeading
           eyebrow="Features"
-          title="Everything You Need to Manage Your Real Estate Leads."
-          copy="One organized workspace to manage prospects, coordinate agents, track opportunities, and stay on top of every follow-up."
+          title="A Clearer View of Your Real Estate Leads."
+          copy="Manage your own real leads in the private workspace. These fictional previews also illustrate team and reporting concepts; each section explains what is available today."
         />
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => (
@@ -194,34 +200,27 @@ export function Features() {
                       <f.icon className="size-[18px]" />
                     </span>
                     {f.concept && (
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200">
+                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200" data-testid={`feature-concept-label-${i + 1}`}>
                         Proposed concept
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{f.copy}</p>
+                  <h3 className="mt-4 text-lg font-semibold" data-testid={`feature-title-${i + 1}`}>{f.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted" data-testid={`feature-description-${i + 1}`}>{f.copy}</p>
                   <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {f.bullets.map((b) => (
-                      <li key={b} className="rounded-md border border-line bg-canvas px-2 py-0.5 text-[12px] text-ink">
+                    {f.bullets.map((b, bulletIndex) => (
+                      <li key={b} className="rounded-md border border-line bg-canvas px-2 py-0.5 text-[12px] text-ink" data-testid={`feature-example-${i + 1}-${bulletIndex + 1}`}>
                         {b}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className={cn("mt-auto rounded-xl bg-canvas p-3 ring-1 ring-line", f.wide && "lg:mt-0 lg:flex-1")}>{f.preview}</div>
+                <div className={cn("mt-auto rounded-xl bg-canvas p-3 ring-1 ring-line", f.wide && "lg:mt-0 lg:flex-1")}>
+                  <p className="mb-2 text-[10px] font-medium tracking-wide text-ink-muted uppercase" data-testid={`feature-preview-label-${i + 1}`}>Fictional sample preview</p>
+                  {f.preview}
+                </div>
               </div>
-              {f.concept && (
-                <p className="mt-4 flex items-start gap-1.5 text-[12px] leading-relaxed text-ink-muted">
-                  <Zap className="mt-0.5 size-3 shrink-0" />
-                  Automation is part of the proposed product concept. External integrations, SMS and email messaging are not live.
-                </p>
-              )}
-              {i === 2 && (
-                <p className="mt-4 flex items-center gap-1.5 text-[12px] text-ink-muted">
-                  <Bell className="size-3" /> In-app reminders only in this prototype.
-                </p>
-              )}
+              <p className="mt-4 border-t border-line pt-4 text-[12px] leading-relaxed text-ink-muted" data-testid={`feature-availability-${i + 1}`}>{f.availability}</p>
             </article>
           ))}
         </div>

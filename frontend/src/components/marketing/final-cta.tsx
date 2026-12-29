@@ -3,7 +3,7 @@ import { BookDemoButton } from "./book-demo-button";
 
 export function FinalCta({
   title = "Stop Letting Good Leads Slip Away.",
-  copy = "Bring your leads, follow-ups, and team activity into one organized workspace.",
+  copy = "Keep real prospects and their next steps in view with your private workspace, or explore the fictional sample dashboard.",
   testId = "final-cta",
 }: {
   title?: string;
@@ -23,10 +23,11 @@ export function FinalCta({
               <h2 className="text-[34px] leading-[1.06] font-semibold text-white sm:text-[48px]" data-testid={`${testId}-headline`}>
                 {title}
               </h2>
-              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-slate-300">{copy}</p>
+              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-slate-300" data-testid={`${testId}-description`}>{copy}</p>
             </div>
             <BookDemoButton testId={`${testId}-book-demo-button`} tone="white" size="lg" arrow />
           </div>
+          <p className="relative mt-6 text-xs leading-relaxed text-slate-400" data-testid={`${testId}-form-disclosure`}>Book a Demo is a local-only form preview. It does not contact a sales team or schedule a meeting.</p>
         </div>
       </Container>
     </section>

@@ -90,6 +90,9 @@ async def update_lead(lead_id: str, body: LeadUpdate, request: Request, backgrou
         await rate_limit("send-app", 10, 600)
     clear_schedule = old["stage"] != body.stage or not body.consent or not body.email_enabled or body.intent == "not-interested" or body.stage == "Converted"
     fields = {**body.model_dump(exclude={"revision"}), "updated_at": now(), "reply_to": reply_to}
+    # Older clients do not send property requirements; absence must not erase saved details.
+    if "property_requirements" not in body.model_fields_set:
+        fields.pop("property_requirements", None)
     if clear_schedule:
         fields.update({"next_contact_at": None, "next_contact_job_id": None})
     doc = await repo.update(lead_id, body.revision, fields)

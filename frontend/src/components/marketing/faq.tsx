@@ -12,31 +12,31 @@ export interface FaqItem {
 export const HOME_FAQ: FaqItem[] = [
   {
     q: "I already use a CRM. Why would I need LeadFlow?",
-    a: "LeadFlow is designed to make real estate lead management simpler and more organized. If your current system feels complicated or your team struggles to keep track of follow-ups, LeadFlow may be worth exploring. During your demo, we'll help you understand how it compares with your existing workflow.",
+    a: "LeadFlow focuses on organizing enquiries, Hot/Warm/Cold readiness, contact-first priorities and permission-based follow-ups. Explore the fictional sample dashboard or sign in to manage your own real leads. It does not currently connect to or import from your existing CRM.",
   },
   {
     q: "Is LeadFlow difficult to learn?",
-    a: "LeadFlow is designed with simplicity in mind. Its interface focuses on the activities real estate professionals use every day: managing contacts, assigning leads, tracking opportunities, and organizing follow-ups.",
+    a: "The public sample dashboard has an optional hands-on walkthrough using fictional leads. The Guide tab explains real private-workspace actions separately, including readiness ratings, contact order and email safeguards. Reading a guide never changes a record or sends an email.",
   },
   {
     q: "Will my agents actually use it?",
-    a: "LeadFlow is designed to make everyday lead management straightforward. Agents can see their assigned prospects, update lead statuses, and track their next steps from one organized workspace.",
+    a: "Each agent can use an individual private workspace for their own real leads. Shared assignments, agent activity and team reports in the public dashboard are fictional demonstrations, not shared team access. Adoption depends on your team's needs; it is not guaranteed.",
   },
   {
     q: "Can I import my existing leads?",
-    a: "Existing lead data is an important part of switching systems. Discuss your current CRM, spreadsheet, or contact database during your demo so the available import options can be confirmed.",
+    a: "Not currently. Add individual enquiry contacts manually in the private workspace. CSV imports and external CRM or lead-source integrations are not available, and public sample leads are never copied into your account.",
   },
   {
     q: "Does LeadFlow automatically follow up with leads?",
-    a: "LeadFlow's proposed feature set includes follow-up reminders, task management, and workflow automation. Automated email and SMS messaging are not currently included in this prototype and should be confirmed before being offered as a live feature.",
+    a: "Yes, in the signed-in private workspace only. Eligible prospects with recorded permission and follow-up emails enabled can receive an immediate stage-change email, plus a scheduled enquiry update after you log contact. You can change or cancel a pending schedule; opt-outs stop pending sends. Provider acceptance is not confirmed delivery. The public demo sends nothing, and SMS is not available.",
   },
   {
     q: "Is LeadFlow suitable for a solo real estate agent?",
-    a: "Yes. The proposed Solo plan is designed for independent agents who want to organize their contacts, manage their pipeline, and keep track of follow-ups without needing a large team platform.",
+    a: "Yes. The private workspace is for individual accounts: organize your real contacts, review Hot/Warm/Cold readiness and see who needs attention first. The Solo price card is a proposed commercial plan, not a subscription you can purchase here.",
   },
   {
     q: "What if my real estate team grows?",
-    a: "LeadFlow's proposed plans are designed to accommodate different team sizes. You can start with an individual plan and explore the Team or Brokerage options as your business grows.",
+    a: "Team and Brokerage describe proposed plans for larger businesses. The current private workspace keeps each account's records separate; adding agents to a shared account, team lead assignment and team reporting are not live capabilities.",
   },
   {
     q: "How much does LeadFlow cost?",
@@ -48,17 +48,17 @@ export const HOME_FAQ: FaqItem[] = [
           <li>Team: $149/month.</li>
           <li>Brokerage: $299/month.</li>
         </ul>
-        <p>Annual billing options are also proposed. Final commercial pricing and plan terms should be confirmed before launch.</p>
+        <p>Annual prices and feature bundles are also proposed, not active subscriptions or finalized commercial terms. No payments are processed here.</p>
       </>
     ),
   },
   {
     q: "Is there a long-term contract?",
-    a: "Contract terms, cancellation policies, and billing conditions should be confirmed before purchasing. We recommend discussing these details during your demo.",
+    a: "There are no paid subscriptions to purchase here. Contract terms, cancellation policies, email allowances and billing conditions have not been finalized; the proposed price cards do not establish them.",
   },
   {
     q: "Can I see how LeadFlow works before making a decision?",
-    a: "Absolutely. Book a demo to explore the platform, see the lead management workflow, and determine whether it fits your real estate business.",
+    a: "Use Explore sample dashboard for fictional records without signing in, or Open private workspace to sign in and manage your own real leads. Book a Demo remains a local-only form preview: it does not send a request to sales or schedule a meeting.",
   },
 ];
 

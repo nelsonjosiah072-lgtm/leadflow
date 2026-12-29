@@ -25,7 +25,7 @@ export function HowItWorks() {
         <SectionHeading
           eyebrow="How it works"
           title="A Simpler Way to Manage Every Lead."
-          copy="Bring your lead management process into one organized workflow."
+          copy="A fictional workflow preview. In your private workspace, add individual enquiries, review readiness and organize permission-based follow-ups."
         />
 
         <div className="relative mt-16 grid gap-10 lg:grid-cols-3 lg:gap-8">
@@ -59,7 +59,7 @@ export function HowItWorks() {
                 <span className="text-[13px] font-semibold text-navy">All leads</span>
                 <span className="tabular ml-auto text-[13px] font-semibold text-navy">248</span>
               </div>
-              <p className="mt-3 text-[11.5px] text-ink-muted">Example lead sources — not confirmed live integrations.</p>
+              <p className="mt-3 text-[11.5px] text-ink-muted" data-testid="how-capture-disclosure">Sample sources and counts — no live imports or integrations.</p>
             </div>
           </article>
 
@@ -69,8 +69,8 @@ export function HowItWorks() {
               <StepNumber n={2} />
             </div>
             <h3 className="text-xl font-semibold lg:mt-6">Organize</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
-              Assign leads, update statuses, add notes, and track every opportunity through your pipeline.
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-muted" data-testid="how-organize-description">
+              Update real lead stages and notes privately. Team assignments shown below are fictional examples, not shared account access.
             </p>
             <div className="mt-6 space-y-2 rounded-2xl border border-line bg-canvas p-4">
               <div className="rounded-lg border border-line bg-white p-3">
@@ -97,8 +97,8 @@ export function HowItWorks() {
               <StepNumber n={3} />
             </div>
             <h3 className="text-xl font-semibold lg:mt-6">Follow Up</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
-              Keep track of next steps, upcoming reminders, and conversations so important prospects receive attention.
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-muted" data-testid="how-follow-up-description">
+              These sample reminders send nothing. In the private workspace, log a real contact to schedule the next permission-based enquiry email.
             </p>
             <div className="mt-6 space-y-2 rounded-2xl border border-line bg-canvas p-4">
               {[

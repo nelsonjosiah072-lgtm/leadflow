@@ -1,0 +1,97 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "flaky": 1,
+  "blocked": 0,
+  "test_error": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Phase 2: record all approved property requirements inside each private lead",
+      "name": "property-requirements-persist-reload",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Owner session on preview /workspace. Created tscheck-property-<ts> lead with budget_min 400000/budget_max 650000, preferred areas 'Logan Square\\nAvondale', type house, bedrooms_min 3, bathrooms_min 2.5, must-haves/deal-breakers set; Add form -> Save -> reopened sheet shows all values retained; full page reload -> reopened sheet still shows budget_max=650000 and bathrooms_min=2.5. No columns/filters affected."
+    },
+    {
+      "criterion": "Phase 2: record all approved property requirements inside each private lead (API persistence/legacy/range)",
+      "name": "property_requirements_check.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "python backend/tests/property_requirements_check.py against public preview -> 'PASS USD requirements persist; legacy defaults, range/type validation, anonymous access and owner isolation'. POST /api/live/leads with full requirements returns them unchanged; legacy LiveLead.model_validate() without property_requirements key defaults to PropertyRequirements() (all Not recorded/blank)."
+    },
+    {
+      "criterion": "Optional values, validation and cancellation",
+      "name": "property-requirements-validation-cancel",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "New lead saved with blank budgets, bedrooms_min=0, bathrooms_min=1.5 -> reopened shows budget fields blank ('Not recorded' placeholder), bedrooms '0' (numeric, not blank), bathrooms '1.5'. Entering budget_min=900000 > budget_max=100000 shows inline property-budget-error and blocks submit affordance. Cancel after editing discards the draft (reopen shows still-blank budgets). Then set 100000/300000, Save persisted (confirmed via waitForResponse on PUT), reopened shows 100000; cleared both fields and Saved again -> reopened shows blank again (clear-and-save removes values)."
+    },
+    {
+      "criterion": "Optional values, validation and cancellation (range/type/room-count rejection, zero vs unknown, legacy omission)",
+      "name": "property_requirements_check.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Same script: invalid payloads {budget_min:-1}, {budget_min>budget_max}, {currency:EUR}, {bedrooms_min:1.5}, {bathrooms_min:2.25}, {property_type:'unrecognized'} each returned 422 on PUT. zeroed = PUT with budget_min/budget_max/bedrooms_min/bathrooms_min all 0 -> stored as 0 (not null). cleared = PUT with property_requirements:{} -> resets to PropertyRequirements() defaults. Old-client update omitting property_requirements key preserved prior stored values."
+    },
+    {
+      "criterion": "Private ownership and compatibility",
+      "name": "property_requirements_check.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Second owner (other) cannot see the lead in GET /live/workspace and gets 404 on PUT with property_requirements. Anonymous GET /live/workspace -> 401. Stale revision PUT (property_requirements:{} using an outdated revision object) -> 409. Script printed 'PASS ... anonymous access and owner isolation' and 'PASS ... stale update rejected'."
+    },
+    {
+      "criterion": "Requirement-only changes preserve existing workflows",
+      "name": "property_requirements_check.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Logged a contact (schedule_next=true, delay_days=7) on a consented delivered@resend.dev fixture lead creating one 'scheduled' email job; a requirement-only PUT afterward left priority, contact_priority, next_contact_at and the email job list byte-identical (updated==before asserted). Test cancelled the future schedule in a finally block (PUT /next-contact due_at:null) before exit; no real email sent. Printed 'PASS requirements-only edits preserve readiness, contact order and pending schedule; no sends...' and 'PASS future test schedule cancelled'."
+    },
+    {
+      "criterion": "Inside each lead only",
+      "name": "property-requirements-scope-mobile",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Leads table headings remain exactly ['Prospect','Stage','Customer likelihood','Follow-up email',''] -- no Budget/Property column; no extra filter besides the existing likelihood dropdown. Created a lead with property_type=condo and confirmed the word 'condo' never appears in any live-lead-row- cell. At 390px the lead editor still opens with property-requirements-section visible and document.documentElement.scrollWidth stayed within clientWidth+1 (no horizontal overflow)."
+    },
+    {
+      "criterion": "Guides explain property requirements",
+      "name": "help-guide-property-requirements + workspace-guide-property-requirements",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public /help (signed out) shows guide 'Record property requirements'; expanding it shows USD, 'zero is a real value, not missing information', and 'do not affect Hot/Warm/Cold readiness...do not trigger emails'. help-guide-workspace-property-requirements link href=/workspace?guide=property-requirements; the sample-dashboard guide link href=/dashboard (not /workspace). Signed-in owner visiting /workspace?guide=property-requirements auto-selects the Guide tab and opens that guide's detail view (feature-guide-title='Record property requirements') without any lead mutation or email call made by the page load."
+    },
+    {
+      "criterion": "Phase 1 public/private clarity and secondary navigation",
+      "name": "public-private-nav-clarity",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Signed-out Home/About/Pricing each render an ExperienceAccess block distinguishing the fictional sample dashboard (/dashboard, 'no sign-in') from the private real workspace (/workspace, 'real leads'); desktop navbar nav-workspace-link plus primary Book a Demo CTA both visible. Mobile (390px) hamburger menu exposes nav-mobile-link-dashboard and nav-mobile-link-workspace with matching descriptions, no horizontal overflow."
+    },
+    {
+      "criterion": "Preserve pricing and local-only demo request",
+      "name": "pricing-and-demo-request",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/pricing shows $49/$149/$299 monthly; clicking the Annual billing-toggle shows $490/$1,490/$2,990. Book a Demo: empty submit does not show success; filling TEST_-prefixed name/email/company/team size and submitting shows the exact text 'Thanks! Your demo request has been recorded in this prototype.' plus the local-only disclosure; no request to /api/ was observed during the whole flow (apiCalled flag stayed false)."
+    },
+    {
+      "criterion": "Regression: public prototype / dashboard link / demo flow (prior-iteration artifact)",
+      "name": "public-prototype-stays-separate",
+      "lane": "browser",
+      "status": "flaky",
+      "evidence": "First two reruns hit the preview dev server mid-flight with 'Failed to load: .../src/main.tsx' after a burst of console 429s (Vite dev-server rate limiting from many back-to-back automated navigations this session, not an app code path). Backend/API health confirmed green throughout (curl / and /dashboard both 200). After a ~45s cool-down, rerun passed cleanly: Home/About load signed-out, /dashboard shows dashboard-live-workspace link, Book a Demo shows the exact success text with no API write."
+    }
+  ],
+  "notes": [
+    "Backend suite: cd backend && python -m pytest -q -p no:cacheprovider -> 4 passed (auth isolation, three ratings, email send, opt-out/ownership), unaffected by this feature. EMERGENT_EMAIL_KEY present (env | grep -c ^EMERGENT_EMAIL_KEY= -> 1).",
+    "Managed-email integration: no new email routes were added for property requirements (confirmed by property_requirements_check.py's schedule-retention assertions: a requirement-only edit creates zero new entries in GET /live/workspace emails[]). Existing email-route coverage (200+email_id, 401/403/404, ignored to/html/subject fields) remains in test_tscheck_email_send.py / test_tscheck_opt_out_ownership.py from a prior iteration and was not re-hit again this pass to respect the ~10-sends/10-minutes budget -- no email-template or email-route code changed in this feature.",
+    "Clerk integration: reused the existing owner/other preview test accounts and the saved live-owner browser session (ticket refreshed once via `python tests/live_feature_check.py --prepare`); no new users or roles needed since property requirements has no admin/role surface.",
+    "All fixtures created by these checks use the tscheck- prefix (e.g. tscheck-property-<ts>, tscheck-property-validate-<ts>, tscheck-property-scope-<ts>) or the backend script's own uuid-suffixed names/API smoke lead, and never touched the seeded owner fixture (Property UI check 1798579399834) or any other pre-existing record. The backend script's test schedule was cancelled in its own finally block before exit.",
+    "One transient flaky result (public-prototype-stays-separate) was a Vite dev-server 429/module-load race from running many consecutive browser checks in one session, confirmed healthy on cooldown rerun and by direct curl -- not an application bug.",
+    "No application bugs found. No action items."
+  ]
+}

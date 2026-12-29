@@ -7,17 +7,18 @@ import { Container, Eyebrow, SectionHeading } from "@/components/marketing/secti
 import { PricingCards, ProposedPricingNote } from "@/components/marketing/pricing-cards";
 import { FaqAccordion, type FaqItem } from "@/components/marketing/faq";
 import { BookDemoButton } from "@/components/marketing/book-demo-button";
+import { ExperienceAccess } from "@/components/marketing/experience-access";
 import { COMPARISON, PLANS } from "@/data/plans";
 import { cn } from "@/lib/utils";
 
 const PRICING_FAQ: FaqItem[] = [
-  { q: "Can I add more agents later?", a: "The proposed plans are structured around team size, so moving to a plan with more users is the intended path as you grow. How additional agents would be added or billed has not been finalized — it can be discussed during a demo." },
-  { q: "Can I change my plan?", a: "The proposed plans are designed so a business can move between Solo, Team, and Brokerage as its needs change. The exact process and timing for plan changes should be confirmed during a demo." },
-  { q: "Is there a setup fee?", a: "Setup and onboarding terms have not been finalized for this prototype. Any setup costs can be discussed during a demo." },
-  { q: "Can I import existing leads?", a: "Existing lead data is an important part of switching systems. Share your current CRM, spreadsheet, or contact database during your demo so the available import options can be confirmed." },
-  { q: "Does LeadFlow support automation?", a: "LeadFlow's proposed feature set includes lead assignment rules, follow-up reminders, and task creation. Automated email and SMS messaging are not included in this prototype and should be confirmed before being offered as a live feature." },
-  { q: "Can multiple agents manage leads?", a: "Yes — the proposed Team and Brokerage plans are designed for multiple agents, with lead assignment and visibility into who owns each opportunity. The proposed Solo plan is for a single user." },
-  { q: "Is there a long-term contract?", a: "Contract terms, cancellation policies, and billing conditions have not been finalized. We recommend discussing these details during your demo." },
+  { q: "Can I add more agents later?", a: "Team and Brokerage are proposed multi-user plans, not available upgrades. Current private workspaces are individual accounts with separate records. Shared access and additional-agent billing have not been implemented." },
+  { q: "Can I change my plan?", a: "These cards compare proposed plans only. There is no active subscription, checkout or plan-switching process here, and changing the monthly/annual display does not create a purchase." },
+  { q: "Is there a setup fee?", a: "Setup fees, onboarding and support commitments have not been finalized. The displayed prices do not establish those terms, and Book a Demo is still a local-only form preview." },
+  { q: "Can I import existing leads?", a: "Not currently. You can manually add individual enquiry contacts in your private workspace. CSV imports, external CRM connections and copying the public sample records into your account are not available." },
+  { q: "Does LeadFlow support automation?", a: "The private workspace supports permission-based immediate stage-change emails and scheduled enquiry updates after a logged contact, with opt-out protections. Provider acceptance is not confirmed delivery. The public sample dashboard sends nothing; its switches and the team-assignment rules listed in proposed plans do not execute. SMS and external CRM integrations are not available." },
+  { q: "Can multiple agents manage leads?", a: "Each signed-in account manages only its own real leads. The public sample dashboard illustrates shared assignments and team reports, while Team and Brokerage describe proposed future bundles. They do not enable shared access today." },
+  { q: "Is there a long-term contract?", a: "There are no paid subscriptions here. Contract terms, cancellation policies, email allowances and billing conditions have not been finalized. Submitting the local Book a Demo form does not purchase a plan, schedule a meeting or contact sales." },
 ];
 
 type Billing = "monthly" | "annual";
@@ -47,9 +48,10 @@ export default function Pricing() {
               <h1 className="text-[40px] leading-[1.04] font-semibold tracking-[-0.03em] sm:text-[56px]" data-testid="pricing-headline">
                 Simple Pricing. More Organized Real Estate Teams.
               </h1>
-              <p className="mt-6 max-w-2xl text-[17.5px] leading-relaxed text-ink">
-                Choose a plan designed around how you manage leads, coordinate agents, and grow your real estate business.
+              <p className="mt-6 max-w-2xl text-[17.5px] leading-relaxed text-ink" data-testid="pricing-introduction">
+                Compare proposed plans for different real estate businesses. These prices and feature bundles do not activate a subscription or define the current private workspace.
               </p>
+              <ExperienceAccess idPrefix="pricing" className="mt-6 sm:grid-cols-2" />
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -72,7 +74,7 @@ export default function Pricing() {
                 ))}
               </div>
               <span className="rounded-full bg-green-50 px-3 py-1 text-[13px] font-medium text-green-700 ring-1 ring-green-200 ring-inset" data-testid="billing-annual-savings">
-                Annual billing — about 2 months free
+                Proposed annual pricing — about 2 months free
               </span>
             </div>
 
@@ -85,7 +87,7 @@ export default function Pricing() {
 
         <section className="border-y border-line bg-white py-20 sm:py-24" data-testid="comparison-section">
           <Container>
-            <SectionHeading eyebrow="Compare plans" title="Every plan, side by side." copy="A proposed feature breakdown across Solo, Team, and Brokerage." />
+            <SectionHeading eyebrow="Compare plans" title="Every plan, side by side." copy="Proposed features and limits across Solo, Team, and Brokerage — not a list of currently available workspace capabilities." />
             <div className="mt-12 overflow-x-auto rounded-2xl border border-line" data-testid="comparison-table-scroll">
               <table className="w-full min-w-[640px] border-collapse text-left" data-testid="comparison-table">
                 <thead>
@@ -139,7 +141,7 @@ export default function Pricing() {
           <Container>
             <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <SectionHeading eyebrow="Pricing FAQ" title="Plan questions, answered carefully." copy="Where details aren't finalized yet, we say so — and they can be covered in a demo." />
+                <SectionHeading eyebrow="Pricing FAQ" title="Plan questions, answered carefully." copy="What is available privately, what is illustrative, and which commercial details remain undecided." />
               </div>
               <div className="lg:col-span-8">
                 <FaqAccordion items={PRICING_FAQ} idPrefix="pricing-faq" />
@@ -151,7 +153,7 @@ export default function Pricing() {
         <FinalCta
           testId="pricing-cta"
           title="Ready to Get Your Leads Organized?"
-          copy="See how LeadFlow brings your leads, follow-ups, and team activity into one organized workspace."
+          copy="Explore the fictional sample experience, or sign in to organize real enquiries and permission-based follow-ups in your own workspace."
         />
       </main>
       <Footer />

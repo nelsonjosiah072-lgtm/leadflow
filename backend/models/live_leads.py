@@ -5,6 +5,24 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, mo
 Stage = Literal["New", "Contacted", "Qualified", "Appointment", "Converted"]
 Likelihood = Literal["Hot", "Warm", "Cold"]
 
+class PropertyRequirements(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    currency: Literal["USD"] = "USD"
+    budget_min: float | None = Field(default=None, ge=0, le=1_000_000_000_000, multiple_of=0.01, allow_inf_nan=False)
+    budget_max: float | None = Field(default=None, ge=0, le=1_000_000_000_000, multiple_of=0.01, allow_inf_nan=False)
+    preferred_areas: str = Field(default="", max_length=1500)
+    property_type: Literal["not-recorded", "any", "house", "condo", "townhouse", "apartment", "multi-family", "land", "commercial", "other"] = "not-recorded"
+    bedrooms_min: int | None = Field(default=None, ge=0, le=100)
+    bathrooms_min: float | None = Field(default=None, ge=0, le=100, multiple_of=0.5, allow_inf_nan=False)
+    must_haves: str = Field(default="", max_length=2000)
+    deal_breakers: str = Field(default="", max_length=2000)
+
+    @model_validator(mode="after")
+    def validate_budget_range(self):
+        if self.budget_min is not None and self.budget_max is not None and self.budget_min > self.budget_max:
+            raise ValueError("Maximum budget must be greater than or equal to minimum budget.")
+        return self
+
 class LeadFields(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     stage: Stage = "New"
@@ -16,6 +34,7 @@ class LeadFields(BaseModel):
     consent: bool = False
     consent_note: str = Field(default="", max_length=1000)
     email_enabled: bool = False
+    property_requirements: PropertyRequirements = Field(default_factory=PropertyRequirements)
 
     @model_validator(mode="after")
     def validate_permission(self):

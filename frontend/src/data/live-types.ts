@@ -7,6 +7,21 @@ export const LEAD_SCORE_STYLES: Record<Likelihood, string> = {
   Cold: "border-blue-200 bg-blue-50 text-blue-700",
 };
 export interface ClerkConfig { enabled: boolean; publishable_key: string; proxy_url: string }
+export interface PropertyRequirements {
+  currency: "USD";
+  budget_min: number | null;
+  budget_max: number | null;
+  preferred_areas: string;
+  property_type: "not-recorded" | "any" | "house" | "condo" | "townhouse" | "apartment" | "multi-family" | "land" | "commercial" | "other";
+  bedrooms_min: number | null;
+  bathrooms_min: number | null;
+  must_haves: string;
+  deal_breakers: string;
+}
+export const EMPTY_PROPERTY_REQUIREMENTS: PropertyRequirements = {
+  currency: "USD", budget_min: null, budget_max: null, preferred_areas: "", property_type: "not-recorded",
+  bedrooms_min: null, bathrooms_min: null, must_haves: "", deal_breakers: "",
+};
 export interface LeadFields {
   stage: LiveStage; notes: string;
   intent: "unknown" | "exploring" | "ready" | "not-interested";
@@ -14,6 +29,7 @@ export interface LeadFields {
   financing: "unknown" | "ready" | "not-ready";
   engagement: "unknown" | "responsive" | "no-response";
   consent: boolean; consent_note: string; email_enabled: boolean;
+  property_requirements: PropertyRequirements;
 }
 export interface LeadCreate extends LeadFields { name: string; email: string }
 export interface LeadUpdate extends LeadFields { revision: number }

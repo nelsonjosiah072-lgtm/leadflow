@@ -80,8 +80,8 @@ export function DemoModal({ open, onOpenChange }: { open: boolean; onOpenChange:
               <DialogTitle className="text-xl font-semibold text-navy" data-testid="demo-success-title">
                 Thanks! Your demo request has been recorded in this prototype.
               </DialogTitle>
-              <DialogDescription className="text-[15px] leading-relaxed text-ink-muted">
-                This is a frontend-only prototype, so no demo has been scheduled and no information was sent. Here's what you entered:
+              <DialogDescription className="text-[15px] leading-relaxed text-ink-muted" data-testid="demo-success-disclosure">
+                This form is local-only, so no demo has been scheduled and no information was sent. Here's what you entered:
               </DialogDescription>
             </div>
             <dl className="w-full divide-y divide-line rounded-xl border border-line bg-canvas text-sm">
@@ -113,8 +113,8 @@ export function DemoModal({ open, onOpenChange }: { open: boolean; onOpenChange:
               <DialogTitle className="text-[22px] leading-tight font-semibold text-navy">
                 Let's Find the Right Solution for Your Team.
               </DialogTitle>
-              <DialogDescription className="mt-2 text-[15px] leading-relaxed text-ink-muted">
-                Tell us a little about your real estate business so we can make your demo relevant.
+              <DialogDescription className="mt-2 text-[15px] leading-relaxed text-ink-muted" data-testid="demo-form-description">
+                Try this form with sample details. It stays in your browser and does not send a request to a sales team.
               </DialogDescription>
             </div>
             <div className="grid gap-4 p-7 sm:p-8">
@@ -205,7 +205,7 @@ export function DemoModal({ open, onOpenChange }: { open: boolean; onOpenChange:
                   "Book a Demo"
                 )}
               </button>
-              <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-ink-muted">
+              <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-ink-muted" data-testid="demo-form-local-disclosure">
                 <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
                 Prototype form — your details stay in this browser and are not sent to anyone.
               </p>
