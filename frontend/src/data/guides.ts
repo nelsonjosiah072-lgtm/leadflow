@@ -5,10 +5,10 @@ export const FEATURE_GUIDES: FeatureGuide[] = [
     { title: "Add one prospect", text: "Select Add lead and enter a real enquiry contact. Record only what they told you. Creating a lead does not send an email, and example.com addresses are rejected." },
     { title: "Keep permission explicit", text: "Only enable follow-up emails if the person initiated the enquiry and agreed to contact. Record when and how permission was given. Never add bought, scraped, or cold-outreach lists." },
   ] },
-  { id: "likelihood", title: "Understand the five likelihood levels", description: "See why a prospect looks more or less ready to become a customer.", view: "leads", target: "live-priority-summary", steps: [
+  { id: "likelihood", title: "Understand Hot, Warm, and Cold leads", description: "Read the red, orange, and blue ratings to understand buying readiness.", view: "leads", target: "live-priority-summary", steps: [
     { title: "Record readiness, not assumptions", text: "Edit a lead's buying intent, purchase timeframe, financing readiness, and engagement. Leave unknown information as Not recorded; names, demographics, and lead source are not scoring inputs." },
-    { title: "Read the five levels", text: "Highly likely, Very likely, Neutral, Unlikely, and Highly unlikely are transparent rule-based estimates. They are not proven predictions or conversion percentages. An explicitly uninterested prospect is Highly unlikely." },
-    { title: "Review the reasons", text: "Save changes to recalculate the rating. Use the five tiles to filter, and How ratings work to see the scoring rules. Converted records are already customers and do not count as active prospects." },
+    { title: "Read the three ratings", text: "Hot is red: stronger buying-readiness signals, 65 points or more. Warm is orange: developing or unknown readiness, 40–64 points. Cold is blue: weaker readiness, below 40 points. These are rule-based estimates, not conversion percentages or guarantees. Explicitly uninterested prospects are Cold." },
+    { title: "Review the reasons", text: "Save changes to recalculate the rating. Use the Hot, Warm, and Cold tiles to filter, and How ratings work to see the rules. Converted records are already customers and do not count as active prospects. The Guide tab at the top brings you back to these instructions." },
   ] },
   { id: "priorities", title: "Contact the best leads first", description: "Balance customer likelihood with follow-up urgency.", view: "focus", target: "contact-first-panel", steps: [
     { title: "Start with Contact first", text: "The contact list combines likelihood with overdue and due-today follow-ups. A neglected, promising lead can rise above one whose next email is already scheduled for later." },

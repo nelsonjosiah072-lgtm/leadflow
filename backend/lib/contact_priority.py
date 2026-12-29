@@ -10,8 +10,9 @@ def contact_priority_for(lead: dict) -> ContactPriority:
     if lead["stage"] == "Converted" or lead.get("unsubscribed") or lead.get("intent") == "not-interested":
         return ContactPriority(score=0, urgency="excluded", reasons=["Converted, opted out, or explicitly not interested — excluded from suggested contacts."])
     likelihood = priority_for(lead)
-    score = likelihood.rank * 20
-    reasons = [f"{likelihood.level} customer likelihood"]
+    # Keep readiness comparable with the existing urgency bonuses: 100 / 60 / 20.
+    score = likelihood.rank * 40 - 20
+    reasons = [f"{likelihood.level} lead readiness"]
     current = datetime.now(timezone.utc)
     due = utc(lead.get("next_contact_at"))
     if due and due < current:

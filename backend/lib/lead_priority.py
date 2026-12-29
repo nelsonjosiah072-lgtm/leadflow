@@ -3,7 +3,7 @@ from models.live_leads import Priority
 def priority_for(lead: dict) -> Priority:
     """Transparent readiness heuristic, not a trained probability model."""
     if lead["stage"] == "Converted":
-        return Priority(level="Highly likely", rank=5, reasons=["Already converted — this is a customer, not an active prospect prediction."])
+        return Priority(level="Hot", rank=3, reasons=["Already converted — this is a customer, not an active prospect prediction."])
     score = 50
     reasons = []
     factors = [
@@ -18,14 +18,10 @@ def priority_for(lead: dict) -> Priority:
         reasons.append(reason)
     if lead["intent"] == "not-interested":
         score = 0
-    if score >= 80:
-        level, rank = "Highly likely", 5
-    elif score >= 65:
-        level, rank = "Very likely", 4
+    if score >= 65:
+        level, rank = "Hot", 3
     elif score >= 40:
-        level, rank = "Neutral", 3
-    elif score >= 20:
-        level, rank = "Unlikely", 2
+        level, rank = "Warm", 2
     else:
-        level, rank = "Highly unlikely", 1
+        level, rank = "Cold", 1
     return Priority(level=level, rank=rank, reasons=reasons)

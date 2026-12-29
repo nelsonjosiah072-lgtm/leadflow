@@ -1,6 +1,11 @@
 export type LiveStage = "New" | "Contacted" | "Qualified" | "Appointment" | "Converted";
-export const LIKELIHOODS = ["Highly likely", "Very likely", "Neutral", "Unlikely", "Highly unlikely"] as const;
+export const LIKELIHOODS = ["Hot", "Warm", "Cold"] as const;
 export type Likelihood = (typeof LIKELIHOODS)[number];
+export const LEAD_SCORE_STYLES: Record<Likelihood, string> = {
+  Hot: "border-red-200 bg-red-50 text-red-700",
+  Warm: "border-orange-200 bg-orange-50 text-orange-700",
+  Cold: "border-blue-200 bg-blue-50 text-blue-700",
+};
 export interface ClerkConfig { enabled: boolean; publishable_key: string; proxy_url: string }
 export interface LeadFields {
   stage: LiveStage; notes: string;

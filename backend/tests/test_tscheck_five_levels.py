@@ -1,8 +1,7 @@
-"""Five lead likelihood levels reflecting readiness.
+"""Three current lead readiness ratings, replacing the original five categories.
 
-Criterion: "Five lead likelihood levels reflecting readiness." Verifies all five exact
-labels are reachable from documented signals, unknown is neutral, explicit not-interested
-is Highly unlikely, and reasons are explained.
+Hot, Warm and Cold are reachable; unknown readiness remains Warm,
+explicit not-interested is Cold, and each result explains its factors.
 """
 import sys
 import uuid
@@ -12,17 +11,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from clerk_helper import token_for
 
 
-def test_five_likelihood_levels_from_signals(client):
+def test_three_lead_ratings_from_signals(client):
     token = token_for("owner")
     headers = {"Authorization": f"Bearer {token}"}
     suffix = uuid.uuid4().hex[:8]
 
     cases = [
-        ("Neutral", {}),
-        ("Highly likely", {"stage": "Qualified", "intent": "ready", "timeframe": "soon", "financing": "ready"}),
-        ("Very likely", {"intent": "ready", "engagement": "responsive"}),
-        ("Unlikely", {"intent": "exploring"}),
-        ("Highly unlikely", {"intent": "not-interested"}),
+        ("Warm", {}),
+        ("Hot", {"stage": "Qualified", "intent": "ready", "timeframe": "soon", "financing": "ready"}),
+        ("Hot", {"intent": "ready", "engagement": "responsive"}),
+        ("Cold", {"intent": "exploring"}),
+        ("Cold", {"intent": "not-interested"}),
     ]
 
     created_ids = []

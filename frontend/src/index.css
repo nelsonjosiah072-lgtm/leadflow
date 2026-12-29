@@ -183,6 +183,17 @@
   transition: outline-color 150ms ease;
 }
 
+/* Informational toasts must not block lead actions beneath them. Keep their
+   explicit close/action controls usable by pointer and keyboard. */
+[data-sonner-toaster],
+[data-sonner-toast] {
+  pointer-events: none !important;
+}
+[data-sonner-toast] button,
+[data-sonner-toast] a {
+  pointer-events: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

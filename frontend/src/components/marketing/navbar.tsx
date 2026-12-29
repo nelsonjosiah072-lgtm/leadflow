@@ -52,7 +52,7 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-[68px] w-full max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
         <Logo />
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {NAV_SECTIONS.map((s) => (
             <button key={s.id} type="button" data-testid={`nav-link-${s.id}`} onClick={() => goTo(s.id)} className={linkCls}>
               {s.label}
@@ -65,6 +65,14 @@ export function Navbar() {
           >
             Pricing
           </Link>
+          <Link
+            to="/help"
+            data-testid="nav-link-guide"
+            aria-current={pathname === "/help" ? "page" : undefined}
+            className={cn(linkCls, pathname === "/help" && "bg-slate-100 text-navy")}
+          >
+            Guide
+          </Link>
         </nav>
         <div className="flex items-center gap-2">
           <BookDemoButton testId="nav-book-demo-button" size="sm" className="hidden sm:inline-flex" />
@@ -73,7 +81,7 @@ export function Navbar() {
             data-testid="nav-mobile-menu-button"
             aria-label="Open menu"
             onClick={() => setOpen(true)}
-            className="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-white text-navy md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-white text-navy lg:hidden"
           >
             <Menu className="size-5" />
           </button>
@@ -117,6 +125,15 @@ export function Navbar() {
               className="rounded-xl px-4 py-3.5 text-[17px] font-medium text-navy hover:bg-slate-50"
             >
               Pricing
+            </Link>
+            <Link
+              to="/help"
+              onClick={() => setOpen(false)}
+              data-testid="nav-mobile-link-guide"
+              aria-current={pathname === "/help" ? "page" : undefined}
+              className="rounded-xl px-4 py-3.5 text-[17px] font-medium text-navy hover:bg-slate-50"
+            >
+              Guide
             </Link>
           </nav>
           <div className="mt-auto border-t border-line p-5">

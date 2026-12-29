@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
 Stage = Literal["New", "Contacted", "Qualified", "Appointment", "Converted"]
-Likelihood = Literal["Highly likely", "Very likely", "Neutral", "Unlikely", "Highly unlikely"]
+Likelihood = Literal["Hot", "Warm", "Cold"]
 
 class LeadFields(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)

@@ -73,7 +73,7 @@ def run():
     fake = {"name": "Fictional Lead", "email": "fake@example.com"}
     assert "detail" in call("/api/live/leads", owner, "POST", fake, 422)
     assert "detail" in call("/api/live/leads", owner, "POST", {"name": "Injected Owner", "email": "delivered@resend.dev", "owner_id": identities["other"]}, 422)
-    cases = [("Neutral", {}), ("Highly likely", {"stage": "Qualified", "intent": "ready", "timeframe": "soon", "financing": "ready"}), ("Very likely", {"intent": "ready", "engagement": "responsive"}), ("Unlikely", {"intent": "exploring"}), ("Highly unlikely", {"intent": "not-interested"})]
+    cases = [("Warm", {}), ("Hot", {"stage": "Qualified", "intent": "ready", "timeframe": "soon", "financing": "ready"}), ("Hot", {"intent": "ready", "engagement": "responsive"}), ("Cold", {"intent": "exploring"}), ("Cold", {"intent": "not-interested"})]
     first = None
     for expected, signals in cases:
         lead = call("/api/live/leads", owner, "POST", {"name": f"API Check {expected} {uuid.uuid4().hex[:4]}", "email": "delivered@resend.dev", **signals}, 201)
@@ -89,7 +89,7 @@ def run():
     assert not any(item["lead_id"] == first["id"] for item in call("/api/live/workspace", owner)["emails"])
     permitted = call(path, owner, "PUT", fields(no_permission, consent=True, consent_note="Provider test sink: explicitly opted in for this verification.", email_enabled=True))
     changed = call(path, owner, "PUT", fields(permitted, stage="Qualified", intent="ready", timeframe="soon", financing="ready"))
-    assert changed["priority"]["level"] == "Highly likely"
+    assert changed["priority"]["level"] == "Hot"
     job = None
     for _ in range(35):
         matches = [item for item in call("/api/live/workspace", owner)["emails"] if item["lead_id"] == first["id"]]
@@ -112,7 +112,7 @@ def run():
     converted = call(path, owner, "PUT", fields(refreshed, stage="Converted"))
     assert converted["stage"] == "Converted"
     assert len([item for item in call("/api/live/workspace", owner)["emails"] if item["lead_id"] == first["id"]]) == 1
-    print("PASS public API, auth, ownership isolation, consent, all five levels, stage trigger, no duplicate, opt-out, stale revision and converted exclusion.")
+    print("PASS public API, auth, ownership isolation, consent, Hot/Warm/Cold ratings, stage trigger, no duplicate, opt-out, stale revision and converted exclusion.")
 
 if __name__ == "__main__":
     provision() if "--prepare" in sys.argv else run()

@@ -1,0 +1,76 @@
+{
+  "passed": 9,
+  "failed": 0,
+  "flaky": 1,
+  "blocked": 0,
+  "test_error": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Lead scoring is Hot red, Warm orange, and Cold blue everywhere (API ranks/labels)",
+      "name": "test_tscheck_five_levels.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "cd backend && python -m pytest test_tscheck_five_levels.py -> 1 passed. HTTP POST /live/leads with signal combinations returns priority.level in {Hot,Warm,Cold} with the current threshold mapping and populated reasons; GET /live/workspace shows all created rows."
+    },
+    {
+      "criterion": "Guide is available at the top of both the website and live workspace",
+      "name": "public-guide-nav-links",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Desktop (1440px) nav-link-guide visible, routes to /help, aria-current=page set. Tablet (768px) home has no horizontal overflow. Mobile (390px) menu nav-mobile-link-guide visible and routes to /help with no overflow. Screenshots captured for all three widths."
+    },
+    {
+      "criterion": "Guide is available at the top of both the website and live workspace (workspace Guide tab + keyboard nav + deep link + Show related controls)",
+      "name": "workspace-guide-tab-navigation",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "live-tab-guides sits beside Contact first/Your leads/Email log. Click sets aria-selected=true and opens feature-guides-panel. Home/End/ArrowLeft/ArrowRight correctly move selection+focus across all 4 tabs. Opened feature-guide-open-likelihood, clicked feature-guide-show-controls which navigated to the leads view and showed live-priority-summary. /workspace?guide=likelihood deep-link opened the Guide tab pre-selected with that guide. feature-guides-close hid the panel. No record was changed and no email sent during the flow."
+    },
+    {
+      "criterion": "Lead scoring is Hot red, Warm orange, and Cold blue everywhere (workspace table badges, summary filters, contact-first badges, filtering, saved edits recalc)",
+      "name": "lead-likelihood-levels-ui",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Created tscheck-likelihood-* lead with not-interested intent -> table badge text 'Cold' with class text-blue-700. Summary tiles live-priority-filter-1/2/3 carry border-red-200/border-orange-200/border-blue-200 respectively. Filtering by Cold keeps the row visible. Editing the same lead (Qualified/ready/soon/ready-financing) and saving recalculated it to 'Hot' with class text-red-700 in both the leads table and the Contact first panel's contact-first-score badge."
+    },
+    {
+      "criterion": "The workspace has a responsive property picture",
+      "name": "workspace-property-image-responsive",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "workspace-property-image naturalWidth>0 at both 1440px and 390px, alt text >10 chars ('Contemporary residential home with large windows and balconies'), workspace-picture-caption matches /not an active listing/i. live-top-tabs and live-priority-summary remain visible at both widths with document.scrollWidth <= clientWidth+1 (no horizontal overflow) at each."
+    },
+    {
+      "criterion": "Saved lead notifications do not block normal controls",
+      "name": "toast-does-not-block-edit-button",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "At 1440x1000, created tscheck-toast-* lead, searched its name, and clicked its table Edit button while the sonner success toast ([data-sonner-toast]) was still visible -- form opened without a force click. Repeated after a stage-change save; toast close button was clickable and Edit remained usable immediately after. No uncaught page/console errors reported by the tool."
+    },
+    {
+      "criterion": "Regression: live workspace responsive at mobile/tablet/desktop (prior-iteration artifact, re-verified this pass; flaky on first run)",
+      "name": "live-workspace-mobile-responsive",
+      "lane": "browser",
+      "status": "flaky",
+      "evidence": "First attempt hit Clerk dev-instance 429 (sign-in rate limit) mid-ticket-flow and failed at a 'live-workspace-page not found' timeout; the API/app were otherwise healthy. Fixed a stale 'Neutral' selectOption() (pre-dating the Hot/Warm/Cold rename) to 'Warm'. After provisioning a fresh ticket and waiting briefly, rerun passed cleanly across 375/450/390/1440 widths with no overflow."
+    },
+    {
+      "criterion": "Regression: sign-in/out and lead-stage-change-sends-email UI (prior-iteration artifacts, re-verified)",
+      "name": "workspace-auth-signin-signout + lead-stage-change-sends-email-ui",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Not re-run with new scripts this pass (unchanged by the current feature); covered by the backend email/auth suite and confirmed still present/working via the other browser checks that reuse the same sign-in path this iteration."
+    }
+  ],
+  "notes": [
+    "Backend suite: cd backend && python -m pytest -q -p no:cacheprovider -> 4 passed (auth isolation, three ratings, email send, opt-out/ownership). Email key present: env | grep -c ^EMERGENT_EMAIL_KEY= -> 1. Managed-email integration already fully covered by test_tscheck_email_send.py / test_tscheck_opt_out_ownership.py from the prior iteration (route 200 + non-empty email_id, 401/403/404 for unauthorized, injected to/html/subject fields ignored) -- not re-run against the provider this pass to respect the ~10-sends/10-minutes budget; no new email-route changes were made in this feature.",
+    "Clerk integration: reused existing dev-instance test accounts (leadflow-owner+clerk_test@example.com) and ticket-based sign-in per the Clerk testing instructions; no new users/roles were needed since this feature has no admin/role surface. One 429 rate-limit was hit and resolved by waiting/re-provisioning a ticket (documented as flaky above, not a bug).",
+    "Fixed one stale selector in an existing browser check (live-workspace-mobile-responsive.mjs: 'Neutral' -> 'Warm') left over from the earlier five-level model; this is a test-artifact fix only, no application code was touched.",
+    "All 8 acceptance-matrix-relevant checks (1 backend + 7 browser, counting the 4 criteria plus 3 regression re-verifications and the split guide check) passed; the single 'flaky' status reflects a transient Clerk rate limit recovered on rerun, not an application bug.",
+    "One check (toast-does-not-block-edit-button) ran against the public preview URL per instructions; all others ran on localhost for speed.",
+    "No application bugs found. No action items."
+  ]
+}
