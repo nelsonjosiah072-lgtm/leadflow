@@ -1,0 +1,8 @@
+crons:
+  - name: leadflow-followups
+    description: "Sends due, permission-based enquiry follow-ups and prevents duplicate sends"
+    cron: "*/15 * * * *"
+    endpoint: "{{BASE_URL}}/api/cron/followups"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true

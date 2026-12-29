@@ -13,8 +13,15 @@ export interface LeadFields {
 export interface LeadCreate extends LeadFields { name: string; email: string }
 export interface LeadUpdate extends LeadFields { revision: number }
 export interface Priority { level: Likelihood; rank: number; reasons: string[] }
-export interface LiveLead extends LeadCreate { id: string; revision: number; created_at: string; updated_at: string; priority: Priority; unsubscribed: boolean }
-export interface EmailJob { id: string; lead_id: string; lead_name: string; stage: LiveStage; status: "queued" | "sending" | "accepted" | "failed" | "cancelled" | "unknown"; created_at: string; detail: string; provider_id: string | null }
-export interface LiveWorkspace { leads: LiveLead[]; emails: EmailJob[]; email_configured: boolean; reply_to: string; server_time: string }
+export interface ContactPriority { score: number; urgency: "overdue" | "due-today" | "upcoming" | "unscheduled" | "excluded"; reasons: string[] }
+export interface ContactRecord { id: string; kind: "call" | "meeting" | "email"; notes: string; logged_at: string; scheduled_for: string | null }
+export interface ContactLogCreate { revision: number; request_id: string; kind: "call" | "meeting" | "email"; notes: string; schedule_next: boolean; delay_days: 1 | 2 | 3 | 7 }
+export interface NextContactUpdate { revision: number; due_at: string | null }
+export interface SchedulerStatus { configured: boolean; last_run_at: string | null; last_run_status: string }
+export interface CronEnvelope { event: "schedule.triggered"; schedule_id: string; run_id: string; dispatch_time: string; job_id?: string | null; data?: null }
+export interface CronAck { accepted: boolean; duplicate: boolean }
+export interface LiveLead extends LeadCreate { id: string; revision: number; created_at: string; updated_at: string; priority: Priority; unsubscribed: boolean; last_contact_at: string | null; next_contact_at: string | null; contact_history: ContactRecord[]; contact_priority: ContactPriority }
+export interface EmailJob { id: string; lead_id: string; lead_name: string; stage: LiveStage; status: "scheduled" | "queued" | "sending" | "accepted" | "failed" | "cancelled" | "unknown"; created_at: string; detail: string; provider_id: string | null; kind: "stage-change" | "scheduled-followup"; due_at: string | null }
+export interface LiveWorkspace { leads: LiveLead[]; emails: EmailJob[]; email_configured: boolean; reply_to: string; server_time: string; scheduler: SchedulerStatus }
 export interface ActionResult { message: string }
 export interface UnsubscribeInfo { unsubscribed: boolean }

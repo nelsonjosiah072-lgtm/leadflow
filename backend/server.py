@@ -19,6 +19,7 @@ load_dotenv(ROOT_DIR / '.env')
 from lib.db import client, db, ensure_indexes
 from clerk_auth import clerk_router
 from routers.live_leads import router as live_router
+from routers.followups import router as followup_router
 
 
 # Startup runs before the yield, shutdown after it. Add your own setup/teardown here.
@@ -82,4 +83,5 @@ logger = logging.getLogger(__name__)
 
 api_router.include_router(clerk_router)
 api_router.include_router(live_router)
+api_router.include_router(followup_router)
 app.include_router(api_router)

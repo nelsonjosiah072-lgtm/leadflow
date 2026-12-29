@@ -23,7 +23,10 @@ INDEXES: dict[str, list[IndexModel]] = {
     "live_emails": [IndexModel([("id", ASCENDING)], unique=True, name="email_id"), IndexModel([("owner_id", ASCENDING), ("created_at", DESCENDING)], name="owner_emails"), IndexModel([("owner_id", ASCENDING), ("lead_id", ASCENDING), ("status", ASCENDING)], name="lead_emails")],
     "live_limits": [IndexModel([("id", ASCENDING)], unique=True, name="limit_id"), IndexModel([("expires_at", ASCENDING)], expireAfterSeconds=0, name="limit_expiry")],
     "live_unsubscribes": [IndexModel([("token_hash", ASCENDING)], unique=True, name="unsubscribe_token")],
+    "live_cron_runs": [IndexModel([("id", ASCENDING)], unique=True, name="cron_run_id"), IndexModel([("expires_at", ASCENDING)], expireAfterSeconds=0, name="cron_expiry")],
+    "live_scheduler": [IndexModel([("id", ASCENDING)], unique=True, name="scheduler_id")],
 }
+INDEXES["live_emails"].append(IndexModel([("status", ASCENDING), ("due_at", ASCENDING)], name="due_emails"))
 
 
 async def ensure_indexes() -> None:
