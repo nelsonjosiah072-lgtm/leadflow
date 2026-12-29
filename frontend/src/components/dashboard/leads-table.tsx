@@ -12,7 +12,7 @@ export const selectClass = "h-10 max-w-full rounded-lg border border-line bg-whi
 type SortKey = "name" | "email" | "phone" | "source" | "agentId" | "status" | "lastContact";
 const COLUMNS: { key: SortKey; label: string }[] = [{ key: "name", label: "Name" }, { key: "email", label: "Email" }, { key: "phone", label: "Phone" }, { key: "source", label: "Lead Source" }, { key: "agentId", label: "Assigned Agent" }, { key: "status", label: "Status" }, { key: "lastContact", label: "Last Contact" }];
 
-export function LeadsTable({ leads, onOpen }: { leads: Lead[]; onOpen: (id: string) => void }) {
+export function LeadsTable({ leads, onOpen, onSearch, guidedLeadId }: { leads: Lead[]; onOpen: (id: string) => void; onSearch?: (query: string) => void; guidedLeadId?: string }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [source, setSource] = useState("");
@@ -29,11 +29,11 @@ export function LeadsTable({ leads, onOpen }: { leads: Lead[]; onOpen: (id: stri
     return x.localeCompare(y) * (ascending ? 1 : -1);
   }), [leads, search, status, source, sort, ascending]);
   const currentPage = Math.min(page, Math.max(0, Math.ceil(filtered.length / size) - 1));
-  const resetFilters = () => { setSearch(""); setSource(""); setStatus(""); setPage(0); };
+  const resetFilters = () => { setSearch(""); onSearch?.(""); setSource(""); setStatus(""); setPage(0); };
 
   return <section className="overflow-hidden rounded-xl border border-line bg-white shadow-card" data-testid="leads-table-panel">
     <div className="flex flex-col gap-3 border-b border-line p-5 sm:flex-row sm:items-center">
-      <div className="relative flex-1"><Search className="absolute top-3 left-3 size-4 text-ink-muted" /><Input className="h-10 bg-white pl-9" placeholder="Search names, emails, interests…" aria-label="Search leads" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} data-testid="lead-search" /></div>
+      <div className="relative flex-1"><Search className="absolute top-3 left-3 size-4 text-ink-muted" /><Input className="h-10 bg-white pl-9" placeholder="Search names, emails, interests…" aria-label="Search leads" value={search} onChange={(e) => { setSearch(e.target.value); onSearch?.(e.target.value); setPage(0); }} data-tour-highlight={!!guidedLeadId && !search} data-testid="lead-search" /></div>
       <div className="flex flex-wrap gap-2"><select className={selectClass} value={status} onChange={(e) => { setStatus(e.target.value); setPage(0); }} aria-label="Filter by status" data-testid="lead-filter-status"><option value="">All statuses</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
         <select className={selectClass} value={source} onChange={(e) => { setSource(e.target.value); setPage(0); }} aria-label="Filter by lead source" data-testid="lead-filter-source"><option value="">All sources</option>{SOURCES.map((s) => <option key={s}>{s}</option>)}</select>
         {(search || status || source) && <Button variant="ghost" onClick={resetFilters} data-testid="lead-clear-filters">Clear</Button>}
@@ -42,7 +42,7 @@ export function LeadsTable({ leads, onOpen }: { leads: Lead[]; onOpen: (id: stri
     <div className="overflow-x-auto" data-testid="lead-table-scroll"><table className="w-full min-w-[1180px] text-left text-sm" data-testid="lead-table">
       <thead className="bg-slate-50/80"><tr>{COLUMNS.map((col) => <th key={col.key} scope="col" aria-sort={sort === col.key ? ascending ? "ascending" : "descending" : "none"} className="px-5 py-3 font-medium text-ink-muted"><button className="inline-flex items-center gap-1.5 rounded py-1 text-xs transition-colors hover:text-brand" data-testid={`lead-sort-${col.key.toLowerCase()}`} onClick={() => { if (sort === col.key) setAscending(!ascending); else { setSort(col.key); setAscending(true); } setPage(0); }}>{col.label}{sort === col.key ? ascending ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" /> : <ArrowUpDown className="size-3 opacity-50" />}</button></th>)}<th className="px-5 py-3 text-xs font-medium text-ink-muted" data-testid="lead-actions-heading">Actions</th></tr></thead>
       <tbody className="divide-y divide-line">{filtered.slice(currentPage * size, (currentPage + 1) * size).map((lead) => <tr key={lead.id} className="transition-colors hover:bg-blue-50/40" data-testid={`lead-row-${lead.id.toLowerCase()}`}>
-        <td className="px-5 py-4"><button onClick={() => onOpen(lead.id)} className="whitespace-nowrap text-left font-medium text-navy hover:text-brand" data-testid={`lead-open-${lead.id.toLowerCase()}`}>{lead.name}<span className="mt-1 block text-[11px] font-normal text-ink-muted">{lead.tags[0]}</span></button></td>
+        <td className="px-5 py-4"><button onClick={() => onOpen(lead.id)} className="rounded whitespace-nowrap text-left font-medium text-navy hover:text-brand" data-tour-highlight={guidedLeadId === lead.id && !!search} data-testid={`lead-open-${lead.id.toLowerCase()}`}>{lead.name}<span className="mt-1 block text-[11px] font-normal text-ink-muted">{lead.tags[0]}</span></button></td>
         <td className="px-5 py-4 text-xs" data-testid={`lead-email-${lead.id.toLowerCase()}`}>{lead.email}</td><td className="whitespace-nowrap px-5 py-4 text-xs" data-testid={`lead-phone-${lead.id.toLowerCase()}`}>{lead.phone}</td>
         <td className="whitespace-nowrap px-5 py-4 text-xs" data-testid={`lead-source-${lead.id.toLowerCase()}`}>{lead.source}</td>
         <td className="px-5 py-4"><div className="flex items-center gap-2 whitespace-nowrap text-xs" data-testid={`lead-agent-${lead.id.toLowerCase()}`}><AgentAvatar id={lead.agentId} className="size-6 text-[9px]" />{agentById(lead.agentId).name}</div></td>

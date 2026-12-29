@@ -170,6 +170,19 @@
   .tabular { font-variant-numeric: tabular-nums; }
 }
 
+/* In-flow walkthrough guidance: no spotlight overlay or blocked controls. */
+[data-tour-highlight="true"],
+[data-guided-step="1"][data-guided-agent-changed="false"] [data-testid="lead-detail-agent"],
+[data-guided-step="1"][data-guided-agent-changed="true"][data-guided-note-changed="false"] [data-testid="lead-detail-notes"],
+[data-guided-step="1"][data-guided-agent-changed="true"][data-guided-note-changed="true"] [data-testid="lead-detail-save"],
+[data-guided-step="2"] [data-testid="lead-detail-status"],
+[data-guided-step="3"] [data-testid="lead-detail-followup"] {
+  outline: 2px solid #3B82F6;
+  outline-offset: 3px;
+  scroll-margin-top: 100px;
+  transition: outline-color 150ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
