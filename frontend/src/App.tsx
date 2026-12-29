@@ -1,11 +1,27 @@
 import { Routes, Route } from "react-router-dom";
 import Home from "@/pages/Home";
+import Pricing from "@/pages/Pricing";
+import Dashboard from "@/pages/Dashboard";
+import Placeholder from "@/pages/Placeholder";
+import { DemoModalProvider } from "@/lib/demo-modal-context";
+import { Toaster } from "@/components/ui/sonner";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-    </Routes>
+    <DemoModalProvider>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/about" element={<Placeholder title="About" />} />
+        <Route path="/contact" element={<Placeholder title="Contact" />} />
+        <Route path="/help" element={<Placeholder title="Help Center" />} />
+        <Route path="/privacy" element={<Placeholder title="Privacy Policy" />} />
+        <Route path="/terms" element={<Placeholder title="Terms of Service" />} />
+        <Route path="*" element={<Placeholder title="Page not found" notFound />} />
+      </Routes>
+      <Toaster richColors closeButton />
+    </DemoModalProvider>
   );
 }

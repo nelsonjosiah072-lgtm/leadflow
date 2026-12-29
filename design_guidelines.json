@@ -1,0 +1,382 @@
+{
+  "theme": "light",
+  "project_name": "LeadFlow",
+  "brand_positioning": "Premium real estate lead management SaaS combining CRM velocity, pipeline automation, and conversion intelligence for high-performing realtors and brokerages.",
+  "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST + ARCHETYPE 5: LUXURY MINIMAL (Linear/Attio inspired precision with crisp slate lines and deep obsidian navy anchors)",
+  "colors": {
+    "primary_navy": "#101C31",
+    "primary_blue": "#3B82F6",
+    "primary_blue_hover": "#2563EB",
+    "background": "#F8FAFC",
+    "white": "#FFFFFF",
+    "main_text": "#334155",
+    "heading_text": "#0F172A",
+    "muted_text": "#64748B",
+    "success_green": "#16A34A",
+    "border_color": "#E2E8F0",
+    "border_subtle": "#F1F5F9",
+    "accent": "#3B82F6",
+    "on_accent": "#FFFFFF",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "link": "#2563EB",
+          "error": "#DC2626",
+          "success": "#16A34A"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "border": "#E2E8F0",
+          "hover_bg": "#F1F5F9",
+          "active_accent": "#3B82F6"
+        }
+      },
+      {
+        "name": "inverse_hero_cta",
+        "kind": "solid",
+        "bg": "#101C31",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#60A5FA",
+          "badge_bg": "#1E293B",
+          "badge_border": "#334155"
+        }
+      },
+      {
+        "name": "modal_overlay",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B"
+      },
+      {
+        "name": "dashboard_sidebar",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "active_bg": "#EFF6FF",
+          "active_text": "#1D4ED8"
+        }
+      },
+      {
+        "name": "badge_success",
+        "kind": "solid",
+        "bg": "#DCFCE7",
+        "on_bg": "#15803D",
+        "on_bg_muted": "#166534"
+      },
+      {
+        "name": "badge_warning",
+        "kind": "solid",
+        "bg": "#FEF3C7",
+        "on_bg": "#B45309",
+        "on_bg_muted": "#92400E"
+      },
+      {
+        "name": "badge_blue",
+        "kind": "solid",
+        "bg": "#DBEAFE",
+        "on_bg": "#1E40AF",
+        "on_bg_muted": "#1D4ED8"
+      }
+    ]
+  },
+  "typography": {
+    "font_family_sans": "Geist Variable, -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_heading": "Geist Variable, -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_mono": "Geist Mono Variable, monospace",
+    "import_statement": "@import \"@fontsource-variable/geist\";\n@import \"@fontsource-variable/geist-mono\";",
+    "scale_px": {
+      "display": 56,
+      "h1": 48,
+      "h2": 32,
+      "h3": 22,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "headline_tracking": "tracking-tight",
+      "overline_style": "text-xs font-semibold uppercase tracking-[0.18em] text-blue-600",
+      "body_line_height": "leading-relaxed"
+    }
+  },
+  "entry_surfaces": {
+    "/": "editorial split hero — left: high-authority headline, value metrics, primary 'Book a Demo' CTA; right: interactive realistic real estate CRM preview card with live status pills and SLA countdowns",
+    "/pricing": "clean Swiss-structured pricing studio — monthly/annual toggle with savings pill, 3-tier plan grid with highlighted Team plan, detailed feature matrix, and objections accordion",
+    "/dashboard": "dense Linear-style real estate workspace — collapsible navigation sidebar, top quick-stats strip (248 Total, 32 Hot Leads, 86 Pipeline, 54 Follow-ups, 12 Closed MTD), view switching between Table, Kanban, Automation, Reports, and Settings with slide-out Lead Detail Drawer"
+  },
+  "design_rules": {
+    "border_radius": "rounded-xl (12px) to rounded-2xl (16px) for cards, rounded-lg (8px) for inputs/buttons, rounded-full for badges/pills",
+    "shadows": "shadow-sm for cards (`shadow-[0_1px_3px_rgba(16,28,49,0.05)]`), shadow-lg for modal and floating preview (`shadow-[0_12px_32px_rgba(16,28,49,0.08)]`)",
+    "borders": "1px solid #E2E8F0 on all cards and tables",
+    "cta_philosophy": "Single unified CTA across the marketing pages: 'Book a Demo' which triggers the shared interactive modal. In the dashboard: high-utility direct action buttons (e.g. 'Add Lead', 'Send Follow-up', 'Export CSV', 'Run Automation').",
+    "aesthetic_guidelines": "No cartoonish 3D icons, no AI emojis (🤖🧠), no heavy radial gradient soup. Pure high-density SaaS utility with crisp data typography, micro-badges, and instantaneous state updates."
+  },
+  "components_structure": {
+    "marketing_pages": [
+      {
+        "section": "Sticky Navbar",
+        "description": "Clean glassmorphic header (bg-white/80 backdrop-blur-md border-b border-slate-200), Logo with custom house/flow icon, links: Features, How It Works, Social Proof, Pricing, Dashboard Demo, and right-side 'Book a Demo' primary button."
+      },
+      {
+        "section": "Hero Section",
+        "description": "Badge 'New: Instant MLS & Zillow Webhook Ingestion', H1 'Turn Real Estate Inquiries Into Closed Deals in Minutes', subhead 'LeadFlow captures leads from Zillow, Realtor.com, and Meta ads, auto-qualifies buyer intent, and orchestrates instant agent follow-ups.', Primary CTA 'Book a Demo' + secondary link 'Explore Live Dashboard', and a high-fidelity interactive CRM screenshot / live card preview showing active buyer pipelines."
+      },
+      {
+        "section": "Problem Cards (The Leaky Funnel)",
+        "description": "3 high-contrast cards highlighting why brokerages lose $42k/mo in commissions: 1. Slow Speed-to-Lead (71% of buyers choose the 1st responder), 2. Messy Manual Spreadsheets, 3. Forgotten 30-Day Follow-ups."
+      },
+      {
+        "section": "6 Core Feature Cards with Mini Interactive Previews",
+        "features": [
+          {"name": "Instant Lead Capture", "desc": "Direct webhooks for Zillow Premier Agent, Realtor.com, Instagram Ads, and custom landing pages."},
+          {"name": "Visual Pipeline Kanban", "desc": "Drag-and-drop deals across Custom Stages: New, Contacted, Showing, Offer Sent, Escrow."},
+          {"name": "Smart Automated Follow-ups", "desc": "Multi-channel SMS & Email sequences triggered on lead status change and buyer property budget."},
+          {"name": "Intelligent Agent Routing", "desc": "Round-robin, territory-based, or speed-to-claim distribution rules for team brokerages."},
+          {"name": "Lead Detail Dossier", "desc": "Comprehensive buyer profile with pre-approval status, target neighborhoods, timeline, and full activity log."},
+          {"name": "Performance Analytics", "desc": "Real-time conversion rates, agent response times, and projected pipeline revenue with Recharts."}
+        ]
+      },
+      {
+        "section": "Large Dashboard Showcase",
+        "description": "Interactive interactive tabbed preview allowing visitors to toggle between 'Pipeline View', 'Speed-to-Lead Monitor', and 'Revenue Forecasting'."
+      },
+      {
+        "section": "Social Proof & Metrics",
+        "metrics": [
+          {"label": "Avg Response Time", "value": "1.8 mins", "sub": "Down from 4.2 hours"},
+          {"label": "Lead-to-Showing Rate", "value": "38.4%", "sub": "+22% increase"},
+          {"label": "Closed Volume Tracked", "value": "$420M+", "sub": "Across 1,200+ agents"}
+        ],
+        "testimonials": [
+          {"author": "Sarah Jenkins", "role": "Managing Broker, Pacific Crest Realty", "quote": "LeadFlow cut our agent response time from 3 hours to 90 seconds. Our conversion rate doubled in 60 days."},
+          {"author": "Marcus Vance", "role": "Top Producer ($48M/yr), Austin Urban Living", "quote": "The automated SMS follow-up sequence resurrected 14 dormant buyer leads in my first week alone."},
+          {"author": "Elena Rostova", "role": "Team Lead, Apex Real Estate Partners", "quote": "The round-robin distribution and pipeline visibility stopped leads from falling through the cracks."}
+        ]
+      },
+      {
+        "section": "How It Works (3 Steps)",
+        "steps": [
+          {"step": "01", "title": "Capture & Ingest", "desc": "Connect Zillow, Meta, and website forms in 60 seconds with instant parsing."},
+          {"step": "02", "title": "Score & Distribute", "desc": "Auto-qualify budget, pre-approval, and assign to the optimal agent immediately."},
+          {"step": "03", "title": "Automate & Close", "desc": "Launch personalized SMS/Email cadences and track through closing in Kanban."}
+        ]
+      },
+      {
+        "section": "Pricing Preview (/ and /pricing)",
+        "plans": [
+          {"tier": "Solo Agent", "price_monthly": 49, "price_annual": 39, "desc": "For independent top-producers managing their own high-volume pipeline.", "features": ["Up to 500 active leads", "1 Agent Seat", "Zillow & Meta Webhooks", "Automated SMS/Email Sequences", "Standard Analytics"]},
+          {"tier": "Team Pro", "popular": true, "price_monthly": 149, "price_annual": 119, "desc": "For growing real estate teams requiring lead routing and performance tracking.", "features": ["Unlimited active leads", "Up to 10 Agent Seats", "Round-Robin & Territory Routing", "Multi-stage Kanban Pipelines", "Speed-to-Lead SLA Alerts", "Custom Property Fields", "Priority Support"]},
+          {"tier": "Brokerage Enterprise", "price_monthly": 299, "price_annual": 239, "desc": "For full brokerages needing multi-office management and custom compliance.", "features": ["Unlimited Agent Seats", "Multi-office & Team Hierarchy", "Custom MLS / Zapier Integrations", "Advanced Revenue Forecasting", "Dedicated Account Manager", "Custom SLA & Audit Logs", "White-label Portal"]}
+        ]
+      },
+      {
+        "section": "10-Question FAQ Accordion",
+        "description": "Comprehensive interactive accordion addressing speed-to-lead, Zillow integrations, data export, mobile readiness, and team onboarding."
+      },
+      {
+        "section": "Final High-Impact CTA Banner",
+        "description": "Deep Navy background (#101C31), crisp white typography, 'Ready to stop losing buyer leads to competitors?', 'Book a Demo' button with guaranteed 15-minute walkthrough."
+      },
+      {
+        "section": "Footer",
+        "description": "4-column structured footer with Product, Solutions (Solo, Teams, Brokerages), Resources, and Legal links."
+      }
+    ],
+    "dashboard_views": [
+      {
+        "tab": "Overview",
+        "description": "Key metric cards (Total Leads: 248, Hot Leads: 32, In Pipeline: 86, Due Follow-ups: 54, Closed MTD: 12), Recharts monthly lead volume & conversion bar/area chart, Recent Lead Feed, and Agent Leaderboard."
+      },
+      {
+        "tab": "All Leads",
+        "description": "Dense, searchable, filterable data table with status pills (New, Contacted, Qualified, Showing, Negotiation, Closed, Lost), budget range, property interest, source icon, assigned agent, SLA timer, and row click opening the Lead Detail Drawer."
+      },
+      {
+        "tab": "Pipeline (Kanban)",
+        "description": "Drag-and-drop or interactive status move board with columns: New Inquiries, Initial Contact, Qualified Buyers, Property Showings, Under Contract, Closed."
+      },
+      {
+        "tab": "Follow-Ups",
+        "description": "Tabbed tasks interface: Today's Due (14), Overdue (3), Scheduled (28), Completed. Quick action buttons to 'Send SMS', 'Log Call', or 'Reschedule'."
+      },
+      {
+        "tab": "Team",
+        "description": "Agent roster grid with active lead count, average response time, closing volume, and availability toggle (Active / Busy / Away)."
+      },
+      {
+        "tab": "Automation",
+        "description": "Interactive workflow toggles for 'Instant Zillow SMS Auto-Responder', '5-Minute No-Response Agent Re-route', '30-Day Nurture Drip', and 'Pre-Approval Verification Reminder'."
+      },
+      {
+        "tab": "Reports",
+        "description": "Recharts visual analytics: Lead Source Breakdown (Donut Chart), Monthly Revenue Pipeline (Area Chart), Agent Response Time Benchmark (Bar Chart)."
+      },
+      {
+        "tab": "Settings",
+        "description": "Brokerage Profile, Webhook URLs, Notification Preferences, and Team Commission Splits."
+      }
+    ],
+    "shared_demo_modal": {
+      "trigger": "All 'Book a Demo' buttons across marketing pages, pricing, and header",
+      "fields": ["Full Name", "Work Email", "Brokerage / Company Name", "Number of Agents (1-5, 6-20, 21-50, 50+)", "Primary Lead Source (Zillow, Meta, Website, Referral)"],
+      "states": ["Input validation", "Loading spinner state (800ms simulation)", "Success confirmation screen: 'Thanks! Your demo request has been recorded in this prototype.' with instant option to explore live dashboard"]
+    }
+  },
+  "mock_data_spec": {
+    "total_leads": 248,
+    "hot_leads": 32,
+    "pipeline_active": 86,
+    "follow_ups_due": 54,
+    "closed_mtd": 12,
+    "sample_leads": [
+      {
+        "id": "LD-8491",
+        "name": "Jonathan & Clara Hayes",
+        "email": "j.hayes@gmail.com",
+        "phone": "(512) 892-4102",
+        "budget": "$1,250,000",
+        "property_type": "Single Family Home",
+        "target_location": "Austin (Westlake Hills)",
+        "source": "Zillow Premier",
+        "stage": "Showing",
+        "status": "Hot",
+        "assigned_agent": "Marcus Vance",
+        "last_contact": "25 mins ago",
+        "pre_approved": true,
+        "pre_approval_amount": "$1.3M (Chase Mortgage)",
+        "timeline": "30-60 Days",
+        "notes": "Looking for 4+ beds, pool, Eanes ISD school district. Scheduled second showing on Rollingwood Dr."
+      },
+      {
+        "id": "LD-8492",
+        "name": "Sophia Martinez",
+        "email": "smartinez.tech@outlook.com",
+        "phone": "(415) 604-9812",
+        "budget": "$850,000",
+        "property_type": "Modern Condo",
+        "target_location": "Downtown / South Congress",
+        "source": "Meta Lead Ad",
+        "stage": "Qualified",
+        "status": "Hot",
+        "assigned_agent": "Elena Rostova",
+        "last_contact": "1 hour ago",
+        "pre_approved": true,
+        "pre_approval_amount": "$900K",
+        "timeline": "Immediate",
+        "notes": "Relocating from Bay Area. Needs dedicated home office and EV charging."
+      },
+      {
+        "id": "LD-8493",
+        "name": "David & Rachel Chen",
+        "email": "dchen_invest@gmail.com",
+        "phone": "(214) 773-1940",
+        "budget": "$2,100,000",
+        "property_type": "Luxury Waterfront",
+        "target_location": "Lake Austin",
+        "source": "Realtor.com",
+        "stage": "Under Contract",
+        "status": "Active",
+        "assigned_agent": "Sarah Jenkins",
+        "last_contact": "Yesterday",
+        "pre_approved": true,
+        "pre_approval_amount": "$2.5M (Cash Buyer)",
+        "timeline": "Under Contract",
+        "notes": "Escrow opened. Inspection scheduled for Thursday 2 PM."
+      },
+      {
+        "id": "LD-8494",
+        "name": "Liam O'Connor",
+        "email": "liam.oconnor@buildaustin.io",
+        "phone": "(512) 441-8902",
+        "budget": "$620,000",
+        "property_type": "Townhome",
+        "target_location": "East Austin (Mueller)",
+        "source": "Website Form",
+        "stage": "New Inquiries",
+        "status": "New",
+        "assigned_agent": "Marcus Vance",
+        "last_contact": "12 mins ago",
+        "pre_approved": false,
+        "pre_approval_amount": "Pending Verification",
+        "timeline": "3-6 Months",
+        "notes": "First-time home buyer looking for walkable neighborhoods near coffee shops."
+      },
+      {
+        "id": "LD-8495",
+        "name": "Victoria Sterling",
+        "email": "v.sterling@sterlingcap.com",
+        "phone": "(713) 902-3341",
+        "budget": "$1,750,000",
+        "property_type": "Historic Estate",
+        "target_location": "Old Enfield / Clarksville",
+        "source": "Referral",
+        "stage": "Initial Contact",
+        "status": "Follow Up",
+        "assigned_agent": "Elena Rostova",
+        "last_contact": "3 hours ago",
+        "pre_approved": true,
+        "pre_approval_amount": "$2.0M",
+        "timeline": "60 Days",
+        "notes": "Sent 3 off-market listings. Waiting for feedback on Clarksville Craftsman."
+      }
+    ]
+  },
+  "interactive_states": {
+    "filter_logic": "Filter leads by Stage, Status, Agent, and Source; Real-time search query across name, email, and target location.",
+    "lead_drawer": "Clicking any lead row or kanban card opens a detailed sliding sheet with complete profile, activity timeline, quick SMS sender, and status updater.",
+    "pricing_toggle": "Instant monthly vs annual state toggle recalculating all pricing cards and showing 'Save 20%' badges.",
+    "automation_toggles": "Interactive switch toggles updating live toast notifications via Sonner."
+  },
+  "testing_attributes": {
+    "nav_logo": "nav-brand-logo",
+    "nav_book_demo_btn": "nav-book-demo-button",
+    "hero_book_demo_btn": "hero-book-demo-button",
+    "hero_dashboard_btn": "hero-explore-dashboard-button",
+    "demo_modal": "book-demo-modal",
+    "demo_form_name": "demo-input-name",
+    "demo_form_email": "demo-input-email",
+    "demo_form_company": "demo-input-company",
+    "demo_form_agents": "demo-select-agents",
+    "demo_form_submit": "demo-form-submit-button",
+    "pricing_interval_toggle": "pricing-interval-toggle",
+    "pricing_plan_solo": "pricing-plan-solo",
+    "pricing_plan_team": "pricing-plan-team",
+    "pricing_plan_brokerage": "pricing-plan-brokerage",
+    "dashboard_sidebar": "dashboard-sidebar",
+    "dashboard_tab_overview": "dashboard-tab-overview",
+    "dashboard_tab_leads": "dashboard-tab-leads",
+    "dashboard_tab_pipeline": "dashboard-tab-pipeline",
+    "dashboard_tab_followups": "dashboard-tab-followups",
+    "dashboard_tab_team": "dashboard-tab-team",
+    "dashboard_tab_automation": "dashboard-tab-automation",
+    "dashboard_tab_reports": "dashboard-tab-reports",
+    "dashboard_lead_search": "lead-table-search-input",
+    "dashboard_lead_row": "lead-table-row",
+    "lead_detail_drawer": "lead-detail-sheet"
+  },
+  "instructions_to_main_agent": [
+    "Use standard Geist variable font in frontend/src/index.css as specified in typography section.",
+    "The application is frontend-only React + Vite + Tailwind v4 + base-nova shadcn components. No backend dependencies are required.",
+    "Ensure all Book a Demo triggers open the shared BookDemoModal component with rich validation, loading spinner, and success message.",
+    "Use Lucide React icons for all real estate and UI icons (Home, Building2, Users, Flame, Clock, CheckCircle2, TrendingUp, Sliders, Filter, Search, ArrowRight, Zap, Phone, Mail, DollarSign, Calendar, MessageSquare, ShieldCheck).",
+    "In the /dashboard view, support instant switching between Overview, All Leads, Pipeline (Kanban), Follow-Ups, Team, Automation, Reports (Recharts), and Settings.",
+    "Provide rich interactive lead details side panel (Sheet) when any lead is clicked.",
+    "Keep styling crisp: primary navy #101C31, clean blue #3B82F6, #F8FAFC page background, white cards with 1px border #E2E8F0, and 12-16px border-radius.",
+    "Add data-testid attributes to all interactive elements matching testing_attributes specification."
+  ]
+}
