@@ -17,6 +17,8 @@ load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
 from lib.db import client, db, ensure_indexes
+from clerk_auth import clerk_router
+from routers.live_leads import router as live_router
 
 
 # Startup runs before the yield, shutdown after it. Add your own setup/teardown here.
@@ -63,9 +65,6 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
-# Include the router in the main app
-app.include_router(api_router)
-
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -80,3 +79,7 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+api_router.include_router(clerk_router)
+api_router.include_router(live_router)
+app.include_router(api_router)

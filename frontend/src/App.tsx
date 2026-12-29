@@ -3,6 +3,9 @@ import Home from "@/pages/Home";
 import Pricing from "@/pages/Pricing";
 import Dashboard from "@/pages/Dashboard";
 import About from "@/pages/About";
+import LiveAuth, { SignInPage } from "@/components/auth/LiveAuth";
+import LiveWorkspace from "@/pages/LiveWorkspace";
+import Unsubscribe from "@/pages/Unsubscribe";
 import Placeholder from "@/pages/Placeholder";
 import { DemoModalProvider } from "@/lib/demo-modal-context";
 import { Toaster } from "@/components/ui/sonner";
@@ -16,6 +19,12 @@ export default function App() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/about" element={<About />} />
+        <Route element={<LiveAuth />}>
+          <Route path="/workspace" element={<LiveWorkspace />} />
+          <Route path="/sign-in/*" element={<SignInPage />} />
+          <Route path="/sign-up/*" element={<SignInPage signup />} />
+        </Route>
+        <Route path="/unsubscribe/:token" element={<Unsubscribe />} />
         <Route path="/contact" element={<Placeholder title="Contact" />} />
         <Route path="/help" element={<Placeholder title="Help Center" />} />
         <Route path="/privacy" element={<Placeholder title="Privacy Policy" />} />

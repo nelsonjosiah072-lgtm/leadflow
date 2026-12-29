@@ -32,6 +32,9 @@ export async function endSession(redirectTo: string = "/login"): Promise<void> {
     } finally {
       queryClient.clear();
     }
+    // A protected route can react to Clerk's signed-out state before its own
+    // redirect settles. Finish at the requested public destination explicitly.
+    window.location.assign(redirectTo);
     return;
   }
   try {

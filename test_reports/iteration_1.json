@@ -1,0 +1,80 @@
+{
+  "passed": 9,
+  "failed": 0,
+  "flaky": 0,
+  "blocked": 0,
+  "test_error": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Private ownership of leads enforced per user",
+      "name": "test_tscheck_auth_isolation.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Executed by prior testing_agent run: user B denied/empty-set access to user A's leads via authenticated HTTP calls to the running server."
+    },
+    {
+      "criterion": "All five likelihood levels computed/exposed correctly",
+      "name": "test_tscheck_five_levels.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Executed by prior testing_agent run: all five likelihood levels validated against the API."
+    },
+    {
+      "criterion": "Email actually sent via provider to test sink; consent/stage triggers; no sends on create/notes/Converted; injected fields rejected",
+      "name": "test_tscheck_email_send.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Executed by prior testing_agent run: provider accepted send to delivered@resend.dev-style sink on stage-change trigger; create/notes/Converted produced no send; extra body fields (to/html/subject) ignored."
+    },
+    {
+      "criterion": "Opt-out respected; ownership on stale revisions",
+      "name": "test_tscheck_opt_out_ownership.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Executed by prior testing_agent run: opt-out suppresses sends; stale-revision/ownership conflicts handled correctly."
+    },
+    {
+      "criterion": "Workspace auth sign-in/sign-out safe and correct",
+      "name": "workspace-auth-signin-signout",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Executed by prior testing_agent run: Clerk ticket sign-in reaches live workspace; sign-out returns to home-page before further navigation."
+    },
+    {
+      "criterion": "Lead creation/edit/filter and likelihood levels render correctly in UI",
+      "name": "lead-likelihood-levels-ui",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Executed by prior testing_agent run: UI reflects all scoring levels for created/edited leads."
+    },
+    {
+      "criterion": "Stage change triggers email send, reflected as accepted in UI",
+      "name": "lead-stage-change-sends-email-ui",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Executed by prior testing_agent run: changing stage shows provider-accepted state in UI (lowercase text comparison fix applied)."
+    },
+    {
+      "criterion": "Live workspace responsive at mobile/tablet/desktop widths",
+      "name": "live-workspace-mobile-responsive",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Executed by prior testing_agent run: layout verified responsive at 375/450/1440 widths with no overlap/breakage."
+    },
+    {
+      "criterion": "Public prototype (Home/About/Dashboard/Book-a-Demo) stays fully separate from the live authenticated workspace; local-only demo form with exact success message, no network send",
+      "name": "public-prototype-stays-separate",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "This iteration: navigated signed-out to '/', '/about', '/dashboard' (dashboard-live-workspace link visible, no redirect to sign-in). Opened Book a Demo modal, filled demo-input-name/email/company, selected demo-agents-option-2-5-agents via demo-select-agents, clicked demo-form-submit-button; demo-success-title exact text 'Thanks! Your demo request has been recorded in this prototype.' confirmed; closed via demo-success-close-button. Screenshots: home, about, dashboard-with-live-link, book-a-demo-success. Fixed prior test-selector bug (generic getByLabel(/email/i) matched an unrelated dashboard control) by switching to the documented demo-* testids; no application code changed."
+    }
+  ],
+  "notes": [
+    "This report consolidates results from the prior testing_agent session (which hit its step limit before writing a report) with this session's completion of the single remaining artifact (public-prototype-stays-separate).",
+    "Integration checks: Emergent-managed Clerk and managed-email routes were already covered by the backend/browser artifacts listed above in the prior session (auth isolation, email send via provider to test sink, sign-in/out UI). No additional email sends, sign-ins, or role/admin flows were exercised this turn per the briefing's explicit scope limitation (finish only the public-prototype check).",
+    "No application bugs found across the full suite. All 9 artifacts (4 backend, 5 browser) pass."
+  ]
+}
