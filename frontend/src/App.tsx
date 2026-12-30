@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import Home from "@/pages/Home";
 import Pricing from "@/pages/Pricing";
 import Dashboard from "@/pages/Dashboard";
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/terms" element={<Placeholder title="Terms of Service" />} />
         <Route path="*" element={<Placeholder title="Page not found" notFound />} />
       </Routes>
+      <Analytics />
       <Toaster richColors closeButton />
     </DemoModalProvider>
   );
