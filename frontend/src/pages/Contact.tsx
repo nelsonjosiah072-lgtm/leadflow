@@ -1,16 +1,30 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, BookOpen, Mail, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, Copy, Mail, Phone } from "lucide-react";
 import { Navbar } from "@/components/marketing/navbar";
 import { Footer } from "@/components/marketing/footer";
 import { Container } from "@/components/marketing/section";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 const CONTACT_EMAIL = "nelsonjosiah072@gmail.com";
 const CONTACT_PHONE = "515-341-3035";
 const EMAIL_LINK = `mailto:${CONTACT_EMAIL}?subject=LeadFlow%20enquiry`;
 
 export default function Contact() {
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copying" | "copied" | "error">("idle");
+
+  async function copyEmail() {
+    setCopyStatus("copying");
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("error");
+    }
+  }
+
   useEffect(() => {
     const previousTitle = document.title;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -56,8 +70,18 @@ export default function Contact() {
                   <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700" data-testid="contact-preferred-badge">Preferred contact</span>
                 </div>
                 <a href={EMAIL_LINK} className="mt-3 inline-block max-w-full break-all rounded text-[19px] font-medium tracking-tight text-navy underline-offset-4 transition-colors hover:text-brand-strong hover:underline focus-visible:ring-2 focus-visible:ring-brand sm:text-[23px]" data-testid="contact-email-address">{CONTACT_EMAIL}</a>
-                <a href={EMAIL_LINK} className={`${buttonVariants({ size: "lg" })} group mt-6 w-full bg-brand text-white hover:bg-brand-strong sm:w-auto`} data-testid="contact-email-button">Email LeadFlow<ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" /></a>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <a href={EMAIL_LINK} className={`${buttonVariants({ size: "lg" })} group w-full bg-brand text-white hover:bg-brand-strong sm:w-auto`} data-testid="contact-email-button">Email LeadFlow<ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" /></a>
+                  <Button type="button" variant="outline" size="lg" disabled={copyStatus === "copying"} onClick={copyEmail} className="w-full transition-colors sm:w-auto" data-testid="contact-copy-email-button">
+                    {copyStatus === "copied" ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+                    {copyStatus === "copying" ? "Copying…" : copyStatus === "copied" ? "Copied!" : "Copy email"}
+                  </Button>
+                </div>
                 <p className="mt-3 text-xs leading-relaxed text-ink-muted" data-testid="contact-email-app-note">Opens your email app. Your message is sent only when you choose to send it there.</p>
+                <p role="status" aria-live="polite" aria-atomic="true" className={`mt-2 text-xs leading-relaxed ${copyStatus === "copied" ? "text-green-700" : copyStatus === "error" ? "text-amber-800" : "text-ink-muted"}`} data-testid="contact-copy-status">
+                  {copyStatus === "copied" ? "Email address copied. Paste it into your webmail’s recipient field." : copyStatus === "error" ? "Your browser couldn’t copy the address. Select the email below and copy it manually." : copyStatus === "copying" ? "Copying the email address…" : "Prefer webmail? Copy just the email address instead."}
+                </p>
+                {copyStatus === "error" && <Input readOnly value={CONTACT_EMAIL} onFocus={(event) => event.currentTarget.select()} aria-label="Email address for manual copying" className="mt-3" data-testid="contact-copy-manual-address" />}
                 <div className="mt-8 flex items-start gap-3 border-t border-line pt-6">
                   <Phone className="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden="true" />
                   <div>
