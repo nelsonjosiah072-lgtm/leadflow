@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { Accordion as A } from "@base-ui/react/accordion";
 import { Container, SectionHeading } from "./section";
 import { BookDemoButton } from "./book-demo-button";
+import { PLANS } from "@/data/plans";
 
 export interface FaqItem {
   q: string;
@@ -44,9 +45,7 @@ export const HOME_FAQ: FaqItem[] = [
       <>
         <p>Proposed pricing is:</p>
         <ul className="my-3 list-disc space-y-1 pl-5">
-          <li>Solo: $49/month.</li>
-          <li>Team: $149/month.</li>
-          <li>Brokerage: $299/month.</li>
+          {PLANS.map((plan) => <li key={plan.id} data-testid={`faq-price-plan-${plan.id}`}>{plan.name}: ${plan.monthly.toLocaleString("en-US")}/month.</li>)}
         </ul>
         <p>Annual prices and feature bundles are also proposed, not active subscriptions or finalized commercial terms. No payments are processed here.</p>
       </>

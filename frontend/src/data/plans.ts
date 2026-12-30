@@ -15,16 +15,16 @@ export const PLANS: Plan[] = [
   {
     id: "solo",
     name: "Solo",
-    monthly: 49,
-    annual: 490,
+    monthly: 79,
+    annual: 790,
     tagline: "For independent real estate agents.",
     features: ["1 user", "Up to 500 active leads", "Lead management", "Sales pipeline", "Follow-up reminders", "Contact notes and history", "Basic reporting"],
   },
   {
     id: "team",
     name: "Team",
-    monthly: 149,
-    annual: 1490,
+    monthly: 179,
+    annual: 1790,
     popular: true,
     tagline: "For growing real estate teams.",
     features: [
@@ -42,8 +42,8 @@ export const PLANS: Plan[] = [
   {
     id: "brokerage",
     name: "Brokerage",
-    monthly: 299,
-    annual: 2990,
+    monthly: 329,
+    annual: 3290,
     tagline: "For larger real estate teams and brokerages.",
     features: [
       "Up to 15 users",
