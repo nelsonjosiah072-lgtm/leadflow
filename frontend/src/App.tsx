@@ -10,6 +10,7 @@ import Help from "@/pages/Help";
 import Placeholder from "@/pages/Placeholder";
 import { DemoModalProvider } from "@/lib/demo-modal-context";
 import { Toaster } from "@/components/ui/sonner";
+import { SiteAnalytics } from "@/components/analytics/site-analytics";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/terms" element={<Placeholder title="Terms of Service" />} />
         <Route path="*" element={<Placeholder title="Page not found" notFound />} />
       </Routes>
+      <SiteAnalytics />
       <Toaster richColors closeButton />
     </DemoModalProvider>
   );
