@@ -3,6 +3,7 @@ import Home from "@/pages/Home";
 import Pricing from "@/pages/Pricing";
 import Dashboard from "@/pages/Dashboard";
 import About from "@/pages/About";
+import Contact from "@/pages/Contact";
 import LiveAuth, { SignInPage } from "@/components/auth/LiveAuth";
 import LiveWorkspace from "@/pages/LiveWorkspace";
 import Unsubscribe from "@/pages/Unsubscribe";
@@ -27,7 +28,7 @@ export default function App() {
           <Route path="/sign-up/*" element={<SignInPage signup />} />
         </Route>
         <Route path="/unsubscribe/:token" element={<Unsubscribe />} />
-        <Route path="/contact" element={<Placeholder title="Contact" />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/help" element={<Help />} />
         <Route path="/privacy" element={<Placeholder title="Privacy Policy" />} />
         <Route path="/terms" element={<Placeholder title="Terms of Service" />} />
