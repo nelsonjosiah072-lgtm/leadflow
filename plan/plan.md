@@ -1,83 +1,54 @@
-# LeadFlow — Three Improvements for Small Real Estate Teams
+# LeadFlow — Focused Live-Site Repair
 
-LeadFlow helps real estate professionals organize enquiries, assess buying readiness and manage permission-based follow-ups.
-The public website demonstrates the product; the private workspace currently supports individual agents' real leads and property requirements, not shared team records.
+LeadFlow helps real estate companies manage private leads, prioritize follow-ups and review company activity.
+This repair restores the affected live pages and demo-enquiry experience without redesigning the product or changing access permissions.
 
 ## Who it's for
-- Small real estate teams evaluating whether LeadFlow fits their working day.
-- Team leaders concerned with lead ownership, handoffs and missed follow-ups.
-- Agents who need useful prospect context before making contact.
-
-Website effectiveness and everyday agent usefulness receive equal emphasis.
+- Visitors requesting a LeadFlow demonstration.
+- Authorized users accessing their existing demo-enquiry information.
+- Existing companies and agents whose records and working features must remain unchanged.
 
 ## Core features and experience
-
-### 1. Show the useful working tools more prominently
-**Feedback:** The Contact first view, Hot/Warm/Cold ratings and newly added property requirements provide a more concrete reason to use LeadFlow than a generic dashboard of sample totals.
-
-**Recommendation:** Add a compact homepage example showing a working sequence: identify a prospect needing attention, review their USD budget and property preferences, then record a completed contact. Use clearly labeled fictional examples of the existing private-workspace tools. This is a visual explanation, not another interactive walkthrough.
-
-Keep the current sample/private distinction and secondary access links. State plainly that the tools work for individual agents today; shared team coordination remains proposed. Do not imply that recording requirements changes scores or sends email.
-
-**Agent benefit:** A team leader can understand the practical value quickly without mistaking an illustrative dashboard for an operational team workspace.
-
-### 2. Add genuine team ownership and handoffs
-**Feedback:** An individual private workspace cannot yet answer a small team's key questions: who owns this enquiry, what happened last, and who should act next? Public sample assignments do not provide real coordination.
-
-**Recommendation:** Add a separate shared-team experience with assigned agents, unassigned enquiries, handoff notes and a visible assignment history. Team leads can assign or reassign work; agents can review the latest context for their assigned prospects.
-
-Existing private records remain private unless their owner explicitly chooses to share them. Sharing and reassignment do not send prospect emails by themselves. Access never extends to another team.
-
-**Agent benefit:** Less duplicated contact and less context lost when another agent takes over. These are intended benefits, not guaranteed performance claims.
-
-### 3. Make Book a Demo a genuine enquiry
-**Feedback:** The current form is honestly labeled as local-only, but it cannot turn an interested visitor into a sales conversation because the request never reaches anyone.
-
-**Recommendation:** In a later phase, replace it with a short form that saves genuine requests into a restricted website-owner inbox, highlights new enquiries and confirms receipt to the visitor on screen. Include protection against spam and duplicate submissions.
-
-Follow-up remains manual. Do not claim a meeting is booked, promise a response time, add a marketing subscription or send automatic sales emails.
-
-**Agent benefit:** An interested team leader can take a meaningful next step instead of reaching a prototype-only confirmation.
+- Resolve the reported page-not-found error on the affected LeadFlow journey rather than masking errors with an unrelated redirect.
+- Restore the demo-enquiry screen that currently reports “Unable to load demo enquiries” and “Could not complete this action.”
+- Preserve existing email/password and Google sign-in. Demo requests continue to use the visitor's verified email, not an arbitrary recipient.
+- Keep the existing real notification to nelsonjosiah072@gmail.com and confirmation to the verified visitor. No replacement email service or new account setup is proposed.
+- Preserve duplicate-send protections. Previously accepted notifications must not be resent as a side effect of recovery.
+- Display actual enquiry and email states. Email acceptance is not proof of delivery, and an enquiry is not a booked meeting.
+- Preserve company separation, individual lead ownership and existing restrictions on who can see enquiry information. No new administrator access is introduced.
+- Make the necessary repair available on the live site, including a production update if required.
 
 ## User flow
-1. A visitor sees a concise example of prioritizing a prospect, reviewing property requirements and recording contact.
-2. Existing secondary links lead to the fictional sample dashboard or the individual private workspace.
-3. Current individual tools and proposed team capabilities remain clearly distinguishable. Book a Demo remains the primary conversion action and stays explicitly local-only until its later phase is approved.
-4. In the future team phase, a team lead assigns an explicitly shared enquiry; the agent reviews its requirements and handoff context before acting.
-5. In the future enquiry phase, Book a Demo saves a request for the website owner and confirms receipt without claiming a scheduled meeting.
+1. A visitor opens LeadFlow and selects Book a Demo without encountering the reported missing page.
+2. A signed-out visitor completes the existing secure sign-in process and returns to the demo form.
+3. The visitor submits an enquiry using their verified email and receives an accurate status, without duplicate notifications or a false booking confirmation.
+4. An authorized user opens the affected enquiry screen and sees the information they are permitted to view, a genuine empty state, or a truthful recovery message—not a false success.
 
 ## UI/UX feel
-- Preserve the existing navy-and-blue identity, typography, property image and mobile-friendly layout.
-- Prefer a compact, practical working-day example over more feature cards or decorative statistics.
-- Retain red Hot, orange Warm and blue Cold labels, with words as well as color.
-- Keep Book a Demo as the sole primary conversion action; sample exploration and private-workspace access remain secondary.
-- Preserve Guide navigation and the existing hands-on sample walkthrough.
-- Do not invent customer results, endorsements, adoption figures or guaranteed conversion improvements.
+- Retain the existing navy-and-blue styling and mobile-friendly layouts.
+- Keep familiar navigation and controls; no redesign or new dashboard.
+- Preserve entered information where safe and distinguish unavailable information from an empty list.
+- Do not hide a failed operation behind a success message.
 
 ## Implementation phases
 
-These are new proposed improvement phases, not a repeat of the completed public/private clarification and property-requirements work. Only Phase 1 is proposed for the next build after approval.
+Only Phase 1 is included in the current approval. Later phases require separate approval.
 
-### Phase 1 — MVP: demonstrate the actual agent workflow
-Add the homepage working-day example using fictional representations of Contact first, readiness ratings and existing property requirements. Connect it to the existing entry points and align directly related feature copy. Avoid a full redesign or an additional walkthrough.
+### Phase 1 — MVP: restore the live journey
+Address the confirmed causes of the reported 404 and demo-enquiry failure with the smallest necessary repair. Restore the existing signed-in enquiry experience and publish the necessary correction. Preserve all existing customer data, permissions and email safeguards.
 
-Do not change lead records, scoring, scheduling, email behavior, sign-in, pricing amounts or plan bundles. Book a Demo remains local-only and clearly labeled. Shared-team access and genuine enquiry processing are excluded.
+### Phase 2 — clearer recovery guidance, deferred
+Improve customer-facing explanations for expired sign-in, temporary service interruptions and failed enquiry actions beyond what is necessary for the immediate repair.
 
-### Phase 2 — shared lead ownership and handoffs
-Add explicit sharing, assigned agents, handoff notes, assignment history and team-lead oversight. Preserve individual workspaces and prevent silent sharing of existing records. This phase requires separate approval.
-
-### Phase 3 — genuine demo enquiries
-Replace the local-only form with saved requests, a restricted website-owner inbox, a new-request indicator and an accurate received confirmation. Keep follow-up manual. Calendar booking, automated outbound sales messages and CRM connections are excluded. This phase requires separate approval.
+### Phase 3 — remaining launch work, deferred
+Address the previously discussed legal-page templates and remaining customer-facing launch disclosures through a separate proposal. No legal-page changes are included in this repair.
 
 ## Assumptions
-- The audience is small real estate teams, as selected. Website effectiveness and daily usefulness are equally important, but do not require equal implementation effort.
-- The next build is limited to the homepage workflow demonstration and directly related copy; feedback does not authorize all three phases.
-- The perspective is that of a prospective agent evaluating the current product, not a claim of professional licensure or customer research. This is not a fresh production or security audit.
-- New examples use fictional prospect details. Actual private records are never exposed in public previews.
-- The proposed future access model gives team leads oversight of their own team's explicitly shared leads; agents see their assigned team leads and their own private records. Other teams have no access.
-- Property requirements remain inside lead details, in USD, with optional budget range, preferred areas, property type, minimum bedrooms/bathrooms, must-haves and deal-breakers. No new property filters or scoring effects are proposed.
-- Existing sign-in and permission-based email safeguards remain intact. No new email delivery, payment or external account connection is introduced in the MVP.
-- Book a Demo stays the sole primary conversion action. Its behavior changes only with separate approval of the genuine-enquiry phase.
-- The future enquiry inbox is reserved for the website owner, not every team leader or agent. New enquiries use an in-app indicator rather than a new email-notification integration.
-- Prices remain proposed. No subscription terms, email allowances, response-time promises or support commitments are invented.
-- Deployment and the previously paused security audit are outside this proposal.
+- The affected site is https://leadflow-193.emergent.host, as confirmed by the user. The exact failing page address was not supplied.
+- The 404 and enquiry-loading error may have different causes; a shared cause is not assumed.
+- A public read retrieved the homepage and a sign-in preparation message at /demo. These observations do not establish the cause or prove the authenticated journey works.
+- The cause remains unconfirmed because authenticated production diagnosis is not available in the current planning session. This proposal does not claim the issue is fixed.
+- “Quick working version” means repairing the existing live experience, not replacing it with a mock form or disabling authentication.
+- No records are deleted or reset, no permissions are broadened, and no existing email sends are replayed to make the error disappear.
+- Existing lead scoring, property requirements, scheduling, company invitations, pricing and public sample data remain unchanged.
+- New features, billing, a redesign, a security audit and provider replacements are outside Phase 1.
