@@ -23,6 +23,7 @@ from routers.followups import router as followup_router
 from routers.screenshot_exports import router as screenshot_export_router
 from routers.companies import router as company_router
 from routers.demo_enquiries import router as demo_router
+from routers.growth import router as growth_router
 
 
 # Startup runs before the yield, shutdown after it. Add your own setup/teardown here.
@@ -90,4 +91,5 @@ api_router.include_router(followup_router)
 api_router.include_router(screenshot_export_router)
 api_router.include_router(company_router)
 api_router.include_router(demo_router)
+api_router.include_router(growth_router)
 app.include_router(api_router)

@@ -57,7 +57,7 @@ async def current_member(user_id: str):
 
 
 def authorize_company(member: dict, action: str):
-    allowed = member.get("status") == "active" and bool(member.get("company_id")) and member.get("role") == "manager" and action in {"overview", "members", "invite", "revoke", "role", "access"}
+    allowed = member.get("status") == "active" and bool(member.get("company_id")) and member.get("role") == "manager" and action in {"overview", "members", "invite", "revoke", "role", "access", "source-manage", "source-roi"}
     logger.info("company_authorization user=%s company=%s action=%s allowed=%s", member.get("user_id"), member.get("company_id"), action, allowed)
     if not allowed:
         raise HTTPException(403, "An active manager of this company is required.")

@@ -11,6 +11,8 @@ import { LiveLeadEditor } from "@/components/dashboard/live-lead-editor";
 import { ContactFirst, LogContactDialog, ScheduleDialog } from "@/components/dashboard/contact-actions";
 import { FeatureGuides } from "@/components/dashboard/feature-guides";
 import { CompanyPanel } from "@/components/dashboard/company-panel";
+import { DealTracker } from "@/components/dashboard/deal-tracker";
+import { SourceRoi } from "@/components/dashboard/source-roi";
 import { selectClass } from "@/components/dashboard/leads-table";
 import { apiGet, apiPost, apiPut } from "@/lib/api";
 import { errorMessage } from "@/lib/request-error";
@@ -21,7 +23,7 @@ import type { ActionResult, ContactLogCreate, LeadCreate, LeadUpdate, LiveLead, 
 import { cn } from "@/lib/utils";
 
 const LEVEL_STYLE = LEAD_SCORE_STYLES;
-const WORKSPACE_TABS = [{ id: "focus", label: "Contact first" }, { id: "leads", label: "Your leads" }, { id: "emails", label: "Email log" }, { id: "company", label: "Company" }, { id: "guides", label: "Guide" }] as const;
+const WORKSPACE_TABS = [{ id: "focus", label: "Contact first" }, { id: "leads", label: "Your leads" }, { id: "deals", label: "Deals" }, { id: "roi", label: "Source ROI" }, { id: "emails", label: "Email log" }, { id: "company", label: "Company" }, { id: "guides", label: "Guide" }] as const;
 type WorkspaceTab = (typeof WORKSPACE_TABS)[number]["id"];
 
 export default function LiveWorkspace() {
@@ -32,9 +34,9 @@ export default function LiveWorkspace() {
   const [params, setParams] = useSearchParams();
   const guideId = params.get("guide");
   const setGuide = (id: string | null) => { setParams(id ? { guide: id } : {}); setTab(id ? "guides" : "focus"); };
-  const companyView = params.get("view") === "company";
-  const selectTab = (next: WorkspaceTab) => { setTab(next); if (next === "guides") setParams({ guide: guideId ?? "all" }); else if (next === "company") setParams({ view: "company" }); else if (guideId || companyView) setParams({}); };
-  useEffect(() => { if (guideId) setTab("guides"); else if (companyView) setTab("company"); }, [guideId, companyView]);
+  const view = params.get("view");
+  const selectTab = (next: WorkspaceTab) => { setTab(next); if (next === "guides") setParams({ guide: guideId ?? "all" }); else if (["company", "deals", "roi"].includes(next)) setParams({ view: next }); else if (guideId || view) setParams({}); };
+  useEffect(() => { if (guideId) setTab("guides"); else if (view === "company" || view === "deals" || view === "roi") setTab(view); }, [guideId, view]);
   const [contactLead, setContactLead] = useState<LiveLead | null>(null);
   const [scheduleLead, setScheduleLead] = useState<LiveLead | null>(null);
   const [search, setSearch] = useState("");
@@ -46,7 +48,7 @@ export default function LiveWorkspace() {
   useEffect(() => {
     const member = companyQuery.data?.member;
     if (member && (member.role !== "manager" || member.status !== "active")) {
-      ["company-overview", "company-users", "company-invitations"].forEach((key) => cache.removeQueries({ queryKey: [key] }));
+      ["company-overview", "company-users", "company-invitations", "source-roi"].forEach((key) => cache.removeQueries({ queryKey: [key] }));
     }
     if (member?.status === "suspended") { setEditor(null); setContactLead(null); setScheduleLead(null); }
   }, [companyQuery.data?.member.role, companyQuery.data?.member.status, cache]);
@@ -78,9 +80,11 @@ export default function LiveWorkspace() {
       <div id={`live-view-${tab}`} role="tabpanel" aria-labelledby={`live-tab-${tab}`} className="space-y-6" data-testid="live-view-panel">
       <FeatureGuides key={user?.id} userId={user?.id ?? ""} activeId={tab === "guides" ? guideId ?? "all" : null} onSelect={setGuide} onShow={(view, target) => { selectTab(view); window.setTimeout(() => document.querySelector<HTMLElement>(`[data-testid="${target}"]`)?.scrollIntoView({ block: "center", behavior: "instant" }), 100); }} />
       {query.isLoading && <p className="p-8 text-center text-sm text-ink-muted" data-testid="live-loading">Loading your leads…</p>}
-      {query.isError && tab !== "company" && <div className="rounded-xl border border-red-200 bg-white p-6" data-testid="live-load-error"><p className="text-sm text-red-700">{errorMessage(query.error)}</p><Button variant="outline" className="mt-4" onClick={() => query.refetch()} data-testid="live-load-retry">Try again</Button></div>}
+      {query.isError && tab !== "company" && tab !== "roi" && <div className="rounded-xl border border-red-200 bg-white p-6" data-testid="live-load-error"><p className="text-sm text-red-700">{errorMessage(query.error)}</p><Button variant="outline" className="mt-4" onClick={() => query.refetch()} data-testid="live-load-retry">Try again</Button></div>}
       {tab === "company" && <CompanyPanel state={companyQuery.data} loading={companyQuery.isLoading} error={companyQuery.error} onRefresh={() => { companyQuery.refetch(); query.refetch(); }} />}
-      {data && tab !== "guides" && tab !== "company" && <>
+      {tab === "roi" && <SourceRoi userId={user?.id ?? ""} state={companyQuery.data} loading={companyQuery.isLoading} error={companyQuery.error} />}
+      {data && tab === "deals" && <DealTracker leads={data.leads} userId={user?.id ?? ""} />}
+      {data && ["focus", "leads", "emails"].includes(tab) && <>
         {!data.email_configured && <p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-800" data-testid="live-email-unavailable">Email is not configured yet. Readiness ratings and lead editing are available, but no emails can be sent.</p>}
         <div className="grid grid-cols-3 gap-3" data-testid="live-priority-summary">{LIKELIHOODS.map((item, index) => <button key={item} onClick={() => { setLevel(level === item ? "" : item); selectTab("leads"); }} aria-pressed={level === item} className={cn("rounded-xl border p-4 text-left shadow-card transition-[border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-brand", LEVEL_STYLE[item], level === item && "ring-2 ring-current")} data-testid={`live-priority-filter-${index + 1}`}><span className="text-sm font-semibold" data-testid={`live-priority-label-${item.toLowerCase()}`}>{item}</span><span className="mt-3 block text-3xl font-semibold">{active.filter((lead) => lead.priority.level === item).length}</span><span className="mt-1 block text-[10px] opacity-80">active prospects</span></button>)}</div>
         <div className="flex flex-wrap items-center justify-between gap-4"><p className="max-w-2xl text-xs leading-relaxed text-ink-muted" data-testid="live-scoring-disclaimer">Ratings are explainable estimates based on recorded readiness, not proven conversion probabilities. Unknown information is not treated as rejection.</p><Button variant="ghost" size="sm" onClick={() => setShowRules(!showRules)} aria-expanded={showRules} data-testid="live-score-rules-toggle"><CircleHelp className="size-4" />How ratings work</Button></div>

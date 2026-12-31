@@ -31,6 +31,9 @@ INDEXES: dict[str, list[IndexModel]] = {
     "company_invitations": [IndexModel([("id", ASCENDING)], unique=True, name="invitation_id"), IndexModel([("env", ASCENDING), ("email", ASCENDING), ("status", ASCENDING)], name="incoming_invitations"), IndexModel([("company_id", ASCENDING), ("env", ASCENDING)], name="company_invitations")],
     "company_audit": [IndexModel([("company_id", ASCENDING), ("env", ASCENDING), ("at", DESCENDING)], name="company_audit_events")],
     "demo_enquiries": [IndexModel([("id", ASCENDING)], unique=True, name="demo_enquiry_id"), IndexModel([("owner_id", ASCENDING), ("env", ASCENDING), ("request_id", ASCENDING)], unique=True, name="demo_request_deduplication")],
+    "lead_sources": [IndexModel([("env", ASCENDING), ("company_id", ASCENDING), ("id", ASCENDING)], unique=True, name="source_company_id"), IndexModel([("env", ASCENDING), ("company_id", ASCENDING), ("name_key", ASCENDING)], unique=True, name="source_company_name")],
+    "source_spend": [IndexModel([("env", ASCENDING), ("company_id", ASCENDING), ("month", ASCENDING), ("source_id", ASCENDING)], unique=True, name="source_month_spend")],
+    "live_deals": [IndexModel([("env", ASCENDING), ("owner_id", ASCENDING), ("lead_id", ASCENDING)], unique=True, name="owned_deal"), IndexModel([("env", ASCENDING), ("company_id", ASCENDING), ("owner_id", ASCENDING), ("closing_completed", ASCENDING), ("closing_date", ASCENDING)], name="company_closings")],
 }
 INDEXES["live_emails"].append(IndexModel([("status", ASCENDING), ("due_at", ASCENDING)], name="due_emails"))
 INDEXES["live_leads"].append(IndexModel([("company_id", ASCENDING), ("owner_id", ASCENDING), ("env", ASCENDING)], name="company_owned_leads"))

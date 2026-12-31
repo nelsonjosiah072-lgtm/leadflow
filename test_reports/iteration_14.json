@@ -1,0 +1,67 @@
+{
+  "iteration": 14,
+  "scope": "Lead Source ROI (manager-recorded commission-based spend) and the exact 11-step Offer-to-Closing Checklist -- new growth feature from the briefing's acceptance_matrix (6 criteria).",
+  "passed": 4,
+  "failed": 0,
+  "flaky": 0,
+  "blocked": 0,
+  "test_error": 0,
+  "checks": [
+    {
+      "criterion": "Manager-recorded company monthly spending and commission-based source ROI",
+      "name": "test_tscheck_growth_source_roi_checklist (wraps backend/tests/growth_feature_check.py)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Real HTTP run against localhost:8001 with manager_a/b, agent_a/b fixture identities. PUT /api/company/lead-sources (create/rename) and PUT .../spend succeed for manager_a (200), are rejected for agent_a (403) and for an agent reading ROI (403/401). Company-scope/env derived server-side (never from body). $5,000 commission / $1,000 spend -> source ROI 400.0% (not 500%). `1 passed in 8.04s`."
+    },
+    {
+      "criterion": "Exact requested 11-step offer-to-closing checklist",
+      "name": "deals-source-roi-end-to-end",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Signed in as the manager (fresh Clerk ticket), created a tscheck- lead, opened its checklist: all 11 milestone keys/titles verified in order (offer-submitted..closing-completed matching backend MILESTONES), each independently toggled complete, optional due date set/cleared, private note saved, deal-progress-count read '11 of 11 complete'. Screenshot: deals-source-roi-end-to-end-all-11-checked.png."
+    },
+    {
+      "criterion": "Actual closing date, attribution and earned commission drive only the correct reporting month",
+      "name": "deals-source-roi-end-to-end",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Filled nonfuture deal-closing-date (today) + deal-commission=5000, saved; deal row status flips to 'Closing completed'. Returning to Source ROI tab (same reporting month, no stale flash) shows roi-closings=1, roi-commission=$5,000.00, roi-percent=400.0% for the just-created source. Screenshot: deals-source-roi-end-to-end-roi-400-percent.png. Missing/zero commission, unattributed-closing, and reopen-clears-outcome semantics covered by growth_feature_check.py (backend lane above)."
+    },
+    {
+      "criterion": "Company and owner authorization remains isolated",
+      "name": "test_tscheck_growth_source_roi_checklist (wraps growth_feature_check.py)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Cross-company source/deal references rejected (404), agent cannot read/write another agent's deal, extra owner/company/env body fields rejected, paused account denied immediately (403/401), access restored in `finally`. Uses correct GET /api/users + PATCH /api/users/{id}/role|access."
+    },
+    {
+      "criterion": "Revision safety and fresh financial display",
+      "name": "growth_feature_check.py (backend) + deals-source-roi-end-to-end (browser fresh-figures proof)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Backend: duplicate source name in-company -> 409; stale-revision PUT on source/spend/deal -> 409; malformed spend (negative amount) -> 422. Browser: after saving the closing, the Source ROI tab shows the updated 400.0% figure immediately on return (no stale pre-close flash), with the same reporting month retained."
+    },
+    {
+      "criterion": "Existing lead/email flows and mobile UI remain intact",
+      "name": "deals-and-roi-mobile-no-overflow",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "At 390px viewport, Deals tab and Source ROI tab both render with document.documentElement.scrollWidth - clientWidth <= 1px (no page-level horizontal overflow); the ROI table scrolls internally. Screenshots: deals-and-roi-mobile-no-overflow-deals-mobile.png, -source-roi-mobile.png. No-email-job-created assertion covered in growth_feature_check.py (backend lane)."
+    }
+  ],
+  "bugs": [],
+  "action_items": [
+    "The saved browser session 'company-create-repro' intermittently lands signed-out on a fresh cold load of its persisted storage state (reproduced twice this iteration after a page.reload() mid-flow, and again on a plain reload-less fresh load). Root cause not confirmed (Clerk dev-session binding to a single browser instance, vs. ticket/session max-age) -- worked around by having both new growth checks sign in with a fresh single-use ticket inline every run instead of depending on session= caching. Not blocking (both checks pass reliably), but worth revisiting if other checks start relying on this saved session name.",
+    "Clerk/company_feature_check.py and _run_company_reliability.py tokens are short-lived (observed expiry within ~15-20 minutes of real elapsed time during this session); run `--prepare` immediately before re-running the backend growth test if it has been idle.",
+    "Minor: the ChecklistForm's task list in deal-tracker.tsx showed a one-off duplicated/merged text node under Playwright's allTextContents() for a single milestone label (title 8) on first render after assigning a source -- did not reproduce as a real extra checkbox/task (verified 11 real keys via per-key getByTestId, and deal-progress-count correctly read 11 of 11). Logged as a rendering-timing note, not a bug: count-based DOM assertions on this list are flaky, per-key assertions are not."
+  ],
+  "retest_needed": false,
+  "notes": [
+    "Backend growth regression (growth_feature_check.py) already covered all five API-bearing criteria comprehensively pre-existing in the repo; this iteration added a pytest wrapper (test_tscheck_growth_source_roi_checklist.py) so it is a persisted, re-runnable artifact rather than an ad-hoc script run.",
+    "Two new named browser checks were added: deals-source-roi-end-to-end (desktop, full manager flow: source create -> spend $1,000 -> new tscheck- lead -> 11-step checklist -> closing date + $5,000 commission -> 400% source ROI) and deals-and-roi-mobile-no-overflow (390px, Deals + Source ROI tabs). The two pre-existing checks named 'company-manager-overview-ui' and 'company-manager-filters-and-mobile' are for an older, unrelated manager-overview feature and were left untouched.",
+    "No email was sent (lead created without checking the email-consent box; LEADFLOW_ALLOW_REAL_EMAIL_TESTS stayed 0). No payment/provider calls. Preview-only; no Vercel/production routes touched.",
+    "Fixture discipline: all rows created by the new checks use tscheck-/TEST_tscheck- prefixes with unique timestamps; the seeded fixture lead (0d9ebc5a...) and its 400%/100000-cent source mentioned in seed_facts were read-only referenced, never modified.",
+    "Email and Object Storage integration-testing sections do not apply: this app's growth feature has no email-sending route and no file-upload route; Clerk is the only integration exercised (ticket-based sign-in for the manager test account, consistent with existing preview fixtures)."
+  ]
+}
