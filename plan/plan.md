@@ -1,54 +1,50 @@
-# LeadFlow — Focused Live-Site Repair
+# LeadFlow — Focused Deployment Build Repair
 
 LeadFlow helps real estate companies manage private leads, prioritize follow-ups and review company activity.
-This repair restores the affected live pages and demo-enquiry experience without redesigning the product or changing access permissions.
+This repair removes the reported missing-package build blocker without changing the product or its existing customer data.
 
 ## Who it's for
-- Visitors requesting a LeadFlow demonstration.
-- Authorized users accessing their existing demo-enquiry information.
-- Existing companies and agents whose records and working features must remain unchanged.
+- The LeadFlow owner attempting the failed deployment.
+- Existing companies and agents whose leads and access must remain unchanged.
+- Visitors using LeadFlow’s existing sign-in and demo-enquiry experience.
 
 ## Core features and experience
-- Resolve the reported page-not-found error on the affected LeadFlow journey rather than masking errors with an unrelated redirect.
-- Restore the demo-enquiry screen that currently reports “Unable to load demo enquiries” and “Could not complete this action.”
-- Preserve existing email/password and Google sign-in. Demo requests continue to use the visitor's verified email, not an arbitrary recipient.
-- Keep the existing real notification to nelsonjosiah072@gmail.com and confirmation to the verified visitor. No replacement email service or new account setup is proposed.
-- Preserve duplicate-send protections. Previously accepted notifications must not be resent as a side effect of recovery.
-- Display actual enquiry and email states. Email acceptance is not proof of delivery, and an enquiry is not a booked meeting.
-- Preserve company separation, individual lead ownership and existing restrictions on who can see enquiry information. No new administrator access is introduced.
-- Make the necessary repair available on the live site, including a production update if required.
+- Resolve the build failure that cannot locate `emergentintegrations==0.2.2`. That version is listed in Emergent’s package index; the repair retains the existing version rather than dropping working features or replacing providers.
+- Preserve email/password and Google sign-in, company separation, individual lead ownership and current enquiry-access restrictions. No new administrator access is introduced.
+- Keep demo notifications to nelsonjosiah072@gmail.com and confirmations to the visitor’s verified email. Preserve duplicate-send protections; accepted notifications are not replayed during recovery.
+- Preserve truthful email states: acceptance is not confirmed delivery, and an enquiry is not a booked meeting.
+- Leave lead scoring, property requirements, scheduling, company invitations, pricing and public sample data unchanged.
+- Keep the existing live site unchanged in this phase. No Vercel project or destination URL was supplied.
+- Treat the earlier 404 and authenticated enquiry-loading failures as unresolved, separate issues unless their connection to this build failure is established. Removing the build blocker does not establish that those journeys are repaired.
 
 ## User flow
-1. A visitor opens LeadFlow and selects Book a Demo without encountering the reported missing page.
-2. A signed-out visitor completes the existing secure sign-in process and returns to the demo form.
-3. The visitor submits an enquiry using their verified email and receives an accurate status, without duplicate notifications or a false booking confirmation.
-4. An authorized user opens the affected enquiry screen and sees the information they are permitted to view, a genuine empty state, or a truthful recovery message—not a false success.
+1. The owner starts a deployment using the repaired build configuration.
+2. The build can obtain the required package without the reported missing-package failure.
+3. Any separate blocker is reported accurately; an installation success is not presented as a completed publication.
+4. Existing customers continue using the current live site without account changes, record migration or email resends caused by this repair.
 
 ## UI/UX feel
-- Retain the existing navy-and-blue styling and mobile-friendly layouts.
-- Keep familiar navigation and controls; no redesign or new dashboard.
-- Preserve entered information where safe and distinguish unavailable information from an empty list.
-- Do not hide a failed operation behind a success message.
+- Retain the existing navy-and-blue styling, mobile layouts, navigation and controls.
+- No new screens, redesign, mock replacement form or disabled authentication.
+- Do not replace failures with false success messages or unrelated redirects.
 
 ## Implementation phases
 
-Only Phase 1 is included in the current approval. Later phases require separate approval.
+Only Phase 1, the MVP, is included in this proposal. Later phases require separate approval.
 
-### Phase 1 — MVP: restore the live journey
-Address the confirmed causes of the reported 404 and demo-enquiry failure with the smallest necessary repair. Restore the existing signed-in enquiry experience and publish the necessary correction. Preserve all existing customer data, permissions and email safeguards.
+### Phase 1 — MVP: unblock the build
+Make the existing required package available to the failed deployment with the smallest necessary correction. Preserve current functionality, customer data, permissions and email safeguards. This phase does not publish to or change the existing live site.
 
-### Phase 2 — clearer recovery guidance, deferred
-Improve customer-facing explanations for expired sign-in, temporary service interruptions and failed enquiry actions beyond what is necessary for the immediate repair.
+### Phase 2 — publication and remaining live repair, deferred
+Publish to a confirmed destination and address any remaining reported 404 or signed-in demo-enquiry failure based on its confirmed cause. No assumption is made that this dependency correction resolves those earlier issues.
 
 ### Phase 3 — remaining launch work, deferred
-Address the previously discussed legal-page templates and remaining customer-facing launch disclosures through a separate proposal. No legal-page changes are included in this repair.
+Consider the previously discussed legal-page completion and clearer customer-facing recovery guidance separately. Neither is included in this build repair.
 
 ## Assumptions
-- The affected site is https://leadflow-193.emergent.host, as confirmed by the user. The exact failing page address was not supplied.
-- The 404 and enquiry-loading error may have different causes; a shared cause is not assumed.
-- A public read retrieved the homepage and a sign-in preparation message at /demo. These observations do not establish the cause or prove the authenticated journey works.
-- The cause remains unconfirmed because authenticated production diagnosis is not available in the current planning session. This proposal does not claim the issue is fixed.
-- “Quick working version” means repairing the existing live experience, not replacing it with a mock form or disabling authentication.
-- No records are deleted or reset, no permissions are broadened, and no existing email sends are replayed to make the error disappear.
-- Existing lead scoring, property requirements, scheduling, company invitations, pricing and public sample data remain unchanged.
-- New features, billing, a redesign, a security audit and provider replacements are outside Phase 1.
+- The supplied error is from a Vercel build. The project/site URL was requested and skipped, so the default scope is a build repair without changing the current live site at https://leadflow-193.emergent.host.
+- The confirmed immediate blocker is package availability to the build, not proof of a missing package release: version 0.2.2 is listed in Emergent’s package index.
+- No dependency downgrade, provider replacement, new account setup or removal of existing functionality is intended.
+- The previous live 404 and enquiry-loading errors remain unresolved; their causes may differ from each other and from this build failure.
+- “Quick working version” means the smallest correction to this blocker, not a mock experience, an authentication bypass or a promise that unrelated deployment issues are already resolved.
+- No customer records are deleted or reset, permissions broadened, accepted sends replayed, billing added or security audit performed.

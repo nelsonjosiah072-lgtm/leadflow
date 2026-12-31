@@ -1,0 +1,37 @@
+{
+  "summary": "Package-build repair (Phase 1, emergentintegrations==0.2.2 index fix) verified. 3 passed, 0 failed/blocked/test_error. No UI surface for this criterion set; publication/live-site issues remain explicitly out of scope and unresolved.",
+  "mode": "generate",
+  "scope_note": "This request is a backend dependency-source repair only (no application routes/UI changed, no deployment). No browser checks were authored because no criterion in the acceptance_matrix has a UI surface; backend/pytest artifacts plus read-only smoke cover all 4 criteria.",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "criterion": "Resolve inability to obtain emergentintegrations==0.2.2 without changing its version (and smallest dependency-source correction)",
+      "name": "backend/tests/test_package_index.py::test_clean_build_downloads_pinned_emergent_package",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "cd backend && python -m pytest -q tests/test_package_index.py -> '1 passed in 1.41s'. Test reads backend/requirements.txt, asserts the only emergentintegrations line is 'emergentintegrations==0.2.2' (version unchanged) and the only extra-index line is '--extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/', then performs a real `pip download --no-deps --no-cache-dir --only-binary=:all:` with PIP_* env stripped and PIP_CONFIG_FILE=/dev/null, downloads exactly one emergentintegrations-0.2.2-*.whl, and verifies dist-info METADATA Name=emergentintegrations / Version=0.2.2. Nothing was installed into the running venv."
+    },
+    {
+      "criterion": "Pre-fix reproduction still demonstrates the original customer bug (independent verification)",
+      "name": "manual reproduction: pip download, PyPI-only index",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Ran `pip download --no-cache-dir --no-deps --only-binary=:all: --index-url https://pypi.org/simple emergentintegrations==0.2.2` with PIP_INDEX_URL/PIP_EXTRA_INDEX_URL unset and PIP_CONFIG_FILE=/dev/null -> 'ERROR: Could not find a version that satisfies the requirement emergentintegrations==0.2.2 (from versions: none)' / 'ERROR: No matching distribution found for emergentintegrations==0.2.2', exactly matching the customer-reported Vercel failure. Confirms the patched requirements.txt (adding the official extra index) is the actual, minimal fix, verified independently of the main loop's own repro."
+    },
+    {
+      "criterion": "Diff is minimal and scoped; no deployment/customer-data change; existing demo-context/enquiry auth behavior unchanged",
+      "name": "manual: git diff scope + read-only preview smoke",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "git diff --stat shows only backend/requirements.txt (+3/-0, adding comment + --extra-index-url line) and memory/SPEC.md changed by this work; backend/tests/test_package_index.py is a new untracked file. All other dependency lines (including emergentintegrations==0.2.2) byte-identical. Pre-existing dirty files (.emergent/stripped_env_names, plan/plan.md, frontend/yarn.lock, tests/yarn.lock, .emergent/cron/) left untouched, matching seed_facts. Read-only smoke: curl http://localhost:8001/api/demo/context -> 200 {\"authenticated\":false,\"email\":null,\"email_configured\":true}; curl .../api/demo/enquiries/tscheck-build-repair-readonly-check (no auth) -> 401. No accounts/sessions/enquiries created, no emails sent, no services restarted."
+    }
+  ],
+  "bugs": [],
+  "action_items": [
+    "No Vercel destination/URL has been supplied; a full Vercel build/publication of this fix is still unverifiable and out of scope for this iteration, per briefing.",
+    "The previously reported live-site 404 and authenticated-enquiry-loading issues on https://leadflow-193.emergent.host remain unresolved and were intentionally not re-investigated here."
+  ],
+  "integrations_not_applicable": "This request touches only Python packaging/build tooling (emergentintegrations index resolution). No managed-email route, Clerk auth route, or Object Storage route was added/changed, so those integration test sections do not apply to this iteration's scope; only the pre-existing anonymous /api/demo/context and unauthorized /api/demo/enquiries/{id} read-only checks were exercised, matching seed_facts.",
+  "retest_needed": false
+}
