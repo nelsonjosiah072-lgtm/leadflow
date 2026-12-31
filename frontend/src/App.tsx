@@ -13,6 +13,7 @@ import Placeholder from "@/pages/Placeholder";
 import { DemoModalProvider } from "@/lib/demo-modal-context";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="*" element={<Placeholder title="Page not found" notFound />} />
       </Routes>
       <SiteAnalytics />
+      <SpeedInsights />
       <Toaster richColors closeButton />
     </DemoModalProvider>
   );
