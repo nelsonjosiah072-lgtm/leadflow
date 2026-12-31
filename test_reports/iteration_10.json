@@ -1,0 +1,41 @@
+{
+  "iteration": 10,
+  "mode": "retest",
+  "scope": "Two-row retest: quota-blocked backend checks + actual password-to-demo return journey",
+  "passed": 1,
+  "failed": 1,
+  "checks": [
+    {
+      "criterion": "Clear the two quota-blocked backend checks without weakening app limits",
+      "name": "test_tscheck_five_levels.py + test_tscheck_auth_isolation.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "cd /app/backend && LEADFLOW_ALLOW_REAL_EMAIL_TESTS=0 LEADFLOW_TEST_OWNER_EMAIL=leadflow-reliability-agent-a+clerk_test@example.com LEADFLOW_TEST_OTHER_EMAIL=leadflow-reliability-agent-b+clerk_test@example.com python -m pytest -q tests/test_tscheck_five_levels.py tests/test_tscheck_auth_isolation.py -> '2 passed in 2.57s'. No email sent, no limit reset, no permission change; used only the existing isolated owner-equivalent preview fixtures named in the briefing."
+    },
+    {
+      "criterion": "Complete the actual preview password-to-demo return check, not merely widget rendering",
+      "name": "password-signin-returns-to-demo",
+      "lane": "browser",
+      "status": "failed",
+      "evidence": "Real Clerk password+new-device-verification-code journey for leadflow-reliability-agent-b+clerk_test@example.com (password Test-pass-12345!, code 424242) starting at /sign-in?next=demo on the preview URL. Sign-in itself succeeded (top-right nav shows the verified email), but the app ended on http://.../workspace instead of /demo on 2/2 runs. Navigation trace: /sign-in?next=demo -> /sign-in/factor-one -> /sign-in/client-trust -> /workspace (the next=demo query string is dropped by Clerk's internal sub-route navigation for the new-device verification step, so SignInPage's `demo` flag and therefore `forceRedirectUrl` becomes /workspace by the time the redirect fires). No POST to /api/demo/enquiries* occurred (route blocked in the check, never invoked). No real Google OAuth was used (a guard in the check throws if that navigation is ever seen; it was not triggered - email/password/code path was used throughout)."
+    }
+  ],
+  "bugs": [
+    {
+      "severity": "medium",
+      "title": "Password sign-in started at /sign-in?next=demo returns to /workspace instead of /demo whenever Clerk requires the new-device verification code",
+      "evidence": "run_browser_script 'password-signin-returns-to-demo', reproduced on 2 consecutive runs. Frame navigation log: ['/sign-in?next=demo','/sign-in?next=demo','about:blank','about:blank','/sign-in/factor-one','/sign-in/client-trust','/workspace']. Root cause in frontend/src/components/auth/LiveAuth.tsx SignInPage: `const demo = params.get('next') === 'demo'; const destination = demo ? '/demo' : '/workspace';` is recomputed from the live URL on every render; Clerk's path-routed verification sub-routes (/sign-in/factor-one, /sign-in/client-trust) do not carry the ?next=demo query string, so by the time the SignIn component issues its final forceRedirectUrl navigation, demo has become false. Only affects the new-device-verification path (first sign-in of a given identity in a given browser); password-only completions without the challenge are unaffected.",
+      "affected_check": "password-signin-returns-to-demo"
+    }
+  ],
+  "action_items": [
+    "App bug to fix: preserve next=demo (e.g. via Clerk's redirectUrl/relative-path persistence, or storing the intent in sessionStorage before starting the SignIn flow) so a password sign-in that triggers new-device verification still lands back on /demo, not /workspace.",
+    "Retest needed after the fix: rerun 'password-signin-returns-to-demo' by name."
+  ],
+  "retest_needed": true,
+  "notes": [
+    "Per briefing: no email sent, no app limits changed, no real Google OAuth, no ticket-based substitution for this row - an actual browser password+code journey was completed end-to-end and the app's own redirect behavior, not the Clerk widget rendering, was what failed.",
+    "Per briefing: did not rerun prior iteration 8/9 browser suites or add unsolicited checks; this iteration only exercises the two named rows.",
+    "Credentials/roles used (leadflow-reliability-agent-a/-b) are pre-existing ordinary preview fixtures per the briefing; none were created, modified, or had role/password changed. Memory file updated with this iteration's findings only (no credential changes)."
+  ]
+}

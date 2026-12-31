@@ -10,9 +10,13 @@ import time
 import sys
 import uuid
 from pathlib import Path
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from clerk_helper import token_for
+from email_test_safety import real_email_tests_enabled, require_real_email_opt_in
+
+pytestmark = pytest.mark.skipif(not real_email_tests_enabled(), reason="Real-email test intentionally disabled without separate approval and opt-in")
 
 ORIGIN_HEADERS = {"Origin": "https://leadflow-193--5efat56g.preview.emergentagent.com"}
 
@@ -24,6 +28,7 @@ def _fields(lead, **changes):
 
 
 def test_stage_change_sends_email_other_paths_do_not(client):
+    require_real_email_opt_in()
     token = token_for("owner")
     headers = {"Authorization": f"Bearer {token}"}
     suffix = uuid.uuid4().hex[:8]

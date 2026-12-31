@@ -26,8 +26,13 @@ def now():
 
 
 async def verified_identity(user_id: str):
-    async with httpx.AsyncClient(timeout=15) as client:
-        response = await client.get(f"https://api.clerk.com/v1/users/{user_id}", headers={"Authorization": f"Bearer {os.environ.get('CLERK_SECRET_KEY', '')}", "User-Agent": "LeadFlow"})
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            response = await client.get(f"https://api.clerk.com/v1/users/{user_id}", headers={"Authorization": f"Bearer {os.environ.get('CLERK_SECRET_KEY', '')}", "User-Agent": "LeadFlow"})
+    except httpx.RequestError:
+        # An unavailable identity service must fail closed, not become an
+        # unhandled 500 or a successful anonymous/empty-account response.
+        raise HTTPException(503, "Could not verify your account. Please try again.") from None
     if response.status_code != 200:
         raise HTTPException(503, "Could not verify your account. Please try again.")
     profile = response.json()

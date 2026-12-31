@@ -12,6 +12,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from live_feature_check import bapi, call, fields, PASSWORD
+from email_test_safety import require_real_email_opt_in
 
 EMAIL = "leadflow-schedules+clerk_test@example.com"
 OTHER_EMAIL = "leadflow-other+clerk_test@example.com"
@@ -32,6 +33,8 @@ def user_token(email):
     return user["id"], bapi(f"/sessions/{session['id']}/tokens", {"expires_in_seconds": 600})["jwt"]
 
 async def fixture_change(lead_id, owner_id, action):
+    if action == "due":
+        require_real_email_opt_in()
     from lib.db import db
     lead = await db.live_leads.find_one({"id": lead_id, "owner_id": owner_id})
     assert lead and lead["name"].startswith("Schedule check") and lead["email"] == "delivered@resend.dev"
@@ -43,6 +46,7 @@ async def fixture_change(lead_id, owner_id, action):
     return job["id"], job["unsubscribe_token"]
 
 async def check_flow():
+    require_real_email_opt_in()
     owner_id, token = user_token(EMAIL)
     _, other = user_token(OTHER_EMAIL)
     def snapshot(): return call("/api/live/workspace", token)

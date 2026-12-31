@@ -1,0 +1,27 @@
+{
+  "iteration": 11,
+  "mode": "retest",
+  "scope": "Single-row retest: confirm the LiveAuth.tsx fix for password+new-device-verification sign-in returning to /demo, plus the marker-precedence and unsupported-next guarantees named in this iteration's briefing. No backend/public/quota suites rerun per briefing instruction.",
+  "passed": 1,
+  "failed": 0,
+  "checks": [
+    {
+      "criterion": "Password plus new-device verification returns to the intended demo form; per-tab marker clears on completion; plain /sign-in root stays workspace-oriented even with a stale demo marker; unsupported next values do not redirect externally",
+      "name": "password-signin-returns-to-demo",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Reused and extended the existing named check (same real Clerk email/password + 424242 new-device code journey for leadflow-reliability-agent-b+clerk_test@example.com, starting at /sign-in?next=demo on the preview URL; POST to /api/demo/enquiries* blocked by route guard, never invoked; real Google OAuth guarded and never triggered). Part A (unauthenticated, pre-sign-in): /sign-in?next=demo sets sessionStorage leadflow-auth-return=/demo and renders the 'demo enquiry' eyebrow; a subsequent plain /sign-in root visit resets the marker to /workspace and renders the 'private workspace' eyebrow despite the stale demo marker; /sign-in?next=somethingunsupported stays on-origin at /sign-in and renders the workspace eyebrow (no external redirect). Part B: full password+code journey now ends at /demo (previously ended at /workspace on 2/2 iteration_10 runs) with the verified email 'leadflow-reliability-agent-b+clerk_test@example.com' correctly populated and readonly in the demo form's email field (read via Playwright inputValue(), the first assertion attempt using a static input[value=...] attribute selector against the React-controlled field was a test-script defect on my part, not an app bug - confirmed by dumping all input DOM properties, which showed value/readonly set correctly). After landing on /demo, sessionStorage leadflow-auth-return is null (cleared). PASSED on rerun after the script-locator correction; the underlying app fix (LiveAuth.tsx SignInPage sessionStorage-remembered allowlisted destination) is verified working end-to-end."
+    }
+  ],
+  "bugs": [],
+  "action_items": [
+    "None - the previously reported app bug (iteration_10) is fixed and verified by the same real browser journey. No new app-code changes needed for this criterion."
+  ],
+  "retest_needed": false,
+  "notes": [
+    "Per briefing: only this single row was retested; iteration 8/9/10 backend, public, and quota suites were intentionally NOT rerun.",
+    "No email was sent (LEADFLOW_ALLOW_REAL_EMAIL_TESTS=0 unchanged, POST route blocked by guard), no real Google OAuth was used, no account/role/credential was created or modified. leadflow-reliability-agent-b+clerk_test@example.com is the same pre-existing preview fixture named in the briefing; no password/role change.",
+    "A transient debug-only ad-hoc browser script (debug-demo-email-field) was run once to diagnose the DOM-property-vs-attribute mismatch and then deleted; it is not left behind as a checks/ artifact.",
+    "Integration note: this app uses Emergent-managed Clerk for auth; this iteration's Clerk checks followed the +clerk_test / 424242 dev-instance convention and used the real password+verification UI, not a ticket substitute, as the briefing required. Managed-email and Object Storage integration checklists were not re-exercised this iteration (out of scope per briefing; no email/storage criterion was named in this iteration's acceptance_matrix)."
+  ]
+}

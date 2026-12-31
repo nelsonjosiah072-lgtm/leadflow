@@ -2,12 +2,14 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { ClerkProvider, SignIn, SignUp, useAuth, useClerk } from "@clerk/react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, Outlet, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { apiGet } from "@/lib/api";
 import { beginSession, configureAuthSession } from "@/lib/session";
 import type { ClerkConfig } from "@/data/live-types";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
+
+const AUTH_RETURN_KEY = "leadflow-auth-return";
 
 function SessionBoundary({ children }: { children: ReactNode }) {
   const { sessionId, getToken, isLoaded } = useAuth();
@@ -26,6 +28,12 @@ function SessionBoundary({ children }: { children: ReactNode }) {
 
 export default function LiveAuth() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!/^\/sign-(in|up)(\/|$)/.test(pathname)) {
+      try { window.sessionStorage.removeItem(AUTH_RETURN_KEY); } catch { /* Storage may be unavailable. */ }
+    }
+  }, [pathname]);
   const config = useQuery({ queryKey: ["clerk-config"], queryFn: () => apiGet<ClerkConfig>("/clerk/config"), retry: 3, retryDelay: 1500, staleTime: Infinity });
   // Session changes clear query data. Keep the public runtime configuration so
   // clearing private records cannot unmount/remount the sign-in provider.
@@ -38,7 +46,20 @@ export default function LiveAuth() {
 
 export function SignInPage({ signup = false }: { signup?: boolean }) {
   const [params] = useSearchParams();
-  const demo = params.get("next") === "demo";
-  const destination = demo ? "/demo" : "/workspace";
+  const { pathname } = useLocation();
+  const [remembered, setRemembered] = useState<"/demo" | "/workspace">(() => {
+    try { return window.sessionStorage.getItem(AUTH_RETURN_KEY) === "/demo" ? "/demo" : "/workspace"; }
+    catch { return "/workspace"; }
+  });
+  const requested = params.get("next");
+  // Clerk verification sub-routes omit the entry query. Keep only an allowlisted
+  // destination across those steps/remounts, never a user-provided redirect URL.
+  const destination = requested !== null ? (requested === "demo" ? "/demo" : "/workspace")
+    : /^\/sign-(in|up)\/?$/.test(pathname) ? "/workspace" : remembered;
+  useLayoutEffect(() => {
+    setRemembered(destination);
+    try { window.sessionStorage.setItem(AUTH_RETURN_KEY, destination); } catch { /* Keep in-memory intent. */ }
+  }, [destination]);
+  const demo = destination === "/demo";
   return <div className="min-h-svh bg-canvas"><header className="flex items-center justify-between gap-4 border-b border-line bg-white p-5 sm:px-8"><Logo testId="signin-logo" /><Link to="/dashboard" className="text-xs text-ink-muted hover:text-brand" data-testid="signin-demo-link">Explore the public prototype</Link></header><main className="mx-auto grid min-h-[calc(100svh-74px)] max-w-6xl items-center gap-12 px-3 py-10 lg:grid-cols-2 lg:px-8"><div className="hidden lg:block"><p className="text-xs font-semibold tracking-widest text-brand uppercase" data-testid="signin-eyebrow">LeadFlow · {demo ? "demo enquiry" : "private workspace"}</p><h1 className="mt-5 text-5xl font-semibold leading-tight" data-testid="signin-title">{demo ? <>A real conversation.<br />A verified email.</> : <>Clear priorities.<br />Thoughtful follow-ups.</>}</h1><p className="mt-6 max-w-md leading-relaxed text-ink-muted" data-testid="signin-copy">{demo ? "Sign in to submit a demo enquiry and receive its confirmation at your own verified email address. No meeting or subscription is booked automatically." : "Manage your own real leads, understand their buying readiness, and send enquiry updates only with recorded permission."}</p><p className="mt-6 text-xs text-ink-muted" data-testid="signin-separation-note">Separate from fictional sample data. Company managers can review only their own company’s follow-up activity; agents edit only their own leads.</p></div><div className="flex min-w-0 items-center justify-center" data-testid="signin-provider-card">{signup ? <SignUp routing="path" path="/sign-up" signInUrl={demo ? "/sign-in?next=demo" : "/sign-in"} forceRedirectUrl={destination} /> : <SignIn routing="path" path="/sign-in" signUpUrl={demo ? "/sign-up?next=demo" : "/sign-up"} forceRedirectUrl={destination} withSignUp />}</div></main></div>;
 }

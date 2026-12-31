@@ -11,6 +11,7 @@ import urllib.request
 import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tests.email_test_safety import require_real_email_opt_in
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
@@ -59,6 +60,7 @@ async def token_for_job(job_id):
     return job["unsubscribe_token"]
 
 def run():
+    require_real_email_opt_in()
     identities = json.loads(Path("/tmp/leadflow-test-identities.json").read_text())
     tokens = {}
     for name, user_id in identities.items():

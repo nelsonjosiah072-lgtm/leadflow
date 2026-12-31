@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from live_feature_check import bapi, call, fields, PASSWORD
+from email_test_safety import require_real_email_opt_in
 
 ACCOUNTS = {
     "manager_a": "leadflow-company-manager-a+clerk_test@example.com",
@@ -42,6 +43,7 @@ def prepare():
 
 
 async def process_fixture(lead_id, account):
+    require_real_email_opt_in()
     from lib.db import db
     from lib.email_jobs import process_email
     users = json.loads(FILE.read_text())
@@ -61,7 +63,15 @@ async def process_fixture(lead_id, account):
     return job
 
 
-async def run():
+_real_process_fixture = process_fixture
+
+
+async def run(no_send=False):
+    if no_send:
+        if process_fixture is _real_process_fixture:
+            raise RuntimeError("No-send company checks require the synthetic fixture handler")
+    else:
+        require_real_email_opt_in()
     from lib.db import db
     users = json.loads(FILE.read_text())
     assert os.environ["CLERK_SECRET_KEY"].startswith("sk_test_")

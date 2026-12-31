@@ -10,8 +10,8 @@ import urllib.request
 
 PASSWORD = "Test-pass-12345!"
 USERS = {
-    "owner": "leadflow-owner+clerk_test@example.com",
-    "other": "leadflow-other+clerk_test@example.com",
+    "owner": os.environ.get("LEADFLOW_TEST_OWNER_EMAIL", "leadflow-owner+clerk_test@example.com"),
+    "other": os.environ.get("LEADFLOW_TEST_OTHER_EMAIL", "leadflow-other+clerk_test@example.com"),
 }
 
 
@@ -43,6 +43,7 @@ def bapi(path, body=None):
 def test_user(name: str) -> dict:
     """Finds or creates the fixed preview test account for `name` ("owner"/"other")."""
     email = USERS[name]
+    assert _secret().startswith("sk_test_") and email.endswith("+clerk_test@example.com"), "Only isolated preview test identities are allowed"
     found = bapi("/users?" + urllib.parse.urlencode({"email_address": email}))
     return found[0] if found else bapi(
         "/users", {"email_address": [email], "password": PASSWORD, "skip_password_checks": True}

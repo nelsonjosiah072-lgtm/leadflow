@@ -56,7 +56,9 @@ export function DemoModal({ open, onOpenChange }: { open: boolean; onOpenChange:
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: EMPTY, mode: "onTouched" });
 
-  useEffect(() => { if (context.data?.email) setValue("email", context.data.email); }, [context.data?.email, setValue]);
+  // Closing resets the form, but the cached verified address may not change.
+  // Restore that server-owned field on every reopen; it remains read-only.
+  useEffect(() => { if (open && context.data?.email) setValue("email", context.data.email); }, [open, context.data?.email, setValue]);
   const send = useMutation({ mutationFn: async (values: FormValues) => {
     const record = await apiPost<DemoReceipt>("/demo/enquiries", { request_id: requestId.current, full_name: values.fullName, company: values.company, agents: values.agents as DemoEnquiryCreate["agents"] } satisfies DemoEnquiryCreate);
     return apiPost<DemoReceipt>(`/demo/enquiries/${record.id}/send`, {} satisfies DemoSendRequest);

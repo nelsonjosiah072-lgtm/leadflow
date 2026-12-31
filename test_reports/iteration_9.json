@@ -1,0 +1,79 @@
+{
+  "summary": "Retest of the 6-criterion reliability-investigation matrix. No new investigation emails were sent anywhere in this iteration (LEADFLOW_ALLOW_REAL_EMAIL_TESTS=0 for every pytest run; EMERGENT_EMAIL_KEY confirmed set via count-only check, never printed/opened). 1) Prior test_error on test_tscheck_opt_out_ownership.py is CLEARED: it now passes cleanly (seven-day future schedule, cancelled in finally, synchronous Motor delegate for the unsubscribe-token read) alongside the other 5 explicit safety files; test_tscheck_email_send.py is SKIPPED by default as intended. 2) Both frontend repairs got exact, newly-authored browser proof beyond any backend-only test: (A) signed-in-demo-form-no-autosend (rerun, passed) proves the verified email stays identical and non-blank on close/reopen; (B) new check save-then-immediate-log-contact-race exercises the exact prescribed fixture lead 0d9ebc5a-d14d-4273-ba93-c59f7d82ea35 (UI-manager-owned, email disabled) -- edits notes, saves, and immediately opens Log Contact while /api/live/workspace is delayed 350ms in the browser; the POST /contacts used the just-saved revision and returned 200 with no next email scheduled (passed, no 409). 3) New check demo-unavailable-retry-and-signin-journey mocks a 503 on the FIRST /api/demo/context call only: modal shows the real error state (never success/empty), Retry recovers the real signed-out verified-enquiry state, and /sign-in?next=demo renders the real Clerk email/password form (loaded after an explicit wait -- Clerk dev-instance widget timing noted, not a bug). All demo/enquiry POST routes were blocked in-browser; zero real enquiry traffic. 4) New check contact-page-email-and-clipboard confirms Contact nav, the approved mailto address+subject, Copy Email writing exactly nelsonjosiah072@gmail.com (clipboard permission granted, verified via navigator.clipboard.readText), the truthful blocked-clipboard fallback (clipboard API undefined -> manual-copy input with the same address), and mobile fit at 390px. 5) Live https://leadflow-193.emergent.host was read-only crawled (no account creation/sign-in/POST): homepage, /contact, /help, /pricing all render their full real content; /demo correctly shows the secure sign-in gate, not an error or stale local flow. The originally reported unknown 404 path and the authenticated live failure remain UNCONFIRMED -- no exact URL or authorized live session was supplied, so this is recorded as still open, not fixed. 6) backend/tests/_run_company_reliability.py (prepare + run) passed all 5 of its assertions with LEADFLOW_ALLOW_REAL_EMAIL_TESTS=0: isolated companies/invitations/owner-only edits/manager-only summary access, attention-clearing-by-logged-contact, demotion/suspension/opt-out survival, and demo fixture acceptance explicitly MOCKED after cancelling its future job -- no sender, cron, or worker call. All pre-existing iteration_8 browser checks in scope (signed-in/out demo, workspace auth, public guides, pricing/demo, plan finder x2, sample dashboard, property requirements x2, company manager x2) were re-run BY NAME and all passed; two needed a fresh single-use Clerk ticket (previous tickets had expired between iterations, a session-lifetime artifact, not a regression) and two others hit a transient 429 from the shared preview ingress during a burst of parallel checks -- both passed cleanly on a spaced-out rerun (classified flaky, not a bug). Two backend test files outside this iteration's matrix (test_tscheck_five_levels.py, test_tscheck_auth_isolation.py) failed on a real 429 because the shared owner account's /live/leads create-rate-limit (30/hour) is exhausted from repeated testing across iterations; this is an accumulated test-harness quota artifact, not part of the 6 retest criteria, and is reported as a blocked/informational item rather than a new app bug.",
+  "mode": "retest",
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "criterion": "No further investigation sends; resolve prior test_error safely",
+      "name": "backend/tests/test_email_test_safety.py + test_tscheck_opt_out_ownership.py + test_demo_context_unavailable.py + test_demo_delivery_states.py + test_package_index.py + test_tscheck_email_send.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "LEADFLOW_ALLOW_REAL_EMAIL_TESTS=0 for the whole run (never enabled). pytest -> 10 passed, 1 skipped in 4.73s. test_tscheck_opt_out_ownership.py::test_opt_out_and_ownership_protection now PASSES (prior test_error cleared) using a 7-day future schedule cancelled in a finally block. test_tscheck_email_send.py::test_stage_change_sends_email_other_paths_do_not SKIPPED as intended (out-of-scope sender verification). EMERGENT_EMAIL_KEY confirmed set: `env | grep -c ^EMERGENT_EMAIL_KEY=` -> 1, key never printed/opened."
+    },
+    {
+      "criterion": "Exact browser verification of frontend repair A: demo reopen keeps the same non-blank verified email",
+      "name": "signed-in-demo-form-no-autosend",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Rerun by name (fresh Clerk ticket needed; previous one had expired since iteration_8). Signed in as leadflow-company-agent-ui+clerk_test@example.com; Book a Demo shows the 'Verified sign-in email' field pre-filled with that exact address; close/reopen keeps the identical non-blank value, no autosend."
+    },
+    {
+      "criterion": "Exact browser verification of frontend repair B: save -> immediate Log contact uses the latest revision under a delayed workspace refetch",
+      "name": "save-then-immediate-log-contact-race",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "New check against the exact prescribed fixture (lead 0d9ebc5a-d14d-4273-ba93-c59f7d82ea35, UI-manager-owned, email_enabled=false). /api/live/workspace responses delayed 350ms in-browser via page.route. Edited notes to TEST_race-check-note-<ts>, saved (PUT 200), then immediately switched to Contact First and clicked Log Contact for the SAME lead; POST /api/live/leads/{id}/contacts returned 200 (not 409), response notes matched the just-saved marker (proves the latest revision was used) and next_contact_at was null (no next email, matching the fixture's email_enabled=false). A backend-only revision test would not have exercised this exact UI timing path."
+    },
+    {
+      "criterion": "Demo unavailable/retry and verified sign-in journey remain honest",
+      "name": "demo-unavailable-retry-and-signin-journey",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "New check: first /api/demo/context call mocked to 503 via page.route -> modal shows demo-context-error (never demo-success-state or demo-signin-state); Retry click lets the real request through -> real demo-signin-state renders (no stale error). /api/demo/enquiries* routes were made to throw if ever called (none fired). Navigated to /sign-in?next=demo: the real Clerk email/password form rendered (input[type=email] present) after an explicit load wait -- noting Clerk dev-widget render timing as a known automation characteristic, not a bug. No real enquiry POST, no Google OAuth attempted/claimed."
+    },
+    {
+      "criterion": "Previously omitted contact page coverage",
+      "name": "contact-page-email-and-clipboard",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "New check: Contact nav from home -> contact-page visible; mailto href on both the address link and button is exactly mailto:nelsonjosiah072@gmail.com?subject=LeadFlow%20enquiry; Copy Email (clipboard permission granted) -> navigator.clipboard.readText() returned exactly 'nelsonjosiah072@gmail.com'; with navigator.clipboard forced undefined, the fallback shows the truthful 'couldn't copy' status and a manual-copy input pre-filled with the same address; contact-details panel remains visible/usable at 390px mobile width. No email app was actually sent from."
+    },
+    {
+      "criterion": "Known live public paths are checked read-only; original live failures remain unconfirmed",
+      "name": "live-readonly-crawl (homepage, /contact, /help, /pricing, /demo)",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Read-only crawl of https://leadflow-193.emergent.host: homepage (full marketing content, 200), /contact (same approved address/phone, 200), /help (all 10 guides render, 200), /pricing (plans + comparison table, 200), /demo (correctly shows the real 'A real conversation. A verified email.' secure sign-in gate, not an error or stale success). No account creation, sign-in, or POST was performed on the live host. The originally reported unknown 404 URL and the authenticated-session live failure remain UNCONFIRMED -- no exact path or authorized live credentials were supplied this iteration; NOT marked fixed."
+    },
+    {
+      "criterion": "No-send company runner still works after safety gating",
+      "name": "backend/tests/_run_company_reliability.py (prepare + run, no_send=True)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "LEADFLOW_ALLOW_REAL_EMAIL_TESTS=0. --prepare refreshed the 4 reliability identities' tokens (no company role/recipient created). Main run: 5/5 assertions passed -- isolated companies/invitations/owner-only edits/manager-only summary with private-field exclusion/cross-company rejection; exact-acceptance attention clearing only after a later logged contact; same-company demotion/suspension with opt-out surviving suspension; demo fixture acceptance explicitly printed as 'MOCKED acceptance fixture recorded after cancellation; no provider or worker was called'. No sender/cron/retry route invoked; future schedule cancelled before the mocked marker was written."
+    },
+    {
+      "criterion": "Regression: prior iteration_8 public/pricing/finder/sample/company browser checks re-run by name",
+      "name": "pricing-and-demo-request, plan-finder-recommends-smallest-plan, plan-finder-handles-invalid-input-no-match, sample-dashboard-lead-edit-persist, property-requirements-persist-reload, property-requirements-validation-cancel, company-manager-overview-ui, company-manager-filters-and-mobile, workspace-auth-signin-signout, public-guide-nav-links, signed-out-demo-enquiry-path",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "All 11 re-run by name and passed. workspace-auth-signin-signout needed a fresh Clerk ticket (previous one expired between iterations -- prepared via tests/live_feature_check.py --prepare, no email sent). plan-finder-handles-invalid-input-no-match and sample-dashboard-lead-edit-persist each failed once with a 429 from the shared preview ingress (src/main.tsx 429) during a burst of parallel checks, then passed cleanly on a spaced-out rerun -- classified flaky (environment-load artifact), not an app bug."
+    },
+    {
+      "criterion": "Informational: shared owner-account rate limit on unrelated backend test files",
+      "name": "backend/tests/test_tscheck_five_levels.py, backend/tests/test_tscheck_auth_isolation.py",
+      "lane": "backend",
+      "status": "blocked",
+      "evidence": "Both fail with 429 'Please wait before sending another follow-up.' on POST /live/leads using the shared owner token -- the app's create:{user_id} limiter (30 leads/hour) is exhausted from the cumulative lead-creation volume across this and prior testing iterations (confirmed via direct curl reproducing the same 429 for a fresh tscheck- lead name). Not part of this iteration's 6-criterion retest matrix; not a new regression (the limiter itself is working as designed). Will clear once the hour window rolls over; no action needed against app code."
+    }
+  ],
+  "bugs": [],
+  "blocked": 1,
+  "action_items": [
+    "Informational only: backend/tests/test_tscheck_five_levels.py and test_tscheck_auth_isolation.py are currently blocked by the owner account's own create-lead rate limit (30/hour) after repeated testing cycles; rerun them after the hourly window resets, or with a fresh owner-equivalent test account, if a future iteration needs them green. No code change indicated.",
+    "The originally reported unknown 404 URL and the authenticated live enquiry failure on https://leadflow-193.emergent.host remain unconfirmed: no exact path or authorized live session was available this iteration. Needs the exact URL and/or an approved production diagnostic session to close out.",
+    "Clerk sign-in tickets for saved browser sessions (company-ui-agent / live-owner) expire between iterations; refreshed via the existing tests/live_feature_check.py --prepare and tests/company_feature_check.py --prepare (no email sent) this run. Future iterations should expect to refresh them again."
+  ],
+  "retest_needed": true
+}
