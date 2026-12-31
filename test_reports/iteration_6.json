@@ -1,0 +1,87 @@
+{
+  "iteration": 6,
+  "scope": "Company managers and real demo enquiries — current approved work (8-criterion acceptance matrix)",
+  "passed": 10,
+  "failed": 0,
+  "flaky": 1,
+  "blocked": 0,
+  "test_error": 0,
+  "checks": [
+    {
+      "criterion": "Managers create a company and agents explicitly accept verified-email invitations before activity is shared",
+      "name": "company_feature_check.py (two isolated companies, invite/accept, consent gating)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "python tests/company_feature_check.py -> 'PASS two isolated companies, verified invitations, owner-only edits, manager-only summary access, private-field exclusion and cross-company rejection'; invitation accept by wrong account 404, wrong share_existing_leads 422, duplicate accept 409."
+    },
+    {
+      "criterion": "Company isolation and owner-only agent lead access",
+      "name": "company_feature_check.py (cross-company/colleague rejection, manager DTO omits private fields)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Cross-company PUT by agent_a/manager_a/manager_b/agent_b on foreign lead -> 404 each; manager overview JSON asserted to exclude PRIVATE_NOTE/PRIVATE_PROPERTY/delivered@resend.dev; anonymous GET /api/company/state, /company/overview, /users, /demo/enquiries/unknown -> 401."
+    },
+    {
+      "criterion": "Company roles and paused access remain enforceable",
+      "name": "company_feature_check.py (role grant/demotion/self-demotion/pause/escape/unsubscribe)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Stale-revision demotion 409, non-manager/foreign-manager role PATCH 403/404, promote->demote->pause enforced immediately (agent overview 403, workspace 403), tenant-escape company create 409, opt-out GET/POST unsubscribe works while paused, restore re-enables access. Test roles restored to original agent state at end of script."
+    },
+    {
+      "criterion": "Accepted scheduled email creates immediate attention until later logged agent contact",
+      "name": "company_feature_check.py (attention lifecycle) + test_demo_delivery_states.py n/a",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Isolated test-sink schedule forced due and processed -> accepted; manager view needs_attention=true; private notes-only PUT retains needs_attention=true; logging a new contact (schedule_next=false) clears needs_attention=false. PRIVATE_CONTACT_NOTE confirmed excluded from manager overview JSON."
+    },
+    {
+      "criterion": "Manager work needing attention and recent activity are usable",
+      "name": "company-manager-overview-ui / company-manager-filters-and-mobile",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Signed in as the UI manager (session company-create-repro) on Company check Preview Interface: agent follow-up table (Leads/Needs attention/Contact logged after email/Last logged contact), 'Last logged contact' vs 'Scheduled email accepted' columns both visible, Needs-attention-only checkbox toggled to All leads, agent-filter select (manager-agent-filter) and Previous/Next pagination present, Refresh re-fetches without error, 390px viewport shows zero document horizontal overflow."
+    },
+    {
+      "criterion": "Real Book a Demo owner notification and verified visitor confirmation",
+      "name": "test_demo_delivery_states.py (sender-mocked state machine) + test_tscheck_demo_receipt_reuse.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "test_demo_delivery_states.py::test_demo_delivery_state_machine passed (partial-failure+retry reaching accepted/accepted, idempotent duplicate create, unknown/timeout acceptance not auto-resent, HTML-escaped subject/body). New test_tscheck_demo_receipt_reuse.py: anonymous GET /api/demo/enquiries/{real id} -> 401; owning visitor GET -> 200 both channels 'accepted', can_retry=false, message contains 'no meeting has been booked' and 'not confirmed'; a different authenticated user GET -> 404. Pure read-only GET reused; no new owner email was sent."
+    },
+    {
+      "criterion": "Signed-out demo enquiry path and request protections",
+      "name": "signed-out-demo-enquiry-path / signed-in-demo-form-no-autosend",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Clean signed-out browser: Book a Demo opens 'A real enquiry. A verified email.' with a 'Continue to secure sign-in' control, no form fields/API calls fired. Signed-in UI agent (separate, explicitly-saved session, never inheriting the manager's cookies): modal shows the real enquiry form with 'Verified sign-in email' prefilled to the signed-in identity (leadflow-company-agent-ui+...), matching backend company_feature_check.py's server-side rejection of a client-supplied `email` field (422) and arbitrary-recipient `/send` body (422, from the existing suite). Check closed without submitting; no additional real owner email was sent."
+    },
+    {
+      "criterion": "Public/private messaging and existing workflow regression",
+      "name": "public-private-messaging-and-pricing-regression",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Home still labels the fictional 'sample dashboard' distinctly; About page text has no 'local-only' description adjacent to Book a Demo; Pricing shows $79/$179/$329 monthly cards with no subscribe/checkout/pay-now control; /help text mentions company/manager oversight guidance."
+    },
+    {
+      "criterion": "(pre-existing, unrelated) opt-out/ownership regression test",
+      "name": "test_tscheck_opt_out_ownership.py",
+      "lane": "backend",
+      "status": "flaky",
+      "evidence": "Fails only when run as part of the full pytest-xdist suite ('RuntimeError: Event loop is closed' inside an asyncio helper after an unrelated worker loop closes); passes cleanly in isolation (python -m pytest tests/test_tscheck_opt_out_ownership.py -> 1 passed). Not part of this iteration's acceptance matrix; pre-existing test-harness issue, not an application bug."
+    }
+  ],
+  "bugs": [],
+  "action_items": [
+    "test_tscheck_opt_out_ownership.py occasionally fails under the full-suite xdist run with 'Event loop is closed' (passes alone). Pre-existing test-infra flakiness unrelated to the current company/demo-enquiry matrix; consider isolating its asyncio db helper from pytest-xdist loop teardown in a future pass."
+  ],
+  "retest_needed": false,
+  "notes": [
+    "Reused existing artifacts rather than re-deriving fixtures: backend/tests/company_feature_check.py (--prepare + run) and backend/tests/test_demo_delivery_states.py, both already in the repo from the prior tier-1 pass.",
+    "Added one new backend test file (test_tscheck_demo_receipt_reuse.py) to directly exercise criterion 6's reuse/idempotency/ownership requirements via GET only, and three new browser checks (company-manager-overview-ui, company-manager-filters-and-mobile, signed-out-demo-enquiry-path, signed-in-demo-form-no-autosend, public-private-messaging-and-pricing-regression) for the UI-facing criteria.",
+    "No additional real owner email was sent: criterion 6 was verified by reusing the already-accepted receipt /tmp/verified-demo-receipt.json (id c1095a25-4d65-4eb0-8f2b-6f4bf81ca08d) via GET only, and by the sender-mocked test_demo_delivery_states.py.",
+    "A second, explicitly-unauthenticated/isolated browser context (session company-ui-agent) was created for the agent UI flow per auth_testing.md guidance, avoiding reuse of the manager's saved cookies.",
+    "Company role/pause fixtures created and mutated during company_feature_check.py are restored to their starting state by the script itself (promote -> demote -> pause -> restore) before it exits.",
+    "Managed email and Clerk integration-testing instructions were followed: no .env files were opened, no secrets printed, and email routes were only exercised through existing provider-sink (delivered@resend.dev) fixtures already present in the suite; object storage integration is not used by this feature and was skipped."
+  ]
+}

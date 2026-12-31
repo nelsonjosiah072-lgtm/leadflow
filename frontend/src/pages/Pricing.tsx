@@ -13,13 +13,13 @@ import { COMPARISON, PLANS } from "@/data/plans";
 import { cn } from "@/lib/utils";
 
 const PRICING_FAQ: FaqItem[] = [
-  { q: "Can I add more agents later?", a: "Team and Brokerage are proposed multi-user plans, not available upgrades. Current private workspaces are individual accounts with separate records. Shared access and additional-agent billing have not been implemented." },
+  { q: "Can I add more agents later?", a: "A company manager can invite agents by verified sign-in email. Agents must accept before the manager can review their lead activity; other companies remain isolated. Team and Brokerage prices are proposed bundles, not paid upgrades or additional-agent billing." },
   { q: "Can I change my plan?", a: "These cards compare proposed plans only. There is no active subscription, checkout or plan-switching process here, and changing the monthly/annual display does not create a purchase." },
-  { q: "Is there a setup fee?", a: "Setup fees, onboarding and support commitments have not been finalized. The displayed prices do not establish those terms, and Book a Demo is still a local-only form preview." },
+  { q: "Is there a setup fee?", a: "Setup fees, onboarding and support commitments have not been finalized. The displayed prices do not establish those terms. Book a Demo submits a real enquiry after verified sign-in; it does not make a purchase." },
   { q: "Can I import existing leads?", a: "Not currently. You can manually add individual enquiry contacts in your private workspace. CSV imports, external CRM connections and copying the public sample records into your account are not available." },
   { q: "Does LeadFlow support automation?", a: "The private workspace supports permission-based immediate stage-change emails and scheduled enquiry updates after a logged contact, with opt-out protections. Provider acceptance is not confirmed delivery. The public sample dashboard sends nothing; its switches and the team-assignment rules listed in proposed plans do not execute. SMS and external CRM integrations are not available." },
-  { q: "Can multiple agents manage leads?", a: "Each signed-in account manages only its own real leads. The public sample dashboard illustrates shared assignments and team reports, while Team and Brokerage describe proposed future bundles. They do not enable shared access today." },
-  { q: "Is there a long-term contract?", a: "There are no paid subscriptions here. Contract terms, cancellation policies, email allowances and billing conditions have not been finalized. Submitting the local Book a Demo form does not purchase a plan, schedule a meeting or contact sales." },
+  { q: "Can multiple agents manage leads?", a: "Agents manage only their own leads. After joining a company, its managers receive a read-only view of lead stages and follow-up activity. Private notes and prospect contact details are omitted, and no company can access another company's information. Shared lead editing and automatic assignment are not available." },
+  { q: "Is there a long-term contract?", a: "There are no paid subscriptions here. Contract terms, cancellation policies, email allowances and billing conditions have not been finalized. Book a Demo emails your enquiry to LeadFlow and a confirmation to your verified email, without purchasing a plan or scheduling a meeting." },
 ];
 
 type Billing = "monthly" | "annual";

@@ -9,6 +9,7 @@ from clerk_auth import require_user
 from lib.db import db
 from lib.email_jobs import build_scheduled_job, cancel_pending, process_due_emails
 from lib.live_repository import LeadRepository, authorize, rate_limit
+from lib.company_access import activity
 from models.live_leads import ContactLogCreate, ContactRecord, CronAck, CronEnvelope, LiveLead, NextContactUpdate
 from routers.live_leads import app_origin, now, serialize, verified_email
 
@@ -35,7 +36,7 @@ async def log_contact(lead_id: str, body: ContactLogCreate, request: Request, us
     reply_to = await verified_email(user["user_id"]) if due else lead["reply_to"]
     job = await build_scheduled_job(lead, user["user_id"], app_origin(request), due, job_id) if due else None
     history = [ContactRecord(id=body.request_id, kind=body.kind, notes=body.notes, logged_at=at, scheduled_for=due).model_dump(), *lead.get("contact_history", [])][:30]
-    updated = await repo.update(lead_id, body.revision, {"last_contact_at": at, "contact_history": history, "next_contact_at": due, "next_contact_job_id": job_id, "reply_to": reply_to, "updated_at": at})
+    updated = await repo.update(lead_id, body.revision, {"last_contact_at": at, "contact_history": history, "next_contact_at": due, "next_contact_job_id": job_id, "reply_to": reply_to, "updated_at": at}, activity("followup_scheduled", f"Automatic email scheduled in {body.delay_days} days", at) if due else None)
     if not updated:
         raise HTTPException(409, "This lead changed. Refresh and try again.")
     await cancel_pending(user["user_id"], lead_id, "Replaced by a newly logged contact.")
@@ -50,7 +51,7 @@ async def update_next_contact(lead_id: str, body: NextContactUpdate, request: Re
     authorize(user, "update", lead)
     if lead["revision"] != body.revision:
         raise HTTPException(409, "This lead changed. Refresh before changing the schedule.")
-    old_job = await db.live_emails.find_one({"id": lead.get("next_contact_job_id"), "owner_id": user["user_id"]})
+    old_job = await db.live_emails.find_one({**await repo.scope(), "id": lead.get("next_contact_job_id")})
     if not old_job or old_job["status"] not in {"scheduled", "failed"}:
         raise HTTPException(409, "This email is no longer waiting to send. Check the email log before changing it.")
     due = body.due_at
@@ -60,7 +61,7 @@ async def update_next_contact(lead_id: str, body: NextContactUpdate, request: Re
         raise HTTPException(409, "This lead is not eligible for automated enquiry emails.")
     job_id = str(uuid.uuid4()) if due else None
     job = await build_scheduled_job(lead, user["user_id"], app_origin(request), due, job_id) if due else None
-    updated = await repo.update(lead_id, body.revision, {"next_contact_at": due, "next_contact_job_id": job_id, "updated_at": now()})
+    updated = await repo.update(lead_id, body.revision, {"next_contact_at": due, "next_contact_job_id": job_id, "updated_at": now()}, activity("followup_scheduled" if due else "followup_cancelled", "Automatic follow-up rescheduled" if due else "Pending automatic follow-up cancelled"))
     if not updated:
         raise HTTPException(409, "This lead changed. Refresh and try again.")
     await cancel_pending(user["user_id"], lead_id, "Schedule changed or cancelled by its owner.")

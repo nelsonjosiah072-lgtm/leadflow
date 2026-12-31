@@ -42,7 +42,7 @@ export interface SchedulerStatus { configured: boolean; last_run_at: string | nu
 export interface CronEnvelope { event: "schedule.triggered"; schedule_id: string; run_id: string; dispatch_time: string; job_id?: string | null; data?: null }
 export interface CronAck { accepted: boolean; duplicate: boolean }
 export interface LiveLead extends LeadCreate { id: string; revision: number; created_at: string; updated_at: string; priority: Priority; unsubscribed: boolean; last_contact_at: string | null; next_contact_at: string | null; contact_history: ContactRecord[]; contact_priority: ContactPriority }
-export interface EmailJob { id: string; lead_id: string; lead_name: string; stage: LiveStage; status: "scheduled" | "queued" | "sending" | "accepted" | "failed" | "cancelled" | "unknown"; created_at: string; detail: string; provider_id: string | null; kind: "stage-change" | "scheduled-followup"; due_at: string | null }
+export interface EmailJob { id: string; lead_id: string; lead_name: string; stage: LiveStage; status: "scheduled" | "queued" | "sending" | "accepted" | "failed" | "cancelled" | "unknown"; created_at: string; detail: string; provider_id: string | null; kind: "stage-change" | "scheduled-followup"; due_at: string | null; accepted_at: string | null }
 export interface LiveWorkspace { leads: LiveLead[]; emails: EmailJob[]; email_configured: boolean; reply_to: string; server_time: string; scheduler: SchedulerStatus }
 export interface ActionResult { message: string }
 export interface UnsubscribeInfo { unsubscribed: boolean }

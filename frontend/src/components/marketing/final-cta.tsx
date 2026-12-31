@@ -27,7 +27,7 @@ export function FinalCta({
             </div>
             <BookDemoButton testId={`${testId}-book-demo-button`} tone="white" size="lg" arrow />
           </div>
-          <p className="relative mt-6 text-xs leading-relaxed text-slate-400" data-testid={`${testId}-form-disclosure`}>Book a Demo is a local-only form preview. It does not contact a sales team or schedule a meeting.</p>
+          <p className="relative mt-6 text-xs leading-relaxed text-slate-400" data-testid={`${testId}-form-disclosure`}>Book a Demo sends a real enquiry to LeadFlow and a confirmation to your verified email. A date and time still need to be arranged.</p>
         </div>
       </Container>
     </section>

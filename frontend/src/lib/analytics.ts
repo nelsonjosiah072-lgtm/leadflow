@@ -1,6 +1,6 @@
 import type { BeforeSendEvent } from "@vercel/analytics/react";
 
-const PAGE_PATHS = new Set(["/", "/pricing", "/dashboard", "/about", "/workspace", "/sign-in", "/sign-up", "/contact", "/help", "/privacy", "/terms"]);
+const PAGE_PATHS = new Set(["/", "/pricing", "/dashboard", "/about", "/workspace", "/demo", "/sign-in", "/sign-up", "/contact", "/help", "/privacy", "/terms"]);
 
 // Only known page names: never record tokens, arbitrary path values, search or hash.
 export function analyticsPagePath(pathname: string): string | null {

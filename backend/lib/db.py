@@ -26,8 +26,14 @@ INDEXES: dict[str, list[IndexModel]] = {
     "live_cron_runs": [IndexModel([("id", ASCENDING)], unique=True, name="cron_run_id"), IndexModel([("expires_at", ASCENDING)], expireAfterSeconds=0, name="cron_expiry")],
     "live_scheduler": [IndexModel([("id", ASCENDING)], unique=True, name="scheduler_id")],
     "screenshot_exports": [IndexModel([("id", ASCENDING)], unique=True, name="screenshot_export_id"), IndexModel([("access_hash", ASCENDING)], unique=True, name="screenshot_export_access"), IndexModel([("expires_at", ASCENDING)], expireAfterSeconds=0, name="screenshot_export_expiry")],
+    "users": [IndexModel([("user_id", ASCENDING), ("env", ASCENDING)], unique=True, name="user_environment"), IndexModel([("company_id", ASCENDING), ("env", ASCENDING)], name="company_members")],
+    "companies": [IndexModel([("id", ASCENDING), ("env", ASCENDING)], unique=True, name="company_environment")],
+    "company_invitations": [IndexModel([("id", ASCENDING)], unique=True, name="invitation_id"), IndexModel([("env", ASCENDING), ("email", ASCENDING), ("status", ASCENDING)], name="incoming_invitations"), IndexModel([("company_id", ASCENDING), ("env", ASCENDING)], name="company_invitations")],
+    "company_audit": [IndexModel([("company_id", ASCENDING), ("env", ASCENDING), ("at", DESCENDING)], name="company_audit_events")],
+    "demo_enquiries": [IndexModel([("id", ASCENDING)], unique=True, name="demo_enquiry_id"), IndexModel([("owner_id", ASCENDING), ("env", ASCENDING), ("request_id", ASCENDING)], unique=True, name="demo_request_deduplication")],
 }
 INDEXES["live_emails"].append(IndexModel([("status", ASCENDING), ("due_at", ASCENDING)], name="due_emails"))
+INDEXES["live_leads"].append(IndexModel([("company_id", ASCENDING), ("owner_id", ASCENDING), ("env", ASCENDING)], name="company_owned_leads"))
 
 
 async def ensure_indexes() -> None:

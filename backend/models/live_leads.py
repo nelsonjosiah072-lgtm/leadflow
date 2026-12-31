@@ -143,8 +143,9 @@ class EmailJob(BaseModel):
     provider_id: str | None = None
     kind: Literal["stage-change", "scheduled-followup"] = "stage-change"
     due_at: datetime | None = None
+    accepted_at: datetime | None = None
 
-    @field_validator("created_at", "due_at")
+    @field_validator("created_at", "due_at", "accepted_at")
     @classmethod
     def utc_date(cls, value):
         return value.replace(tzinfo=timezone.utc) if value and value.tzinfo is None else value

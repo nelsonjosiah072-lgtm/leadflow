@@ -21,7 +21,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "Will my agents actually use it?",
-    a: "Each agent can use an individual private workspace for their own real leads. Shared assignments, agent activity and team reports in the public dashboard are fictional demonstrations, not shared team access. Adoption depends on your team's needs; it is not guaranteed.",
+    a: "Agents manage their own leads. Managers create an isolated company and invite agents, who explicitly accept before their lead activity becomes visible. The manager overview shows work needing attention and recent activity without exposing private notes. Public dashboard team examples are still fictional, and adoption is not guaranteed.",
   },
   {
     q: "Can I import my existing leads?",
@@ -29,7 +29,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "Does LeadFlow automatically follow up with leads?",
-    a: "Yes, in the signed-in private workspace only. Eligible prospects with recorded permission and follow-up emails enabled can receive an immediate stage-change email, plus a scheduled enquiry update after you log contact. You can change or cancel a pending schedule; opt-outs stop pending sends. Provider acceptance is not confirmed delivery. The public demo sends nothing, and SMS is not available.",
+    a: "Yes, in the signed-in private workspace. Eligible prospects with recorded permission and follow-up emails enabled can receive an immediate stage-change email, plus a scheduled enquiry update after you log contact. You can change or cancel a pending schedule; opt-outs stop pending sends. Provider acceptance is not confirmed delivery. Fictional sample-dashboard tasks send nothing, and SMS is not available.",
   },
   {
     q: "Is LeadFlow suitable for a solo real estate agent?",
@@ -37,7 +37,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "What if my real estate team grows?",
-    a: "Team and Brokerage describe proposed plans for larger businesses. The current private workspace keeps each account's records separate; adding agents to a shared account, team lead assignment and team reporting are not live capabilities.",
+    a: "Company managers can invite agents and review their company's follow-up activity, with every company isolated from the others. Agents still edit only their own leads; reassignment and shared editing are not available. Team and Brokerage pricing and plan bundles remain proposed, not purchasable upgrades.",
   },
   {
     q: "How much does LeadFlow cost?",
@@ -57,7 +57,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "Can I see how LeadFlow works before making a decision?",
-    a: "Use Explore sample dashboard for fictional records without signing in, or Open private workspace to sign in and manage your own real leads. Book a Demo remains a local-only form preview: it does not send a request to sales or schedule a meeting.",
+    a: "Explore the sample dashboard without signing in, or use the private workspace for real leads. Book a Demo now requires verified sign-in and sends an enquiry to LeadFlow plus a separate confirmation to you. It does not reserve a calendar slot; a date and time are arranged directly.",
   },
 ];
 

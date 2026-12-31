@@ -31,7 +31,7 @@ export function Hero() {
               <BookDemoButton testId="hero-book-demo-button" size="lg" arrow />
             </div>
             <p className="mt-3 max-w-md text-[12px] leading-relaxed text-ink-muted" data-testid="hero-microcopy">
-              Book a Demo is a local-only form preview, not a meeting request.
+              Send a real demo enquiry with a verified email. A meeting time is arranged separately.
             </p>
             <ExperienceAccess idPrefix="hero" className="mt-6" />
           </div>

@@ -21,6 +21,8 @@ from clerk_auth import clerk_router
 from routers.live_leads import router as live_router
 from routers.followups import router as followup_router
 from routers.screenshot_exports import router as screenshot_export_router
+from routers.companies import router as company_router
+from routers.demo_enquiries import router as demo_router
 
 
 # Startup runs before the yield, shutdown after it. Add your own setup/teardown here.
@@ -86,4 +88,6 @@ api_router.include_router(clerk_router)
 api_router.include_router(live_router)
 api_router.include_router(followup_router)
 api_router.include_router(screenshot_export_router)
+api_router.include_router(company_router)
+api_router.include_router(demo_router)
 app.include_router(api_router)

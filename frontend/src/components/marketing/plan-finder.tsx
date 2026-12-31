@@ -64,7 +64,7 @@ export function PlanFinder({ billing }: { billing: "monthly" | "annual" }) {
           </div>}
         </div>
       </div>
-      <p className="border-t border-line bg-slate-50 px-6 py-4 text-xs leading-relaxed text-ink-muted sm:px-8" data-testid="plan-finder-disclosure">Recommendations compare proposed capacity limits, not currently available subscriptions. Team access and plan bundles remain proposed; your private workspace stays individual. This tool does not purchase a plan or change access.</p>
+      <p className="border-t border-line bg-slate-50 px-6 py-4 text-xs leading-relaxed text-ink-muted sm:px-8" data-testid="plan-finder-disclosure">Recommendations compare proposed capacity limits, not active subscriptions. Company manager oversight is available separately; plan bundles remain proposed. This tool does not purchase a plan, create a company or change access.</p>
     </section>
   );
 }

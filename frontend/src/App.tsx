@@ -4,6 +4,7 @@ import Pricing from "@/pages/Pricing";
 import Dashboard from "@/pages/Dashboard";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import DemoRequest from "@/pages/DemoRequest";
 import LiveAuth, { SignInPage } from "@/components/auth/LiveAuth";
 import LiveWorkspace from "@/pages/LiveWorkspace";
 import Unsubscribe from "@/pages/Unsubscribe";
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route element={<LiveAuth />}>
           <Route path="/workspace" element={<LiveWorkspace />} />
+          <Route path="/demo" element={<DemoRequest />} />
           <Route path="/sign-in/*" element={<SignInPage />} />
           <Route path="/sign-up/*" element={<SignInPage signup />} />
         </Route>

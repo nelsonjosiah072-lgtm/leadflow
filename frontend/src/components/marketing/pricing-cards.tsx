@@ -70,8 +70,8 @@ export function ProposedPricingNote({ testId }: { testId: string }) {
   return (
     <p data-testid={testId} className="mx-auto mt-10 max-w-2xl text-center text-[13px] leading-relaxed text-ink-muted">
       Proposed prices, features and limits — not finalized commercial terms. No payments or plan changes are processed here.
-      The private workspace currently supports individual accounts; shared team access and portfolio reports remain illustrative.
-      Book a Demo opens a local-only form, not a sales request.
+      Company managers can review their own team's follow-up activity; shared editing and portfolio reports remain illustrative.
+      Book a Demo sends a real signed-in enquiry and confirmation, but does not schedule a meeting.
     </p>
   );
 }

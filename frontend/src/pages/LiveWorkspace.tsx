@@ -10,24 +10,19 @@ import { Input } from "@/components/ui/input";
 import { LiveLeadEditor } from "@/components/dashboard/live-lead-editor";
 import { ContactFirst, LogContactDialog, ScheduleDialog } from "@/components/dashboard/contact-actions";
 import { FeatureGuides } from "@/components/dashboard/feature-guides";
+import { CompanyPanel } from "@/components/dashboard/company-panel";
 import { selectClass } from "@/components/dashboard/leads-table";
-import { apiGet, apiPost, apiPut, ApiError } from "@/lib/api";
+import { apiGet, apiPost, apiPut } from "@/lib/api";
+import { errorMessage } from "@/lib/request-error";
+import type { CompanyState } from "@/data/company-types";
 import { endSession } from "@/lib/session";
 import { LEAD_SCORE_STYLES, LIKELIHOODS } from "@/data/live-types";
 import type { ActionResult, ContactLogCreate, LeadCreate, LeadUpdate, LiveLead, LiveWorkspace as WorkspaceResponse, NextContactUpdate } from "@/data/live-types";
 import { cn } from "@/lib/utils";
 
 const LEVEL_STYLE = LEAD_SCORE_STYLES;
-const WORKSPACE_TABS = [{ id: "focus", label: "Contact first" }, { id: "leads", label: "Your leads" }, { id: "emails", label: "Email log" }, { id: "guides", label: "Guide" }] as const;
+const WORKSPACE_TABS = [{ id: "focus", label: "Contact first" }, { id: "leads", label: "Your leads" }, { id: "emails", label: "Email log" }, { id: "company", label: "Company" }, { id: "guides", label: "Guide" }] as const;
 type WorkspaceTab = (typeof WORKSPACE_TABS)[number]["id"];
-export function errorMessage(error: unknown): string {
-  if (error instanceof ApiError && error.body && typeof error.body === "object" && "detail" in error.body) {
-    const detail = (error.body as { detail: unknown }).detail;
-    if (typeof detail === "string") return detail;
-    if (Array.isArray(detail)) return detail.map((item: { msg?: string }) => item.msg ?? "Check your input").join(" ");
-  }
-  return "Could not complete this action. Please try again.";
-}
 
 export default function LiveWorkspace() {
   const { isSignedIn } = useAuth();
@@ -37,8 +32,9 @@ export default function LiveWorkspace() {
   const [params, setParams] = useSearchParams();
   const guideId = params.get("guide");
   const setGuide = (id: string | null) => { setParams(id ? { guide: id } : {}); setTab(id ? "guides" : "focus"); };
-  const selectTab = (next: WorkspaceTab) => { setTab(next); if (next === "guides") setParams({ guide: guideId ?? "all" }); else if (guideId) setParams({}); };
-  useEffect(() => { if (guideId) setTab("guides"); }, [guideId]);
+  const companyView = params.get("view") === "company";
+  const selectTab = (next: WorkspaceTab) => { setTab(next); if (next === "guides") setParams({ guide: guideId ?? "all" }); else if (next === "company") setParams({ view: "company" }); else if (guideId || companyView) setParams({}); };
+  useEffect(() => { if (guideId) setTab("guides"); else if (companyView) setTab("company"); }, [guideId, companyView]);
   const [contactLead, setContactLead] = useState<LiveLead | null>(null);
   const [scheduleLead, setScheduleLead] = useState<LiveLead | null>(null);
   const [search, setSearch] = useState("");
@@ -46,6 +42,14 @@ export default function LiveWorkspace() {
   const [converted, setConverted] = useState(false);
   const [editor, setEditor] = useState<LiveLead | "new" | null>(null);
   const [showRules, setShowRules] = useState(false);
+  const companyQuery = useQuery({ queryKey: ["company-state", user?.id], queryFn: () => apiGet<CompanyState>("/company/state"), enabled: !!isSignedIn, retry: false, refetchInterval: 30000 });
+  useEffect(() => {
+    const member = companyQuery.data?.member;
+    if (member && (member.role !== "manager" || member.status !== "active")) {
+      ["company-overview", "company-users", "company-invitations"].forEach((key) => cache.removeQueries({ queryKey: [key] }));
+    }
+    if (member?.status === "suspended") { setEditor(null); setContactLead(null); setScheduleLead(null); }
+  }, [companyQuery.data?.member.role, companyQuery.data?.member.status, cache]);
   const query = useQuery({ queryKey: ["live-workspace", user?.id], queryFn: () => apiGet<WorkspaceResponse>("/live/workspace"), enabled: !!isSignedIn, retry: false, refetchInterval: (q) => q.state.data?.emails.some((mail) => mail.status === "queued" || mail.status === "sending") ? 2000 : 60000 });
   const save = useMutation({ mutationFn: (values: LeadCreate) => {
     if (editor && editor !== "new") {
@@ -60,20 +64,21 @@ export default function LiveWorkspace() {
   const retry = useMutation({ mutationFn: (id: string) => apiPost<ActionResult>(`/live/emails/${id}/retry`), onSuccess: () => { cache.invalidateQueries({ queryKey: ["live-workspace"] }); toast.success("Retry queued"); }, onError: (error) => toast.error(errorMessage(error)) });
   const open = (lead: LiveLead | "new") => { save.reset(); setEditor(lead); };
   if (!isSignedIn) return <Navigate to="/sign-in" replace />;
-  const data = query.isError ? undefined : query.data;
+  const data = query.isError || companyQuery.data?.member.status === "suspended" ? undefined : query.data;
   const active = data?.leads.filter((lead) => lead.stage !== "Converted") ?? [];
   const visible = (data?.leads ?? []).filter((lead) => (converted || lead.stage !== "Converted") && (!level || lead.priority.level === level) && `${lead.name} ${lead.email}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => b.contact_priority.score - a.contact_priority.score || b.priority.rank - a.priority.rank || a.name.localeCompare(b.name));
   return <div className="min-h-svh bg-canvas" data-testid="live-workspace-page">
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-white px-5 py-4 sm:px-8"><div className="flex items-center gap-4"><Logo testId="live-workspace-logo" /><span className="hidden border-l border-line pl-4 text-xs text-ink-muted sm:block" data-testid="live-workspace-label">Private lead workspace</span></div><div className="flex items-center gap-4"><Link to="/dashboard" className="text-xs text-ink-muted hover:text-brand" data-testid="live-demo-link">Public prototype<ArrowUpRight className="ml-1 inline size-3" /></Link><span className="hidden text-xs text-ink-muted md:block" data-testid="live-owner-email">{user?.primaryEmailAddress?.emailAddress}</span><Button variant="ghost" size="sm" onClick={() => endSession("/")} data-testid="live-signout"><LogOut className="size-3.5" />Sign out</Button></div></header>
-    <main className="mx-auto max-w-[1360px] space-y-6 p-5 sm:p-8"><div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"><div><p className="flex items-center gap-1.5 text-xs font-medium text-blue-700" data-testid="live-private-badge"><ShieldCheck className="size-3.5" />Only you can access these leads</p><h1 className="mt-3 text-3xl font-semibold sm:text-4xl" data-testid="live-headline">Know who to focus on next.</h1><p className="mt-3 text-sm text-ink-muted" data-testid="live-subheading">Hot, Warm, and Cold leads. Clear reasons. Thoughtful follow-ups.</p><Button className="mt-5" onClick={() => open("new")} disabled={!data} data-testid="live-add-lead"><Plus className="size-4" />Add lead</Button></div><figure className="overflow-hidden rounded-xl border border-line bg-white shadow-card" data-testid="workspace-property-picture"><img src="https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&fit=crop&w=1100&q=85" alt="Contemporary residential home with large windows and balconies" className="h-[150px] w-full object-cover object-center sm:h-[180px]" width={1100} height={650} data-testid="workspace-property-image" /><figcaption className="px-3 py-2 text-[10px] text-ink-muted" data-testid="workspace-picture-caption">Illustrative property photo · not an active listing</figcaption></figure></div>
+    <main className="mx-auto max-w-[1360px] space-y-6 p-5 sm:p-8"><div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"><div><p className="flex items-center gap-1.5 text-xs font-medium text-blue-700" data-testid="live-private-badge"><ShieldCheck className="size-3.5" />{companyQuery.data?.company ? `${companyQuery.data.company.name} · company-scoped manager oversight` : "Your leads stay private unless you join a company"}</p><h1 className="mt-3 text-3xl font-semibold sm:text-4xl" data-testid="live-headline">Know who to focus on next.</h1><p className="mt-3 text-sm text-ink-muted" data-testid="live-subheading">Hot, Warm, and Cold leads. Clear reasons. Thoughtful follow-ups.</p><Button className="mt-5" onClick={() => open("new")} disabled={!data} data-testid="live-add-lead"><Plus className="size-4" />Add lead</Button></div><figure className="overflow-hidden rounded-xl border border-line bg-white shadow-card" data-testid="workspace-property-picture"><img src="https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&fit=crop&w=1100&q=85" alt="Contemporary residential home with large windows and balconies" className="h-[150px] w-full object-cover object-center sm:h-[180px]" width={1100} height={650} data-testid="workspace-property-image" /><figcaption className="px-3 py-2 text-[10px] text-ink-muted" data-testid="workspace-picture-caption">Illustrative property photo · not an active listing</figcaption></figure></div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line" data-testid="live-top-tabs"><div className="flex max-w-full min-w-0 gap-3 overflow-x-auto sm:gap-5" role="tablist" aria-label="Workspace views">{WORKSPACE_TABS.map((item, index) => <button key={item.id} id={`live-tab-${item.id}`} role="tab" aria-selected={tab === item.id} aria-controls={`live-view-${tab}`} tabIndex={tab === item.id ? 0 : -1} onKeyDown={(event) => { let nextIndex: number | null = null; if (event.key === "ArrowRight") nextIndex = (index + 1) % WORKSPACE_TABS.length; if (event.key === "ArrowLeft") nextIndex = (index + WORKSPACE_TABS.length - 1) % WORKSPACE_TABS.length; if (event.key === "Home") nextIndex = 0; if (event.key === "End") nextIndex = WORKSPACE_TABS.length - 1; if (nextIndex !== null) { event.preventDefault(); const next = WORKSPACE_TABS[nextIndex].id; selectTab(next); document.getElementById(`live-tab-${next}`)?.focus(); } }} onClick={() => selectTab(item.id)} className={cn("flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-1 py-3 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:text-sm", tab === item.id ? "border-brand text-navy" : "border-transparent text-ink-muted hover:text-navy")} data-testid={`live-tab-${item.id}`}>{item.id === "guides" && <BookOpen className="size-3.5" />}{item.label}</button>)}</div><Button variant="ghost" size="sm" onClick={() => query.refetch()} disabled={query.isFetching} data-testid="live-refresh"><RefreshCw className={cn("size-3.5", query.isFetching && "animate-spin")} />Refresh</Button></div>
       <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4 text-xs leading-relaxed text-blue-900" data-testid="live-email-notice"><Mail className="mr-2 inline size-4" />Live workspace: stage changes can send real enquiry emails now; logging a completed contact can schedule the next one. Both require recorded permission and email enabled. Replies go to your verified email. Converted and opted-out leads do not receive follow-ups.</div>
       <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-ink-muted" data-testid="live-guides-intro">Use the Guide tab for step-by-step help. Reading a guide never sends an email.</p><Link to="/help" className="text-xs text-ink-muted hover:text-brand" data-testid="live-help-center">View public help center</Link></div>
       <div id={`live-view-${tab}`} role="tabpanel" aria-labelledby={`live-tab-${tab}`} className="space-y-6" data-testid="live-view-panel">
       <FeatureGuides key={user?.id} userId={user?.id ?? ""} activeId={tab === "guides" ? guideId ?? "all" : null} onSelect={setGuide} onShow={(view, target) => { selectTab(view); window.setTimeout(() => document.querySelector<HTMLElement>(`[data-testid="${target}"]`)?.scrollIntoView({ block: "center", behavior: "instant" }), 100); }} />
       {query.isLoading && <p className="p-8 text-center text-sm text-ink-muted" data-testid="live-loading">Loading your leads…</p>}
-      {query.isError && <div className="rounded-xl border border-red-200 bg-white p-6" data-testid="live-load-error"><p className="text-sm text-red-700">{errorMessage(query.error)}</p><Button variant="outline" className="mt-4" onClick={() => query.refetch()} data-testid="live-load-retry">Try again</Button></div>}
-      {data && tab !== "guides" && <>
+      {query.isError && tab !== "company" && <div className="rounded-xl border border-red-200 bg-white p-6" data-testid="live-load-error"><p className="text-sm text-red-700">{errorMessage(query.error)}</p><Button variant="outline" className="mt-4" onClick={() => query.refetch()} data-testid="live-load-retry">Try again</Button></div>}
+      {tab === "company" && <CompanyPanel state={companyQuery.data} loading={companyQuery.isLoading} error={companyQuery.error} onRefresh={() => { companyQuery.refetch(); query.refetch(); }} />}
+      {data && tab !== "guides" && tab !== "company" && <>
         {!data.email_configured && <p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-800" data-testid="live-email-unavailable">Email is not configured yet. Readiness ratings and lead editing are available, but no emails can be sent.</p>}
         <div className="grid grid-cols-3 gap-3" data-testid="live-priority-summary">{LIKELIHOODS.map((item, index) => <button key={item} onClick={() => { setLevel(level === item ? "" : item); selectTab("leads"); }} aria-pressed={level === item} className={cn("rounded-xl border p-4 text-left shadow-card transition-[border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-brand", LEVEL_STYLE[item], level === item && "ring-2 ring-current")} data-testid={`live-priority-filter-${index + 1}`}><span className="text-sm font-semibold" data-testid={`live-priority-label-${item.toLowerCase()}`}>{item}</span><span className="mt-3 block text-3xl font-semibold">{active.filter((lead) => lead.priority.level === item).length}</span><span className="mt-1 block text-[10px] opacity-80">active prospects</span></button>)}</div>
         <div className="flex flex-wrap items-center justify-between gap-4"><p className="max-w-2xl text-xs leading-relaxed text-ink-muted" data-testid="live-scoring-disclaimer">Ratings are explainable estimates based on recorded readiness, not proven conversion probabilities. Unknown information is not treated as rejection.</p><Button variant="ghost" size="sm" onClick={() => setShowRules(!showRules)} aria-expanded={showRules} data-testid="live-score-rules-toggle"><CircleHelp className="size-4" />How ratings work</Button></div>

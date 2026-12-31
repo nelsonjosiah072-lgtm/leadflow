@@ -150,7 +150,7 @@ const FEATURES: { icon: typeof Contact; title: string; copy: string; availabilit
     icon: Users,
     title: "Team Management",
     copy: "Understand who is handling each opportunity.",
-    availability: "Assignments, agents and team metrics are sample demonstrations. Private workspaces are individual accounts, without shared team access.",
+    availability: "The preview uses fictional agents. In the real workspace, company managers invite agents and read company-only follow-up activity; agents edit only their own leads. Automatic assignment and shared lead editing are not available.",
     bullets: ["Agent assignments", "Agent profiles", "Lead distribution", "Workload visibility", "Agent activity", "Team performance overview"],
     preview: <MiniTeam />,
   },
