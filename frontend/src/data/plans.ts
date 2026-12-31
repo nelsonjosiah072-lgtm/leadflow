@@ -5,6 +5,8 @@ export interface Plan {
   name: string;
   monthly: number;
   annual: number;
+  maxUsers: number;
+  maxActiveLeads: number;
   tagline: string;
   features: string[];
   popular?: boolean;
@@ -17,6 +19,8 @@ export const PLANS: Plan[] = [
     name: "Solo",
     monthly: 79,
     annual: 790,
+    maxUsers: 1,
+    maxActiveLeads: 500,
     tagline: "For independent real estate agents.",
     features: ["1 user", "Up to 500 active leads", "Lead management", "Sales pipeline", "Follow-up reminders", "Contact notes and history", "Basic reporting"],
   },
@@ -25,6 +29,8 @@ export const PLANS: Plan[] = [
     name: "Team",
     monthly: 179,
     annual: 1790,
+    maxUsers: 5,
+    maxActiveLeads: 2500,
     popular: true,
     tagline: "For growing real estate teams.",
     features: [
@@ -44,6 +50,8 @@ export const PLANS: Plan[] = [
     name: "Brokerage",
     monthly: 329,
     annual: 3290,
+    maxUsers: 15,
+    maxActiveLeads: 10000,
     tagline: "For larger real estate teams and brokerages.",
     features: [
       "Up to 15 users",
@@ -57,6 +65,11 @@ export const PLANS: Plan[] = [
     ],
   },
 ];
+
+export function recommendPlan(users: number, activeLeads: number): Plan | undefined {
+  if (!Number.isSafeInteger(users) || users < 1 || !Number.isSafeInteger(activeLeads) || activeLeads < 0) return undefined;
+  return PLANS.find((plan) => users <= plan.maxUsers && activeLeads <= plan.maxActiveLeads);
+}
 
 type Cell = boolean | string;
 export const COMPARISON: { group: string; rows: { label: string; values: [Cell, Cell, Cell] }[] }[] = [

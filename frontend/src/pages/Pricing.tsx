@@ -8,6 +8,7 @@ import { PricingCards, ProposedPricingNote } from "@/components/marketing/pricin
 import { FaqAccordion, type FaqItem } from "@/components/marketing/faq";
 import { BookDemoButton } from "@/components/marketing/book-demo-button";
 import { ExperienceAccess } from "@/components/marketing/experience-access";
+import { PlanFinder } from "@/components/marketing/plan-finder";
 import { COMPARISON, PLANS } from "@/data/plans";
 import { cn } from "@/lib/utils";
 
@@ -77,6 +78,8 @@ export default function Pricing() {
                 Proposed annual pricing — about 2 months free
               </span>
             </div>
+
+            <PlanFinder billing={billing} />
 
             <div className="mt-16">
               <PricingCards billing={billing} idPrefix="pricing" />

@@ -11,9 +11,11 @@ export function PricingCards({ billing = "monthly", idPrefix }: { billing?: "mon
         return (
           <article
             key={p.id}
+            id={`${idPrefix}-plan-${p.id}`}
+            tabIndex={-1}
             data-testid={`${idPrefix}-plan-card-${p.id}`}
             className={cn(
-              "relative flex flex-col rounded-2xl border bg-white p-7 sm:p-8",
+              "relative flex scroll-mt-28 flex-col rounded-2xl border bg-white p-7 outline-brand sm:p-8",
               p.popular ? "border-navy shadow-float ring-1 ring-navy lg:-my-3 lg:py-11" : "border-line shadow-card",
             )}
           >

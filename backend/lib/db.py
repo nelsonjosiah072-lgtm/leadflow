@@ -25,6 +25,7 @@ INDEXES: dict[str, list[IndexModel]] = {
     "live_unsubscribes": [IndexModel([("token_hash", ASCENDING)], unique=True, name="unsubscribe_token")],
     "live_cron_runs": [IndexModel([("id", ASCENDING)], unique=True, name="cron_run_id"), IndexModel([("expires_at", ASCENDING)], expireAfterSeconds=0, name="cron_expiry")],
     "live_scheduler": [IndexModel([("id", ASCENDING)], unique=True, name="scheduler_id")],
+    "screenshot_exports": [IndexModel([("id", ASCENDING)], unique=True, name="screenshot_export_id"), IndexModel([("access_hash", ASCENDING)], unique=True, name="screenshot_export_access"), IndexModel([("expires_at", ASCENDING)], expireAfterSeconds=0, name="screenshot_export_expiry")],
 }
 INDEXES["live_emails"].append(IndexModel([("status", ASCENDING), ("due_at", ASCENDING)], name="due_emails"))
 

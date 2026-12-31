@@ -1,0 +1,47 @@
+{
+  "passed": 4,
+  "failed": 0,
+  "flaky": 1,
+  "blocked": 0,
+  "test_error": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Recommend the smallest proposed plan fitting both users and active leads",
+      "name": "plan-finder-recommends-smallest-plan",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "On /pricing, blank inputs show the empty 'Find your fit.' prompt. Verified all 7 boundary cases map correctly: 1/500->Solo, 1/501->Team, 2/0->Team, 5/2500->Team, 6/0->Brokerage, 1/2501->Brokerage, 15/10000->Brokerage (plan-finder-plan-name asserted after each fill)."
+    },
+    {
+      "criterion": "Handle invalid input and over-capacity honestly",
+      "name": "plan-finder-handles-invalid-input-no-match",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Blank, negative users (-1), fractional users (2.5), zero users (0), negative leads (-5) and fractional leads (3.2) all show the field error and keep the empty state (no recommendation). Users=1/leads=0 is accepted and recommends Solo. 16 users and 10001 leads each show plan-finder-no-match with the 'No listed plan fits both numbers' heading, no invented price, and a working /contact link (clicked through, URL and pricing-page absence confirmed)."
+    },
+    {
+      "criterion": "Match current prices and billing selection",
+      "name": "plan-finder-billing-toggle-view-plan",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Team (5/2500) showed $179 monthly -> $1,790/save $358 annual; Brokerage (15/10000) showed $329 monthly -> $3,290/save $658 annual; Solo (1/500) annual showed save $158. Toggle kept the same recommended tier in every case. View-plan link scrolled pricing-plan-card-solo into viewport, with its $790 annual price, Book a Demo button and first feature row all intact/unchanged."
+    },
+    {
+      "criterion": "Readability, mobile and local-only behavior",
+      "name": "plan-finder-mobile-contrast-no-writes",
+      "lane": "browser",
+      "status": "flaky",
+      "evidence": "First attempt hit a Vite dev-server 429 burst from rapid back-to-back navigations (console-only, not an app defect); passed cleanly after a 60s cooldown rerun. Confirmed: empty/match/no-match headings all compute rgb(255,255,255) (the explicit text-white fix holds) at desktop; no horizontal overflow at 390px and 320px (scrollWidth <= clientWidth); inputs/result remain usable and keyboard-fillable at all sizes; navigating away and back to /pricing resets both inputs to blank (no persistence); no non-root /api/ network requests were observed across the whole interaction."
+    }
+  ],
+  "notes": [
+    "Scope: this iteration covers only the newly-added Plan Finder feature (4 acceptance-matrix criteria from the briefing). Plan Finder is a pure client-side feature (recommendPlan() is a local pure function over the existing PLANS data; no new API route, no persistence, no analytics event) so all 4 criteria were verified with named browser checks only -- no backend test artifact was needed since there is no server-side behavior to exercise beyond the already-passing existing pricing API/typecheck coverage recorded in prior iterations.",
+    "The 1 flaky result was caused by the Vite dev server rate-limiting (429) a fast sequence of automated page.goto navigations within the check itself (desktop -> mobile -> 320px each do a fresh goto) -- a known, previously-documented preview-environment artifact (see SPEC.md 'Broad preview regression check' and iteration_4.json), not an application defect. It passed cleanly on a straight rerun by name after a 60s cooldown with zero app changes.",
+    "Did not re-run the full existing 19-check regression suite from iteration_4 (retest was not requested in this briefing and mode is 'generate' for a new feature); only the 4 new Plan Finder checks were authored and run. All other previously-verified criteria (pricing cards/FAQ, demo modal, dashboard, workspace, auth, email, property requirements, guides) are unchanged by this feature and were not touched by this pass.",
+    "No managed-email or Clerk or object-storage integration is used by the Plan Finder feature -- it has no sign-in requirement and makes no email sends, so those integration-testing sections do not apply here (confirmed by reading plan-finder.tsx/plans.ts: pure derived state, no fetch/axios calls, no localStorage writes).",
+    "No bugs found. The previously-reported low-contrast heading issue (SPEC.md) was explicitly rechecked here on all three result states (empty/match/no-match) and computed as fully white as intended."
+  ]
+}
