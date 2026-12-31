@@ -1,57 +1,48 @@
-# LeadFlow — Comprehensive Reliability Investigation and Targeted Repairs
+# LeadFlow — Vercel Dependency Resolution Repair
 
 LeadFlow helps real estate companies manage private leads, prioritize follow-ups and review company activity.
-This work investigates the reported failures across the existing product and prepares necessary corrections without redesigning it or changing customer access.
+This repair addresses the reported backend dependency conflict without changing the application or its customer data.
 
 ## Who it's for
-- The LeadFlow owner seeking clear causes, dependable existing features and an accurate account of remaining problems.
-- Companies and agents relying on private leads, follow-ups and company activity.
-- Visitors using the public site, sign-in and demo-enquiry journey.
+- The LeadFlow owner whose Vercel build cannot resolve the existing integration package.
+- Existing companies, agents and visitors whose working features must remain unchanged.
 
 ## Core features and experience
-- Cover the known LeadFlow site at https://leadflow-193.emergent.host and the current preview. Prepare corrections for review rather than starting an additional publication. The deployment already initiated remains separate; its completion is not assumed.
-- Investigate the reported missing page, “Unable to load demo enquiries” and “Could not complete this action.” Treat them as separate failures unless a shared cause is established. Do not hide them behind unrelated redirects, empty lists or success messages.
-- Retain the corrected package source and `emergentintegrations==0.2.2`. Distinguish successful package retrieval from a completed deployment and from working customer journeys.
-- Include the existing public experience: navigation, contact and Copy Email actions, guides, pricing and plan finder, sample dashboard, saved sample changes and guided walkthrough. Keep sample data illustrative and pricing informational, with no new billing.
-- Include the private lead experience: creating, editing and finding leads; Hot/Warm/Cold readiness and contact ordering; USD property requirements; contact logging; the existing 1/2/3/7-day follow-up choices; rescheduling, cancellation and email states. Preserve current business rules rather than introducing new ones.
-- Include company creation, invitation acceptance, manager and agent access, paused access, company activity and attention flags. Agents retain individual lead ownership; managers retain their existing company-scoped visibility. Private notes and prospect contact details must not become visible to managers or other companies.
-- Preserve existing email/password and Google sign-in, sign-out and return to the intended demo journey. No new administrator access, authentication bypass or replacement provider is included.
-- Preserve demo notifications to nelsonjosiah072@gmail.com and confirmations to the visitor’s verified email. Keep consent, opt-out and duplicate-send safeguards. Previously accepted messages must not be replayed. No new investigation-triggered emails will be sent; normal customer email features will not be disabled.
-- Present real enquiry and email states: accepted for sending is not confirmed delivery or a prospect reply, and an enquiry is not a booked meeting. Provide a concise account of confirmed causes, prepared corrections, unresolved blockers and anything that could not be established.
+- Keep `emergentintegrations==0.2.2` and its existing package source; do not remove it or replace its providers.
+- Declare the exact requested direct dependency: `litellm @ https://customer-assets.emergentagent.com/internal-asset/library/litellm-1.80.0-py3-none-any.whl`.
+- Produce a consistent backend lockfile using a compatible uv release, covering all existing backend dependencies rather than only the two named packages.
+- Preserve existing packages and version constraints wherever compatible. As selected, make only additional version adjustments that are necessary for resolution, and explain each one; no blanket upgrades or package removal.
+- Report every changed file, the uv version used, whether the complete dependency set resolves, and any remaining blocker. Successful dependency resolution is not presented as a completed Vercel deployment.
+- Leave frontend functionality, application logic, authentication, company isolation, customer records, scheduling and email safeguards unchanged. No emails are sent or replayed for this repair.
 
 ## User flow
-1. A visitor browses LeadFlow, selects Book a Demo and reaches the intended sign-in or enquiry screen rather than an unrelated page.
-2. A signed-out visitor uses the existing sign-in process and returns to the demo form with their verified email.
-3. In normal customer use, submitting an enquiry produces an accurate saved/send state without duplicate notifications or a false meeting confirmation. This investigation does not itself send a new enquiry email.
-4. An agent manages only their own leads, records contacts and uses the existing follow-up options. A manager reviews only their company’s permitted activity and attention flags.
-5. An authorized user sees permitted enquiry information, a genuine empty state or an honest unavailable message. Customer records and access remain unchanged by the investigation.
-6. The owner receives the findings and prepared corrections for review. Any additional publication requires separate approval.
+1. The owner receives the corrected backend dependency declaration and consistent lockfile.
+2. The accompanying report identifies the changed files, any necessary version adjustments and the dependency-resolution outcome.
+3. A subsequent Vercel build can use the corrected dependencies; any separate build failure remains clearly distinguished from this dependency conflict.
+4. Existing customers continue using the current site without account changes or data migration caused by this repair.
 
 ## UI/UX feel
-- Retain the navy-and-blue styling, familiar navigation and mobile-friendly layouts.
-- Make only changes necessary to restore existing behavior; no new dashboard or redesigned forms.
-- Preserve entered information where safe. Distinguish unavailable information from an empty result and unfinished actions from successful ones.
-- Keep the public sample clearly separate from the real private workspace.
+- No visible interface changes, new screens or redesigned controls.
+- Existing styling, navigation and customer workflows remain intact.
+- Completion reporting distinguishes a resolved dependency graph from publication or repaired live journeys.
 
 ## Implementation phases
 
 Only Phase 1, the MVP, is included in this proposal. Later phases require separate approval.
 
-### Phase 1 — MVP: comprehensive investigation and repair preparation
-Cover all existing feature areas listed above, with priority on the reported deployment, missing-page and signed-in enquiry failures. Prepare the smallest corrections supported by confirmed causes and make those corrections available in the preview for review. Preserve customer records, access restrictions, existing integrations and send safeguards. No additional publication, live-data changes or investigation-triggered emails are authorized. Clearly identify any live-only issue that remains blocked rather than claiming it repaired.
+### Phase 1 — MVP: repair backend dependency resolution
+Add the requested direct wheel dependency, retain the integration package at 0.2.2, and produce a compatible lockfile covering the existing backend dependency set. Limit other adjustments to those required for resolution. Deliver a precise file-change and resolution report. No application-logic changes or publication are included.
 
-### Phase 2 — approved publication and remaining live issues, deferred
-Publish reviewed corrections to an explicitly confirmed destination and address any remaining live-only problems. Vercel-specific live work belongs here because no Vercel project or site address has been supplied. A new real email demonstration also requires separate approval.
+### Phase 2 — confirmed Vercel build and publication, deferred
+Retry the actual Vercel deployment against an explicitly identified project and address any separate build blocker with appropriate approval. This phase does not assume that dependency resolution alone proves deployment success.
 
-### Phase 3 — launch completion and optional improvements, deferred
-Consider legal-page completion, broader recovery guidance and any new features separately. These changes are not part of the reliability repair.
+### Phase 3 — remaining live reliability work, deferred
+Address any remaining customer-facing or live-only failures through a separate, evidence-based proposal. Earlier reported live 404 and enquiry-loading problems are not assumed resolved by this dependency repair.
 
 ## Assumptions
-- The response selected every option, including mutually exclusive choices. The proposal therefore uses comprehensive feature coverage, the known live site plus preview, repairs prepared for review, no additional publication and no new investigation-triggered emails.
-- The deployment notification confirms initiation only. This proposal neither cancels nor starts another deployment and does not assume the pending deployment has succeeded or fixed the reported issues.
-- The earlier missing-package correction was independently confirmed for package acquisition, not for a complete Vercel release. Its version and correction remain intact.
-- The exact failing 404 address and Vercel destination remain unspecified. No replacement route, destination or common cause is invented. Vercel-specific live investigation is excluded from Phase 1.
-- Existing permission rules, not a newly created administrator role, govern access to private information. Any area unavailable through authorized access remains explicitly unconfirmed.
-- With no new email sends, fresh inbox delivery cannot be established in this phase. Existing acceptance records are not treated as proof of delivery.
-- No customer data is deleted, reset, migrated or reassigned. No permissions are broadened, accepted messages replayed, billing added, provider replaced or security audit performed.
-- Functional repairs to existing features are included; new capabilities, business-rule changes, legal content and wider redesigns are excluded.
+- `backend/pyproject.toml` and `backend/uv.lock` are absent from the current checkout. Minimal backend project and lock metadata will therefore be created from the existing backend dependency list rather than treating unseen files as already inspected or repaired.
+- The existing dependency list and package source are the starting point. With no existing lockfile available here, no claim is made that a prior locked set of transitive versions can be preserved exactly; unnecessary version changes remain prohibited.
+- The supplied litellm wheel URL is the intended source. Its availability and compatibility are not yet established; a remaining conflict will be reported rather than hidden by dropping packages or changing application behavior.
+- Only necessary additional dependency adjustments are authorized. The fixed `emergentintegrations==0.2.2` requirement is not negotiable within this repair.
+- No Vercel project or destination address has been supplied. This approval covers the backend dependency correction and resolution report, not a new publication, live-site modification or cancellation of a deployment already underway.
+- Existing integration accounts, credentials, user access and email behavior remain unchanged. No frontend changes, business-rule changes, data reset, new features or security audit are included.
