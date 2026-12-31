@@ -27,6 +27,27 @@ function SessionBoundary({ children }: { children: ReactNode }) {
 }
 
 export default function LiveAuth() {
+  const location = useLocation();
+  const configuredOrigin = import.meta.env.VITE_WORKSPACE_ORIGIN as string | undefined;
+  let destination: string | null = null;
+  if (configuredOrigin) {
+    try {
+      const origin = new URL(configuredOrigin);
+      if (origin.protocol === "https:" && !origin.username && !origin.password && origin.origin !== window.location.origin) {
+        destination = new URL(location.pathname + location.search + location.hash, origin.origin).href;
+      }
+    } catch { /* Invalid optional routing configuration never changes auth. */ }
+  }
+  if (destination) return <WorkspaceHandoff destination={destination} />;
+  return <LocalAuth />;
+}
+
+function WorkspaceHandoff({ destination }: { destination: string }) {
+  useEffect(() => { window.location.replace(destination); }, [destination]);
+  return <main className="min-h-svh bg-canvas p-8" data-testid="workspace-domain-handoff"><Logo testId="workspace-domain-logo" /><p className="mt-10 text-sm text-ink-muted" role="status" data-testid="workspace-domain-message">Opening your secure LeadFlow workspace on its existing sign-in domain…</p><a href={destination} className="mt-4 inline-block text-sm text-blue-700 underline" data-testid="workspace-domain-continue">Continue to your workspace</a></main>;
+}
+
+function LocalAuth() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   useEffect(() => {

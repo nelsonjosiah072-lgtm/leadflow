@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/workspace", "destination": "https://leadflow-193.emergent.host/workspace", "permanent": false },
+    { "source": "/demo", "destination": "https://leadflow-193.emergent.host/demo", "permanent": false },
+    { "source": "/sign-in/:path*", "destination": "https://leadflow-193.emergent.host/sign-in/:path*", "permanent": false },
+    { "source": "/sign-up/:path*", "destination": "https://leadflow-193.emergent.host/sign-up/:path*", "permanent": false }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://leadflow-193.emergent.host/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

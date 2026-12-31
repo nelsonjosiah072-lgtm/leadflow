@@ -1,0 +1,104 @@
+{
+  "iteration": 13,
+  "scope": "User-approved Vercel frontend relay (public site/API) + existing live backend domain split for private workspace/auth. Verifies the 7-criterion acceptance matrix: live domain split/navigation, read-only API/DB truthfulness and protection, genuine preview password login/signup/logout, isolated-build-env backend runtime + company authorization, uv dependency-build correction, and no-auth-bypass/file-report accuracy.",
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "criterion": "Published Vercel site reaches the approved real workspace domain",
+      "name": "vercel-public-to-private-workspace",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Vercel home 200; direct /demo, /sign-up, /workspace all 307-redirect (observed via page navigation) to https://leadflow-193.emergent.host; SPA-click navigation from the public Vercel homepage also lands on the live domain. Screenshots captured."
+    },
+    {
+      "criterion": "Published Vercel site reaches the approved real workspace domain (genuine Clerk UI, not 404)",
+      "name": "live-domain-shows-clerk-signin-ui",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "https://leadflow-193.emergent.host/workspace renders a real Clerk email/identifier input within 25s -- confirmed genuine sign-in UI, not an unavailable/404 page."
+    },
+    {
+      "criterion": "Published Vercel site reaches the approved real workspace domain (registration UI)",
+      "name": "live-domain-signup-ui-loads",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "https://leadflow-193.emergent.host/sign-up renders the real Clerk SignUp email input. Full registration completion was not attempted (Clerk bot-protection blocks automated sign-up per integration instructions); UI/provider reachability is confirmed."
+    },
+    {
+      "criterion": "Published Vercel site reaches the approved real workspace domain (mobile deep link)",
+      "name": "vercel-mobile-deep-link-redirect",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "390x844 viewport: Vercel home renders; /workspace deep link redirects to the live domain and shows the real sign-in email input."
+    },
+    {
+      "criterion": "Published Vercel site: Book a Demo -> Continue reaches the real demo sign-in journey without submission",
+      "name": "vercel-book-demo-reaches-signin-with-intent",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Clicking Book a Demo on the Vercel public home opens the verified-identity modal; 'Continue to secure sign-in' navigates to https://leadflow-193.emergent.host/sign-in?...next=demo... and renders the real sign-in form. No enquiry was submitted."
+    },
+    {
+      "criterion": "Live API and database connectivity stay truthful and protected",
+      "name": "test_tscheck_vercel_live_connectivity.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "8 passed: GET /api/clerk/config -> 200 enabled=true pk_live_*; GET /api/demo/context -> 200 authenticated=false,email=null; GET /api/live/workspace and /api/company/overview -> 401 anonymous; GET live backend /api/status?cb=<ts> -> 200 list; /workspace,/sign-up,/demo -> 307 to leadflow-193.emergent.host. All through https://leadflow-frontend-rust.vercel.app, read-only."
+    },
+    {
+      "criterion": "Genuine preview login, registration, logout and session management",
+      "name": "workspace-auth-signin-signout",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Real single-use Clerk ticket sign-in for leadflow-owner+clerk_test@example.com on preview; private workspace renders the owner's email; Sign out returns to '/'; revisiting /workspace afterward shows sign-in again with zero leaked owner-email nodes. First attempt failed on a stale/consumed ticket (re-prepared via tests/live_feature_check.py --prepare, no email sent) -- classified flaky/harness, not an app bug."
+    },
+    {
+      "criterion": "Genuine preview login, registration, logout and session management (real password + new-device code)",
+      "name": "password-signin-returns-to-demo",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Real typed-password sign-in for leadflow-reliability-agent-b+clerk_test@example.com including the actual new-device verification code 424242 (no ticket/setSession bypass); lands correctly on /demo with the verified read-only email, confirming the previously-fixed return-intent defect stays fixed."
+    },
+    {
+      "criterion": "Installed backend runtime and company authorization",
+      "name": "test_tscheck_isolated_env_company_authz.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "5 passed: isolated /tmp/leadflow-vercel-build (uv 0.14.0 / CPython 3.12.16, 129 packages) subprocess imports server.app (FastAPI, routes>0) and pings Mongo (ok=1.0); genuine preview JWTs for manager_a/manager_b show distinct company IDs via GET /api/company/state; GET /api/company/overview -> 200 manager_a / 403 agent_a; PUT /api/live/leads/{manager_a-company-lead} as agent_b and manager_b (different company) -> 404 both; no-token GET /api/live/workspace -> 401. Identities refreshed via existing tests/_run_company_reliability.py --prepare (no send, no new company)."
+    },
+    {
+      "criterion": "uv build correction preserves dependencies and actually installs",
+      "name": "test_dependency_manifest.py + test_vercel_routing_config.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Ran ONLY these two files per instruction: manifest parity (33 requirements incl. pinned LiteLLM wheel + emergentintegrations==0.2.2 + extra index), full uv lock consistency, and vercel.json/vercel-install.sh static checks (uv 0.14.0 pin before lock/sync, /usr/local/bin/uv install path, Python 3.12 pin, API rewrite + private redirects). All passed; no package install/removal or service restart performed here (prior iteration 12 independently verified the real local uv sync -- not rerun this iteration as no dependency file changed)."
+    },
+    {
+      "criterion": "No authentication bypass: normal preview Clerk remains when VITE_WORKSPACE_ORIGIN is absent",
+      "name": "preview-keeps-normal-clerk-without-workspace-origin",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Preview frontend/.env has no VITE_WORKSPACE_ORIGIN. Preview /workspace renders the normal local Clerk sign-in (signin-provider-card) with zero workspace-domain-handoff nodes -- confirms the optional cross-domain handoff in LiveAuth.tsx only activates when explicitly configured."
+    },
+    {
+      "criterion": "Accurate deployment/file report",
+      "name": "vercel-repair-file-report-review",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "memory/VERCEL_REPAIR.md 'Exact changed files for this repair' lists exactly 9 files (frontend/vercel.json, LiveAuth.tsx, backend/vercel.json, backend/.python-version, backend/scripts/vercel-install.sh, backend/tests/test_vercel_routing_config.py, tools/deploy_vercel_frontend.py, memory/SPEC.md, memory/VERCEL_REPAIR.md) and explicitly states the standalone Vercel backend remains unconfigured/unused and the linked Git repo was not pushed -- matches seed_facts/spec_deviations exactly."
+    }
+  ],
+  "bugs": [],
+  "action_items": [
+    "Pre-existing unrelated check 'live-workspace-mobile-responsive' (not part of this iteration's 7 criteria) hit preview dev-server 429 rate limiting and a consumed single-use ticket on rerun; this is transient test-harness/rate-limit noise consistent with prior iterations' notes, not a new application defect. Not retested further to avoid burning more Clerk tickets/API calls; coverage for 'mobile deep links' for this iteration's criteria is independently satisfied by vercel-mobile-deep-link-redirect (passed).",
+    "Full authenticated production tenant/account flow (real customer login, not preview +clerk_test fixtures) remains unverified per seed_facts/spec_deviations -- no production credentials exist or were supplied; this is a stated, approved limitation, not a gap in this verification.",
+    "Standalone Vercel backend project remains unconfigured (zero env vars) and unused by design; not exercised, per explicit scope."
+  ],
+  "retest_needed": false,
+  "integration_notes": {
+    "emergent_managed_clerk": "Exercised: live-mode Clerk config/sign-in/sign-up UI on the real domain, preview development-mode Clerk real password+new-device-code sign-in, ticket-based sign-in/sign-out, genuine JWT-authenticated backend reads, company-role isolation (403/404). CAPTCHA/bot-protection on automated sign-up was not bypassed; registration UI reachability was confirmed instead of a completed automated sign-up, per integration instructions.",
+    "emergent_managed_email": "Not exercised this iteration -- no email-sending route was called (no-send policy from memory/test_credentials.md and seed_facts preserved; LEADFLOW_ALLOW_REAL_EMAIL_TESTS left at 0).",
+    "emergent_object_storage": "Not applicable -- this iteration's acceptance matrix does not touch the screenshot-export storage feature; not exercised."
+  }
+}
